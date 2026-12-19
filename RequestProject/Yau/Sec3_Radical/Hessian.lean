@@ -1,3 +1,4 @@
+import RequestProject.Yau.Sec3_Radical.LeadingDet
 import RequestProject.Yau.Sec3_Radical.LowestOrder
 
 /-!
@@ -37,6 +38,21 @@ lemma pderiv3_zero {p : Poly n} {m : ℕ} (hp : p.IsWeightedHomogeneous w m) (a 
     (h : m < w a + w b + w c) (ha : 0 < w a) : pderiv a (pderiv b (pderiv c p)) = 0 :=
   pderiv_eq_zero_of_lt (pderiv_isWH (pderiv_isWH hp c).1 b).1 a (by omega)
 
+open Finsupp
+
+lemma first_coeff_eval (i : Fin n) (p : Poly n) :
+    coeff (single i 1) p = eval 0 (pderiv i p) := by
+  induction p using MvPolynomial.induction_on with
+  | C c => simp [coeff_C,eq_comm]
+  | add a b ha hb => simp [ha,hb]
+  | mul_X p j _ =>
+    rw [coeff_mul_X',Derivation.leibniz,smul_eq_mul,smul_eq_mul,pderiv_X]
+    by_cases e : j = i
+    · subst j
+      simp [← constantCoeff_eq,← eval_zero]
+    · simp [e]
+
+set_option maxHeartbeats 1200000 in
 lemma Setup.hessY_det_ne_zero (H : Setup w d f) (Y : Finset (Fin n))
     (hY : ∀ i ∈ Y, d < 3 * w i) : (hessY Y f).det ≠ 0 := by
   classical
@@ -47,62 +63,72 @@ lemma Setup.hessY_det_ne_zero (H : Setup w d f) (Y : Finset (Fin n))
     have := congrFun hk a; simpa [Matrix.mulVec, dotProduct] using this
   have hkY : ∀ a, a ∉ Y → k a = 0 := by
     intro a ha; have := hkrow a; simpa [hHm, hessY, ha] using this
-  -- The key identity `kᵀ(∂_j H)k = 0`.
-  have hid : ∀ j, ∑ a, ∑ b, k a * pderiv j (Hm a b) * k b = 0 := by
-    intro j
-    have h1 : ∀ a, ∑ b, (pderiv j (Hm a b) * k b + Hm a b * pderiv j (k b)) = 0 := by
-      intro a
-      have := congrArg (pderiv j) (hkrow a)
-      rw [map_sum, map_zero] at this
-      rw [← this]
+  let e : Fin Y.card ≃ Y := (Fintype.equivFinOfCardEq (Fintype.card_coe Y)).symm
+  let a (i : Fin Y.card) : Fin n := (e i).val
+  have ha (i) : a i ∈ Y := (e i).property
+  have restrict {B : Type} [AddCommMonoid B] (g : Fin n → B)
+      (hg : ∀ i, i ∉ Y → g i = 0) : ∑ i, g i = ∑ j, g (a j) := by
+    rw [← Finset.sum_subset (Finset.subset_univ Y) (fun i _ hi => hg i hi)]
+    exact (Finset.sum_attach Y g).symm.trans (e.sum_comp (fun i => g i.val)).symm
+  let φ : Poly n →+* Germ.PS n := coeToMvPowerSeries.ringHom
+  let A := Matrix.of fun i j => φ (Hm (a i) (a j))
+  have hs (i j) : A i j = A j i := congrArg φ (hessY_symm Y f _ _)
+  have h0 (i j) : MvPowerSeries.coeff 0 (A i j) = 0 := by
+    simp only [A,Matrix.of_apply,φ,coeToMvPowerSeries.ringHom_apply,coeff_coe,
+      hHm,hessY,ha,and_self,if_true,← constantCoeff_eq,← eval_zero]
+    exact eval_zero_of_isWH_pos (pderiv_isWH (pderiv_f_isWH H.hom (a i)) (a j)).1
+      (by have := H.big (a i); have := H.big (a j); omega)
+  have iso (u : Fin Y.card → ℂ) (hu : ∀ i, Germ.quad A i u = 0) : u = 0 := by
+    let v (j : Fin n) : ℂ := if h : j ∈ Y then u (e.symm ⟨j,h⟩) else 0
+    have va (j) : v (a j) = u j := by simp [v,a]
+    have vz (j) (hj : j ∉ Y) : v j = 0 := by simp [v,hj]
+    have hvY (j) (hj : v j ≠ 0) : j ∈ Y := Classical.byContradiction fun hn => hj (vz j hn)
+    suffices v = 0 from funext fun j => (va j).symm.trans (congrFun this (a j))
+    apply H.common_zero
+    intro i
+    have hfi := pderiv_f_isWH H.hom i
+    have hwpos := H.pos
+    have hbig := H.big
+    have key := taylor2 (pderiv i f) 0 v (fun a b c ha hb hc => by
+      have := hY a (hvY a ha); have := hY b (hvY b hb); have := hY c (hvY c hc)
+      exact pderiv3_zero hfi a b c (by omega) (hwpos a))
+    rw [zero_add] at key
+    rw [key]
+    have e0 : eval 0 (pderiv i f) = 0 :=
+      eval_zero_of_isWH_pos hfi (by have := hbig i; omega)
+    have e1 : ∀ c, eval 0 (pderiv c (pderiv i f)) = 0 := fun c =>
+      eval_zero_of_isWH_pos (pderiv_isWH hfi c).1 (by have := hbig i; have := hbig c; omega)
+    have e2 : ∑ c, ∑ b, v c * v b * eval 0 (pderiv b (pderiv c (pderiv i f))) = 0 := by
+      refine (restrict _ ?_).trans ?_
+      · intro j hj; simp [vz j hj]
+      rw [← hu i,Germ.quad]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      refine (restrict _ ?_).trans ?_
+      · intro b hb; simp [vz b hb]
       refine Finset.sum_congr rfl fun b _ => ?_
-      rw [Derivation.leibniz, smul_eq_mul, smul_eq_mul]; ring
-    have h3 : ∑ a, k a * ∑ b, Hm a b * pderiv j (k b) = 0 := by
-      have : ∑ a, k a * ∑ b, Hm a b * pderiv j (k b) =
-          ∑ b, (∑ a, Hm b a * k a) * pderiv j (k b) := by
-        simp_rw [Finset.mul_sum, Finset.sum_mul]
-        rw [Finset.sum_comm]
-        refine Finset.sum_congr rfl fun b _ => Finset.sum_congr rfl fun a _ => ?_
-        rw [show Hm a b = Hm b a from hessY_symm Y f a b]; ring
-      rw [this]; exact Finset.sum_eq_zero fun b _ => by rw [hkrow b, zero_mul]
-    have h2 : ∑ a, k a * ∑ b, (pderiv j (Hm a b) * k b + Hm a b * pderiv j (k b)) = 0 := by
-      exact Finset.sum_eq_zero fun a _ => by rw [h1 a, mul_zero]
-    simp_rw [Finset.mul_sum, mul_add, Finset.sum_add_distrib] at h2
-    simp_rw [Finset.mul_sum] at h3
-    rw [h3, add_zero] at h2
-    rw [← h2]
-    refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
-    ring
-  obtain ⟨v, hv0, hvk, hvq⟩ := lowest_order_quadratic k (fun j a b => pderiv j (Hm a b)) hk0 hid
-  have hvY : ∀ a, v a ≠ 0 → a ∈ Y := by
-    intro a ha; by_contra hc; exact ha (hvk a (hkY a hc))
-  -- The vector `v` gives a nonzero critical point.
-  apply hv0
-  apply H.common_zero
-  intro i
-  have hfi := pderiv_f_isWH H.hom i
-  have hwpos := H.pos
-  have hbig := H.big
-  have key := taylor2 (pderiv i f) 0 v (fun a b c ha hb hc => by
-    have := hY a (hvY a ha); have := hY b (hvY b hb); have := hY c (hvY c hc)
-    exact pderiv3_zero hfi a b c (by omega) (hwpos a))
-  rw [zero_add] at key
-  rw [key]
-  have e0 : eval 0 (pderiv i f) = 0 :=
-    eval_zero_of_isWH_pos hfi (by have := hbig i; omega)
-  have e1 : ∀ c, eval 0 (pderiv c (pderiv i f)) = 0 := fun c =>
-    eval_zero_of_isWH_pos (pderiv_isWH hfi c).1 (by have := hbig i; have := hbig c; omega)
-  have e2 : ∑ c, ∑ b, v c * v b * eval 0 (pderiv b (pderiv c (pderiv i f))) = 0 := by
-    rw [← hvq i]
-    refine Finset.sum_congr rfl fun c _ => Finset.sum_congr rfl fun b _ => ?_
-    by_cases hc : v c = 0
-    · simp [hc]
-    by_cases hb : v b = 0
-    · simp [hb]
-    have hcY := hvY c hc; have hbY := hvY b hb
-    simp only [hHm, hessY, hcY, hbY, and_self, if_true]
-    rw [pderiv_comm' c i, pderiv_comm' b i]
-    ring
-  rw [e0, e2, Finset.sum_eq_zero (fun c _ => by rw [e1 c, mul_zero])]; ring
+      simp only [va,A,Matrix.of_apply,φ,coeToMvPowerSeries.ringHom_apply,coeff_coe,
+        hHm,hessY,ha,and_self,if_true,first_coeff_eval]
+      rw [pderiv_comm' (a j) i,pderiv_comm' (a b) i]
+      ring
+    rw [e0, e2, Finset.sum_eq_zero (fun c _ => by rw [e1 c, mul_zero])]; ring
+  have hd := (Germ.hessian_by_rank A hs h0 (Filter.Eventually.of_forall iso)).2
+  letI : IsDomain (Germ.PS n) := NoZeroDivisors.to_isDomain _
+  apply hd
+  apply Matrix.exists_mulVec_eq_zero_iff.mp
+  refine ⟨fun i => φ (k (a i)), ?_, ?_⟩
+  · intro hz
+    apply hk0
+    funext j
+    by_cases hj : j ∈ Y
+    · have h := congrFun hz (e.symm ⟨j,hj⟩)
+      change φ (k (a (e.symm ⟨j,hj⟩))) = 0 at h
+      apply MvPolynomial.coe_injective (Fin n) ℂ
+      simpa [a,φ] using h
+    exact hkY j hj
+  · funext i
+    have hr := hkrow (a i)
+    rw [restrict (fun j => Hm (a i) j * k j) (fun j hj => by simp [hkY j hj])] at hr
+    simpa only [Matrix.mulVec,dotProduct,A,Matrix.of_apply,map_sum,map_mul,map_zero,
+      Pi.zero_apply] using congrArg φ hr
 
 end Yau

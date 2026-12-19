@@ -2,7 +2,7 @@
 
 Read the [proof guide](Proof.md) first for the argument. This page then tells you where each step is implemented and what the supporting files contribute. All source links below are relative to [`RequestProject/Yau/`](../RequestProject/Yau/), except the entry point.
 
-The library contains the entry point and 75 modules. Its mathematical definitions use the same objects as the paper: the Jacobian ideal, the Milnor algebra, weighted homogeneous components, and homogeneous derivations.
+The library contains the entry point and 81 modules. Its mathematical definitions use the same objects as the paper: the Jacobian ideal, the Milnor algebra, weighted homogeneous components, and homogeneous derivations.
 
 ## Analytic theorem and supporting modules
 
@@ -13,9 +13,13 @@ For the rationally graded analytic theorem start with the first row. See
 | --- | --- |
 | [RationalGerm.lean](../RequestProject/Yau/Final/RationalGerm.lean), [GermEndpoint.lean](../RequestProject/Yau/Final/GermEndpoint.lean), [AnalyticEndpoint.lean](../RequestProject/Yau/Final/AnalyticEndpoint.lean) | Rational grading, analytic germ, and comparison with the polynomial presentation. |
 | [Potential.lean](../RequestProject/Yau/Sec2_Splitting/Potential.lean) | Unique lifts, linear correspondence, minimal degree and reduced quotient. |
+| [CohenMacaulay.lean](../RequestProject/Yau/CommAlg/CohenMacaulay.lean) | The two appendix formulas from a depth witness and a parameter ideal. |
+| [FamilyRing.lean](../RequestProject/Yau/Sec3_Radical/FamilyRing.lean) | Extension of analytic germs by one variable, relative Jacobian ideal and zero section. |
+| [LeadingDet.lean](../RequestProject/Yau/Sec3_Radical/LeadingDet.lean), [QuadraticJets.lean](../RequestProject/Yau/Sec3_Radical/QuadraticJets.lean) | Lemma 3.1, including the maximal nonsingular restriction, linear determinant coefficient and cubic vanishing. |
+| [HilbertPolynomial.lean](../RequestProject/Yau/CommAlg/HilbertPolynomial.lean), [Parameters.lean](../RequestProject/Yau/CommAlg/Parameters.lean) | Hilbert–Samuel polynomial, existence of multiplicity, associativity, length formula for regular parameters and comparison on minimal primes. |
 | [FormalHessian.lean](../RequestProject/Yau/Sec3_Radical/FormalHessian.lean), [QuadraticGerm.lean](../RequestProject/Yau/Sec3_Radical/QuadraticGerm.lean) | Formal series and quadratic coefficient blocks. |
 | [SeriesDimension.lean](../RequestProject/Yau/Sec3_Radical/SeriesDimension.lean), [SeriesRegular.lean](../RequestProject/Yau/Sec3_Radical/SeriesRegular.lean) | Noetherianity and regularity in formal power series. |
-| [GermFamily.lean](../RequestProject/Yau/Sec3_Radical/GermFamily.lean), [GeneralMilnor.lean](../RequestProject/Yau/Sec3_Radical/GeneralMilnor.lean) | Colength under nilpotent perturbations and comparison by finite truncation. |
+| [GermFamily.lean](../RequestProject/Yau/Sec3_Radical/GermFamily.lean), [GeneralMilnor.lean](../RequestProject/Yau/Sec3_Radical/GeneralMilnor.lean) | Multiplicity comparison on the quotient by the unchanged derivatives and transfer by finite truncation. |
 | [AnalyticFamily.lean](../RequestProject/Yau/Sec3_Radical/AnalyticFamily.lean), [GeometricFamily.lean](../RequestProject/Yau/Sec3_Radical/GeometricFamily.lean) | Uniform critical locus, Milnor numbers and extended lengths. |
 | [AbstractOrbit.lean](../RequestProject/Yau/Sec4_Proof/AbstractOrbit.lean), [GradedOrbit.lean](../RequestProject/Yau/Sec4_Proof/GradedOrbit.lean), [Components.lean](../RequestProject/Yau/Sec4_Proof/Components.lean) | Abstract graded orbit lemma and decomposition of derivations. |
 | [LocalAndSplit.lean](../RequestProject/Yau/Appendix/LocalAndSplit.lean) | Local Milnor algebra, geometric splitting and stability of potentials. |

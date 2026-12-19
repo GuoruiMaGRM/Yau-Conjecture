@@ -53,8 +53,95 @@ import RequestProject.Yau
 #check Yau.Germ.regular_last
 #print axioms Yau.Germ.regular_last
 
-#check Yau.Germ.colength_eq
-#print axioms Yau.Germ.colength_eq
+#print Yau.Samuel.components
+#print Yau.Samuel.mult
+#print Yau.Samuel.HasMultiplicity
+#print Yau.Samuel.PermReg
+#print Yau.Germ.cubicBlocks
+#print Yau.Germ.represents
+#print Yau.Germ.isolatedPair
+
+#check Yau.Pencil.invertible_member
+#print axioms Yau.Pencil.invertible_member
+
+#check Yau.Pencil.factor_row
+#print axioms Yau.Pencil.factor_row
+
+#check Yau.Pencil.first_coefficient
+#print axioms Yau.Pencil.first_coefficient
+
+#check Yau.Germ.det_initial
+#print axioms Yau.Germ.det_initial
+
+#check Yau.Germ.hessian_by_rank
+#print axioms Yau.Germ.hessian_by_rank
+
+#check Yau.Germ.cubic_jets
+#print axioms Yau.Germ.cubic_jets
+
+#check Yau.Germ.extract_block
+#print axioms Yau.Germ.extract_block
+
+#check Yau.Germ.lemma31_of_degree
+#print axioms Yau.Germ.lemma31_of_degree
+
+#check Yau.Germ.lemma31
+#print axioms Yau.Germ.lemma31
+
+#check Yau.Samuel.hilbert_polynomial
+#print axioms Yau.Samuel.hilbert_polynomial
+
+#check Yau.Samuel.mult_spec
+#print axioms Yau.Samuel.mult_spec
+
+#check Yau.Samuel.hilbert_samuel_associativity
+#print axioms Yau.Samuel.hilbert_samuel_associativity
+
+#check Yau.Samuel.parameter_count
+#print axioms Yau.Samuel.parameter_count
+
+#check Yau.Samuel.parameter_multiplicity
+#print axioms Yau.Samuel.parameter_multiplicity
+
+#check Yau.Samuel.parameter_comparison
+#print axioms Yau.Samuel.parameter_comparison
+
+#print Yau.Samuel.DepthAtLeast
+#print Yau.Germ.Parameter.relativeJacobian
+#print Yau.Germ.Parameter.sectionIdeal
+
+#check Yau.Samuel.regular_parameters
+#print axioms Yau.Samuel.regular_parameters
+
+#check Yau.Samuel.finite_colength
+#print axioms Yau.Samuel.finite_colength
+
+#check Yau.Samuel.cm_parameter
+#print axioms Yau.Samuel.cm_parameter
+
+#check Yau.Germ.family_radical
+#print axioms Yau.Germ.family_radical
+
+#check Yau.Germ.Parameter.relative_radical
+#print axioms Yau.Germ.Parameter.relative_radical
+
+#check Yau.Germ.Parameter.relative_zero_section
+#print axioms Yau.Germ.Parameter.relative_zero_section
+
+#check Yau.Germ.formal_regular
+#print axioms Yau.Germ.formal_regular
+
+#check Yau.Germ.compare_base
+#print axioms Yau.Germ.compare_base
+
+#check Yau.Germ.compare_jac
+#print axioms Yau.Germ.compare_jac
+
+#check Yau.Germ.perturb_by_multiplicity
+#print axioms Yau.Germ.perturb_by_multiplicity
+
+#check Yau.Germ.analytic_pert
+#print axioms Yau.Germ.analytic_pert
 
 #check Yau.Germ.analytic_square
 #print axioms Yau.Germ.analytic_square
@@ -115,6 +202,17 @@ import RequestProject.Yau
 
 #check Yau.agvTheorem148_one_variable
 #print axioms Yau.agvTheorem148_one_variable
+
+-- Check that the audited results occur in the proof term of the main theorem.
+open Lean in
+run_cmd do
+  let env ← getEnv
+  let (_, s) := ((Lean.CollectAxioms.collect ``Yau.Germ.yau_rational_germ_of_agv148).run env).run {}
+  for t in #[``Yau.Samuel.hilbert_samuel_associativity, ``Yau.Samuel.parameter_multiplicity,
+             ``Yau.Germ.perturb_by_multiplicity, ``Yau.lemma34_of_agv148, ``Yau.Setup.hessY_det_ne_zero,
+             ``Yau.Samuel.regular_parameters, ``Yau.Germ.hessian_by_rank, ``Yau.Pencil.invertible_member, ``Yau.Germ.det_initial] do
+    unless s.visited.contains t do throwError "Missing dependency {t}"
+    logInfo m!"Verified dependency {t}"
 
 -- Check the union of dependencies of all project theorems, including
 -- generated theorem declarations, with a shared visited set.

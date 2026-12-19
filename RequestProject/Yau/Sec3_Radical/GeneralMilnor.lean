@@ -1,89 +1,6 @@
-import RequestProject.Yau.Appendix.Isolated
-import RequestProject.Yau.Sec3_Radical.SeriesRegular
 import RequestProject.Yau.Sec3_Radical.GermFamily
-import RequestProject.Yau.Sec3_Radical.FormalHessian
-import RequestProject.Yau.Appendix.AnalyticMilnor
-
 open MvPowerSeries IsLocalRing
 noncomputable section
-namespace Yau.Germ
-variable {n : ℕ} {A : Type*} [CommRing A]
-def jac (g : Fin n → A) := Ideal.span (Set.range g)
-def pert (g b : Fin n → A) (a : A) (s : Finset (Fin n)) (j : Fin n) :=
-  g j + a * (if j ∈ s then b j else 0)
-
-lemma same_radical (g b : Fin n → A) (a : A) (Y : Set (Fin n))
-    (ha : a ∈ (Ideal.span (g '' Y)).radical) (hb : ∀ i ∈ Y, b i = 0)
-    (s : Finset (Fin n)) : (jac (pert g b a s)).radical = (jac g).radical := by
-  have hK (u : Fin n → A) (hu : ∀ i ∈ Y, u i = g i) : a ∈ (jac u).radical := by
-    refine Ideal.radical_mono (show Ideal.span (g '' Y) ≤ jac u from ?_) ha
-    apply Ideal.span_le.mpr
-    rintro _ ⟨i,hi,rfl⟩
-    exact Ideal.subset_span ⟨i,hu i hi⟩
-  have h0 := hK g (fun _ _ => rfl)
-  have h1 := hK (pert g b a s) (fun i hi => by simp [pert,hb i hi])
-  apply le_antisymm
-  · rw [Ideal.radical_le_radical_iff,jac,Ideal.span_le]
-    rintro _ ⟨i,rfl⟩
-    exact Ideal.add_mem _ (Ideal.le_radical (Ideal.subset_span ⟨i,rfl⟩))
-      (Ideal.mul_mem_right _ _ h0)
-  · rw [Ideal.radical_le_radical_iff,jac,Ideal.span_le]
-    rintro _ ⟨i,rfl⟩
-    have e : pert g b a s i ∈ (jac (pert g b a s)).radical :=
-      Ideal.le_radical (Ideal.subset_span ⟨i,rfl⟩)
-    simpa [pert] using Ideal.sub_mem _ e
-      (Ideal.mul_mem_right (if i ∈ s then b i else 0) _ h1)
-
-lemma jac_split (g : Fin n → A) (i : Fin n) :
-    jac g = Ideal.span (g '' {j | j ≠ i}) ⊔ Ideal.span {g i} := by
-  rw [jac,← Ideal.span_union]
-  congr 1
-  ext x
-  constructor
-  · rintro ⟨j,rfl⟩
-    by_cases e : j = i
-    · subst j; exact Or.inr rfl
-    exact Or.inl ⟨j,e,rfl⟩
-  · rintro (⟨j,_,rfl⟩|h)
-    · exact ⟨j,rfl⟩
-    exact ⟨i, (Set.mem_singleton_iff.mp h).symm⟩
-
-theorem milnor_pert (g b : Fin n → Series n) (a : Series n) (Y : Set (Fin n))
-    (ha : a ∈ (Ideal.span (g '' Y)).radical) (hb : ∀ i ∈ Y, b i = 0)
-    (hg : ∀ i, g i ∈ maximalIdeal (Series n))
-    (hi : ∀ i, X i ∈ (jac g).radical) (s : Finset (Fin n)) :
-    size (jac (pert g b a s)) = size (jac g) := by
-  classical
-  have hreg (t : Finset (Fin n)) (i : Fin n) :
-      regularMod (Ideal.span (pert g b a t '' {j | j ≠ i})) (pert g b a t i) := by
-    have hm : jac g ≤ maximalIdeal (Series n) := Ideal.span_le.mpr (Set.range_subset_iff.mpr hg)
-    have he := same_radical g b a Y ha hb t
-    apply regular_last
-    · intro j
-      have h : pert g b a t j ∈ (jac (pert g b a t)).radical :=
-        Ideal.le_radical (Ideal.subset_span ⟨j,rfl⟩)
-      rw [he] at h
-      exact (inferInstance : (maximalIdeal (Series n)).IsPrime).isRadical (Ideal.radical_mono hm h)
-    · intro j; rw [← jac, he]; exact hi j
-  induction s using Finset.induction_on with
-  | empty => simp [show pert g b a ∅ = g by funext j; simp [pert]]
-  | @insert i s his ih =>
-    rw [← ih,jac_split _ i,jac_split (pert g b a s) i]
-    have he : pert g b a (insert i s) '' {j | j ≠ i} = pert g b a s '' {j | j ≠ i} :=
-      Set.image_congr fun j hj => by simp [pert,show j ≠ i from hj]
-    rw [he]
-    apply replace_one
-    · rw [← he]; exact hreg _ _
-    · exact hreg _ _
-    · by_cases hy : i ∈ Y
-      · simp [pert,hb i hy]
-      have hle : Ideal.span (g '' Y) ≤ Ideal.span (pert g b a s '' {j | j ≠ i}) := by
-        apply Ideal.span_mono
-        rintro _ ⟨j,hj,rfl⟩
-        exact ⟨j,show j ≠ i from fun e => hy (e ▸ hj),by simp [pert,hb j hj]⟩
-      simpa [pert,his] using neg_mem (Ideal.mul_mem_right (b i) _ (Ideal.radical_mono hle ha))
-end Yau.Germ
-
 namespace Yau.Germ
 variable {n : ℕ}
 set_option maxHeartbeats 1800000 in
@@ -195,7 +112,7 @@ lemma analytic_pert (g b : Fin n → ConvSeries n) (a : ConvSeries n) (Y : Set (
       have h := Ideal.map_radical_le (ConvSeries n).val (Ideal.mem_map_of_mem (ConvSeries n).val (hi i))
       rw [jac_map] at h
       simpa using h
-    have h := milnor_pert (fun i => (g i).val) (fun i => (b i).val) a.val Y ha'
+    have h := perturb_by_multiplicity (fun i => (g i).val) (fun i => (b i).val) a.val Y ha'
       (by intro i hy; simp [hb i hy])
       (by intro i; change ¬ IsUnit _; simp [MvPowerSeries.isUnit_iff_constantCoeff,hg i]) hi'
       Finset.univ

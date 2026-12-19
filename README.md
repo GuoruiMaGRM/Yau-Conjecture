@@ -6,6 +6,13 @@ The paper proves that the moduli algebra of an isolated weighted homogeneous hyp
 
 See [Verification scope](docs/VerificationScope.md) for the exact hypotheses, the analytic quotient, the scope of the auxiliary lemmas, and the axiom check.
 
+The [quadratic germ proof](RequestProject/Yau/Sec3_Radical/QuadraticJets.lean)
+uses the [matrix pencil argument](RequestProject/Yau/Sec3_Radical/LeadingDet.lean).
+The square family uses [Hilbert–Samuel associativity](RequestProject/Yau/CommAlg/HilbertPolynomial.lean)
+and the [regular parameter formula](RequestProject/Yau/CommAlg/Parameters.lean).
+Run `lake env lean Audit.lean` after building to check the dependency paths
+and the union of axioms for the project theorems.
+
 ## What the theorem says
 
 Let $`f`$ be weighted homogeneous with positive weights and an isolated critical point at the origin. Write $`\mathcal O=\mathbb C\lbrace x_1,\ldots,x_n\rbrace`$. Its Milnor algebra and moduli algebra are

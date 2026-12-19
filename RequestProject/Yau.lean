@@ -1,3 +1,6 @@
+import RequestProject.Yau.Sec3_Radical.FamilyRing
+import RequestProject.Yau.Sec3_Radical.QuadraticJets
+import RequestProject.Yau.CommAlg.HilbertPolynomial
 import RequestProject.Yau.Sec3_Radical.GeometricFamily
 import RequestProject.Yau.Final.RationalGerm
 import RequestProject.Yau.Appendix.LocalAndSplit

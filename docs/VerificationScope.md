@@ -40,30 +40,80 @@ Names below are relative to the namespace `Yau`.
 | --- | --- |
 | Graded splitting, elimination of quadratic terms | `graded_splitting`, `Setup.cubic`, `splitting_critical` |
 | Lifts, potentials and the minimal degree argument | `Setup.full_lift`, `Setup.potential_bijection`, `potential_linear`, `stable_potential`, `Setup.minimum_full` |
-| Quadratic blocks and square exclusion | `Germ.quadratic_presentation`, `Setup.hessY_det_ne_zero`, `Setup.square` |
+| Quadratic blocks and square exclusion | `Germ.lemma31`, `Pencil.invertible_member`, `Germ.det_initial`, `Setup.hessY_det_ne_zero`, `Setup.square` |
+| Appendix on multiplicities | `Samuel.hilbert_polynomial`, `Samuel.mult_spec`, `Samuel.hilbert_samuel_associativity`, `Samuel.parameter_multiplicity` |
+| Lemma 3.3, comparison | `Germ.formal_regular`, `Samuel.parameter_comparison`, `Germ.compare_jac`, `Germ.perturb_by_multiplicity`, `Germ.analytic_pert` |
 | Square families | `Germ.analytic_square`, `Germ.analytic_family`, `Germ.geometric_family` |
 | Passage through the local deformation lemma | `lemma34_of_agv148`, `Germ.square_of_agv148`, `Germ.radical_of_agv148` |
 | Orbit and reduced quotient | `graded_orbit`, `Setup.quotient_reduced` |
 | Graded decomposition | `Components.finite_decomposition` |
 | Local comparisons and relations | `local_milnor`, `milnorAlgebraEquivAnalytic_mk`, `syzygy`, `syzygy_unique`, `derivation_mem_maximalIdeal` |
 
-## Differences from the article
+## Lemma 3.1
 
-* Lemma 3.1 takes the displayed symmetric quadratic presentation as input.
-  Its hypotheses specify the necessary vanishing coefficients and isolation
-  of the gradient equations on the slice where the first block is zero.
-  The coefficient ring allows formal series. The statement does not parse
-  an arbitrary analytic function into those blocks.
-* Lemma 3.3 uses regular sequences in formal power series, finite truncation
-  and a length comparison for commuting operators differing by a nilpotent.
-  This gives a separate proof of the needed equalities, without formalizing
-  the general Hilbert–Samuel associativity formula quoted in the appendix.
-  The geometric version proves constancy of both the local Milnor number
-  and the extended length, and a common neighborhood for all parameters.
-  It does not prove the general analytic Nullstellensatz or independently
-  deduce finite colength from geometric isolation for arbitrary germs.
-  In the weighted homogeneous application finite colength is proved before
-  applying the finite-dimensional family theorem.
+`Germ.represents` specifies the Taylor coefficients in the first block of
+variables, for each nearby value of the second block. They are polynomials of
+degree at most two in the second block, with symmetric quadratic part.
+`Germ.cubicBlocks` expresses the absence of terms of total degree below three.
+`Germ.isolatedPair` uses both partial Fréchet derivatives on a neighborhood.
+The entry point `Germ.lemma31_of_degree` starts with the Taylor coefficients
+in the first block given as polynomials of degree at most two in the second.
+It constructs H, L and c by differentiation and reconstructs each polynomial
+by Taylor expansion. It tests independence of the gradient pairing on constant
+vectors, including the coordinate vectors. The matrices use formal series,
+so no convergence of the extracted coefficients is needed for the conclusion.
+
+`Germ.lemma31` derives the gradient equations on the slice. The pencil proof
+maximizes the dimension of a nonsingular restriction over all members of the
+linear system. It extracts the linear determinant coefficient by factoring
+out the parameter from the last row and evaluating the remaining determinant
+at zero. The degree-q term of the series determinant is checked coefficient by
+coefficient. The result includes the vanishing of the vector in a relation
+independent of the second block. The weighted polynomial application
+`Setup.hessY_det_ne_zero` uses the same `Germ.hessian_by_rank` on the selected
+submatrix, after computing the slice by polynomial Taylor expansion.
+
+## Lemma 3.3 and the appendix
+
+In a Noetherian ring, for a finite-colength ideal Q and an upper bound r
+on prime coheights, `Samuel.mult Q I r` uses the limit of
+r! times length(R/(I + Q^n)) divided by n^r. The existence proof includes
+eventual polynomiality and a degree bound. The associativity formula sums over
+minimal primes of coheight r. The weights are lengths of the local rings
+at those primes. For I = P the Hilbert function computes the quotient
+component directly in R. No choice of multiplicities or component weights
+is required from the caller.
+
+`Samuel.cm_parameter` takes a witness of depth at least n and n elements
+generating a maximal-primary ideal. It proves finite length, the parameter
+formula and associativity. The depth witness may be any regular sequence
+of length n contained in the maximal ideal. The proof establishes regularity
+of the specified parameters in every order.
+
+For regular parameters the proof counts all the quotients by powers of Q
+and takes the limit. This proves the length formula used in the appendix
+without developing the general Koszul homology theorem cited there.
+`Germ.compare_jac` passes to the quotient by the unchanged derivatives.
+The other two tuples coincide modulo every minimal prime. The comparison
+uses associativity twice and the regular parameter formula twice.
+
+`Germ.Parameter.relative_radical` identifies the radicals in the joint
+convergent series ring in x and t. Under finite colength,
+`Germ.Parameter.relative_zero_section` identifies that radical with the
+radical of the ideal generated by the spatial coordinates.
+
+For convergent series the proof uses finite truncations to transfer
+colengths to formal series and back. It establishes regularity there.
+The full Noetherian and Cohen–Macaulay theory of
+the convergent series ring lies outside this proof. `Germ.geometric_family` takes geometric isolation
+and proves the common critical set, critical value, and equality of both
+extended lengths and finranks for all complex parameters. The proof
+distinguishes the infinite-length case. It does not derive finite colength
+from geometric isolation for arbitrary analytic germs. This implication is
+proved for the weighted application before using `Germ.analytic_family`.
+
+## Other scope notes
+
 * Lemma 4.1 uses a graded algebra with homogeneous generators. The conclusion
   says that the image of every derivative in the reduced quotient is zero.
   The proof derives the needed vanishing condition from finite dimensionality.

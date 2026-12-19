@@ -92,7 +92,7 @@ lemma auto_transfer (E : Poly n ≃ₐ[ℂ] Poly n)
     (hE : ∀ j, (E (X j)).IsWeightedHomogeneous w (w j))
     (hE' : ∀ j, (E.symm (X j)).IsWeightedHomogeneous w (w j)) :
     (IsIsolatedSingularity f ↔ IsIsolatedSingularity (E f)) ∧
-      (NoNegDer w (E f) → NoNegDer w f) := by
+      (GradedLink w f w (E f) ∧ (NoNegDer w (E f) → NoNegDer w f)) := by
   have h1 : ∀ p e, p.IsWeightedHomogeneous w e → (E p).IsWeightedHomogeneous w e :=
     fun p e hp => algHom_isWH (E : Poly n →ₐ[ℂ] Poly n) hE hp
   have h2 : ∀ q e, q.IsWeightedHomogeneous w e →
@@ -100,7 +100,7 @@ lemma auto_transfer (E : Poly n ≃ₐ[ℂ] Poly n)
     fun q e hq => ⟨E.symm q, algHom_isWH (E.symm : Poly n →ₐ[ℂ] Poly n) hE' hq, by simp⟩
   have h3 : ∀ p, (E : Poly n →ₐ[ℂ] Poly n) p ∈ jacobianIdeal (E f) ↔ p ∈ jacobianIdeal f :=
     fun p => mem_jac_equiv_iff E f p
-  exact ⟨isolated_transfer _ h2 h3, noNegDer_transfer _ h1 h2 h3⟩
+  exact ⟨isolated_transfer _ h2 h3, graded_transfer _ h1 h2 h3, noNegDer_transfer _ h1 h2 h3⟩
 
 end auto
 

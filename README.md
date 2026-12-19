@@ -71,13 +71,14 @@ The **[proof guide](docs/Proof.md)** explains these steps in the paper's order, 
 
 ## Using the Lean project
 
-The entry point is [`RequestProject/Yau.lean`](RequestProject/Yau.lean). The main theorem following the accompanying paper is `Yau.yau_conjecture_of_agv148` in [`Final/ThreeNewLocal.lean`](RequestProject/Yau/Final/ThreeNewLocal.lean). Its textbook hypothesis is described in the [code guide](docs/CodeGuide.md#main-theorem).
+The entry point is [`RequestProject/Yau.lean`](RequestProject/Yau.lean). For the analytic Tjurina quotient with rational weights, start with [`Yau.Germ.yau_rational_germ_of_agv148`](RequestProject/Yau/Final/RationalGerm.lean). Its integer-weight version is [`Yau.Germ.yau_germ_of_agv148`](RequestProject/Yau/Final/GermEndpoint.lean). The polynomial entry point is `Yau.yau_conjecture_of_agv148` in [`Final/ThreeNewLocal.lean`](RequestProject/Yau/Final/ThreeNewLocal.lean). Its textbook hypothesis is described in the [code guide](docs/CodeGuide.md#main-theorem).
 
 The project uses **Lean 4.28.0** and a pinned Mathlib dependency. From the repository root, with Lean available, run:
 
 ```sh
 lake exe cache get
 lake build
+lake env lean Audit.lean
 ```
 
 [`lean-toolchain`](lean-toolchain) selects Lean; [`lakefile.toml`](lakefile.toml) defines the library and dependency; [`lake-manifest.json`](lake-manifest.json) fixes the dependency revisions.

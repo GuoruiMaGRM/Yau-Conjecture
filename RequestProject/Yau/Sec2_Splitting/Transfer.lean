@@ -40,6 +40,18 @@ lemma noNegDer_of_jac_eq_top {w : Fin n → ℕ} {f : Poly n} (h : jacobianIdeal
   haveI : Subsingleton (MilnorAlgebra f) := Ideal.Quotient.subsingleton_iff.mpr h
   ext a; exact Subsingleton.elim _ _
 
+/-- A graded isomorphism, with the image of every graded piece specified. -/
+def GradedLink (w : Fin m → ℕ) (f : Poly m) (u : Fin n → ℕ) (g : Poly n) :=
+  ∃ e : MilnorAlgebra f ≃ₐ[ℂ] MilnorAlgebra g,
+    ∀ j : ℕ, ∀ x, e x ∈ gradedPiece u g j ↔ x ∈ gradedPiece w f j
+
+lemma GradedLink.trans {k : ℕ} {w : Fin m → ℕ} {u : Fin n → ℕ} {v : Fin k → ℕ}
+    {f : Poly m} {g : Poly n} {r : Poly k}
+    (a : GradedLink w f u g) (b : GradedLink u g v r) : GradedLink w f v r := by
+  obtain ⟨e,he⟩ := a
+  obtain ⟨e',he'⟩ := b
+  exact ⟨e.trans e',fun j x => (he' j (e x)).trans (he j x)⟩
+
 section transfer
 
 variable {w : Fin m → ℕ} {w' : Fin n → ℕ} {f : Poly m} {g : Poly n}
@@ -83,6 +95,19 @@ lemma isolated_transfer : IsIsolatedSingularity f ↔ IsIsolatedSingularity g :=
     exact Module.Finite.equiv e.toLinearEquiv
   · intro h; haveI : Module.Finite ℂ (MilnorAlgebra g) := h
     exact Module.Finite.equiv e.symm.toLinearEquiv
+
+include h1 h2 h3 in
+lemma graded_transfer : GradedLink w f w' g := by
+  obtain ⟨e, he⟩ := exists_milnor_equiv ψ h2 h3
+  refine ⟨e,fun j x => ⟨fun hx => ?_,fun hx => ?_⟩⟩
+  · obtain ⟨q,hq,hqe⟩ := mem_gradedPiece_nat hx
+    obtain ⟨p,hp,rfl⟩ := h2 q j hq
+    rw [← he] at hqe
+    rw [← e.injective hqe]
+    exact mk_mem_gradedPiece hp
+  · obtain ⟨p,hp,rfl⟩ := mem_gradedPiece_nat hx
+    rw [he]
+    exact mk_mem_gradedPiece (h1 _ _ hp)
 
 include h1 h2 h3 in
 lemma noNegDer_transfer : NoNegDer w' g → NoNegDer w f := by

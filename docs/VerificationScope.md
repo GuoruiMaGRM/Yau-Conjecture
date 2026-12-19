@@ -1,47 +1,74 @@
 # Verification scope
 
-The target is vanishing of homogeneous derivations of negative degree. Run
-`lake exe cache get`, `lake build`, then `lake env lean Audit.lean` using the
-committed toolchain and manifest. Inspect both the theorem types and the
-axiom lists. The stratum theorem is a parameter of the implication, so
-`#print axioms` alone cannot identify it.
+Run these commands at the repository root with the pinned Lean toolchain.
 
-* `Yau.yau_conjecture_of_agv148` takes the stratum theorem in dimensions
-  at least two and concludes vanishing for the graded polynomial Milnor
-  algebra. The proof goes through the local statement of Lemma 3.4.
-* `Yau.yau_analytic_moduli_of_agv148` transports that result to the quotient
-  of convergent series by the extended Tjurina ideal. Its grading is the
-  image of the polynomial grading under the canonical comparison. The input
-  polynomial has positive integer weights and positive weighted degree.
-  Rational weights and polynomiality of homogeneous series are handled
-  separately in `Final/Rational.lean` and `Appendix/EulerModuli.lean`.
-* `Yau.AGVTheorem148For` uses a monomial basis, a nearby isolated critical
-  point with critical value zero, and equality of local Milnor numbers.
-  `varchenkoTheoremFor_of_AGV` uses the forward implication. The reverse
-  inclusion and the cases of zero and one variable have separate proofs.
+```sh
+lake exe cache get
+lake build
+lake env lean Audit.lean
+```
 
-## Auxiliary results
+Read the printed types as well as the axiom lists. A theorem parameter does
+not appear in the output of `#print axioms`.
 
-The formal proof uses special cases of some statements in the article.
-In particular, `Setup.hessY_det_ne_zero` treats the selected polynomial
-Hessian under the setup and weight assumptions. The general analytic-germ
-version of Lemma 3.1 is outside this statement. For Lemma 3.3,
-`squareDeformation_hyp` treats the low-weight polynomial deformation using
-regular sequences and homogenization. It does not establish the general
-analytic multiplicity argument or the entire family assertion for arbitrary
-analytic germs.
+## Main implication
 
-For Lemma 4.1, `orbit_of_coordinate_nilpotence` works in a polynomial
-presentation. It allows nonhomogeneous derivations, arbitrary homogeneous
-equations of sufficiently high degree, and coordinate iterates that vanish
-modulo a stable ideal. It takes the common-zero condition explicitly and
-concludes radical membership of each coordinate derivative. The application
-`Setup.orbit` uses the partial derivatives and no extra relations. Passing
-from an abstract graded algebra to such a presentation, and deducing the
-common-zero condition from finite dimensionality in that generality, are
-not part of this lemma.
+`Yau.Germ.yau_rational_germ_of_agv148` takes an analytic representative
+at zero, positive rational weights and weighted degree, coefficientwise
+homogeneity of its Taylor expansion, and an isolated critical point in the
+punctured-neighborhood sense. A complex derivation of the convergent-series
+Tjurina quotient that shifts all rational graded components by a fixed
+negative degree vanishes. The components are images of the homogeneous
+polynomials. The proof clears denominators of the weights, the degree of
+the series and the shift together. The integral version is
+`Yau.Germ.yau_germ_of_agv148`. Neither entry point takes finite dimensionality
+of the quotient as an extra hypothesis.
 
-Accordingly the formalization concerns the main implication under the AGV
-hypothesis and the auxiliary results used in that proof. The unrestricted
-claim that every statement in the article has been formalized exceeds its
-scope.
+The external mathematical input is the explicit parameter
+`∀ m, 2 ≤ m → Yau.AGVTheorem148For m`. Inspect the definition in
+[AGV148.lean](../RequestProject/Yau/Final/AGV148.lean). This is the
+neighborhood formulation of the zero-critical-value, constant-Milnor-number
+stratum for a monomial basis. The critical point may move. The reverse
+inclusion and the dimensions zero and one have Lean proofs. The forward
+inclusion for higher dimensions remains the textbook input.
+
+## Proof map
+
+Names below are relative to the namespace `Yau`.
+
+| Part | Declarations |
+| --- | --- |
+| Graded splitting, elimination of quadratic terms | `graded_splitting`, `Setup.cubic`, `splitting_critical` |
+| Lifts, potentials and the minimal degree argument | `Setup.full_lift`, `Setup.potential_bijection`, `potential_linear`, `stable_potential`, `Setup.minimum_full` |
+| Quadratic blocks and square exclusion | `Germ.quadratic_presentation`, `Setup.hessY_det_ne_zero`, `Setup.square` |
+| Square families | `Germ.analytic_square`, `Germ.analytic_family`, `Germ.geometric_family` |
+| Passage through the local deformation lemma | `lemma34_of_agv148`, `Germ.square_of_agv148`, `Germ.radical_of_agv148` |
+| Orbit and reduced quotient | `graded_orbit`, `Setup.quotient_reduced` |
+| Graded decomposition | `Components.finite_decomposition` |
+| Local comparisons and relations | `local_milnor`, `milnorAlgebraEquivAnalytic_mk`, `syzygy`, `syzygy_unique`, `derivation_mem_maximalIdeal` |
+
+## Differences from the article
+
+* Lemma 3.1 takes the displayed symmetric quadratic presentation as input.
+  Its hypotheses specify the necessary vanishing coefficients and isolation
+  of the gradient equations on the slice where the first block is zero.
+  The coefficient ring allows formal series. The statement does not parse
+  an arbitrary analytic function into those blocks.
+* Lemma 3.3 uses regular sequences in formal power series, finite truncation
+  and a length comparison for commuting operators differing by a nilpotent.
+  This gives a separate proof of the needed equalities, without formalizing
+  the general Hilbert–Samuel associativity formula quoted in the appendix.
+  The geometric version proves constancy of both the local Milnor number
+  and the extended length, and a common neighborhood for all parameters.
+  It does not prove the general analytic Nullstellensatz or independently
+  deduce finite colength from geometric isolation for arbitrary germs.
+  In the weighted homogeneous application finite colength is proved before
+  applying the finite-dimensional family theorem.
+* Lemma 4.1 uses a graded algebra with homogeneous generators. The conclusion
+  says that the image of every derivative in the reduced quotient is zero.
+  The proof derives the needed vanishing condition from finite dimensionality.
+  The main proof may use specialized polynomial versions of auxiliary results.
+
+The audit concerns the stated implications. It does not certify a line-by-line
+translation of the manuscript or the identification of the textbook's
+wording with its Lean formulation.

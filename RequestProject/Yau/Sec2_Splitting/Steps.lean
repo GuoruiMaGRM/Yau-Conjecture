@@ -70,12 +70,12 @@ lemma exists_v_of_linear {w : Fin n → ℕ} {d : ℕ} {f : Poly n} (hw : ∀ i,
     exact h1
 
 /-- The step for a variable of weight `d/2` with a nonzero square coefficient. -/
-lemma single_step {w : Fin (n + 1) → ℕ} {d : ℕ} {f : Poly (n + 1)} (hw : ∀ i, 0 < w i)
+lemma single_step_graded {w : Fin (n + 1) → ℕ} {d : ℕ} {f : Poly (n + 1)} (hw : ∀ i, 0 < w i)
     (hf : f.IsWeightedHomogeneous w d) (u : Fin (n + 1)) (hd : 2 * w u = d)
     (hc : eval 0 (pderiv u (pderiv u f)) ≠ 0) :
     ∃ F : Poly n, F.IsWeightedHomogeneous (w ∘ Fin.succAbove u) d ∧
       (IsIsolatedSingularity f → IsIsolatedSingularity F) ∧
-      (NoNegDer (w ∘ Fin.succAbove u) F → NoNegDer w f) := by
+      (GradedLink w f (w ∘ Fin.succAbove u) F ∧ (NoNegDer (w ∘ Fin.succAbove u) F → NoNegDer w f)) := by
   set c := eval 0 (pderiv u (pderiv u f)) with hc_def
   have hdeg : ∀ μ ∈ f.support, μ u ≤ 2 := by
     intro μ hμ
@@ -122,13 +122,13 @@ lemma single_step {w : Fin (n + 1) → ℕ} {d : ℕ} {f : Poly (n + 1)} (hw : �
   have hGF : G = sU u F := hG.eq_sU_psiU u
   obtain ⟨hiso2, hnn2⟩ := single_removal (w := w) (show c / 2 ≠ 0 by simpa using hc)
     (hσ.trans (by rw [← hGF]))
-  refine ⟨F, ?_, fun h => hiso2.mp (hiso1.mp h), fun h => hnn1 (hnn2 h)⟩
+  refine ⟨F, ?_, fun h => hiso2.mp (hiso1.mp h), hnn1.1.trans hnn2.1, fun h => hnn1.2 (hnn2.2 h)⟩
   have hFeq : psiU u (elem u 1 g f) = F := by
     rw [hσ, map_add, map_mul, map_pow, psiU_X_self, hGF, psiU_sU]; simp
   rw [← hFeq]; exact psiU_isWH u (elem_isWH' hgw hf)
 
 /-- The paired-variable step: `f=A+x_u B`, with a nonzero linear `x_v` term in `B`. -/
-lemma pair_step {w : Fin (n + 2) → ℕ} {d : ℕ} {f : Poly (n + 2)} (hw : ∀ i, 0 < w i)
+lemma pair_step_graded {w : Fin (n + 2) → ℕ} {d : ℕ} {f : Poly (n + 2)} (hw : ∀ i, 0 < w i)
     (hf : f.IsWeightedHomogeneous w d) (u : Fin (n + 2)) (v' : Fin (n + 1))
     {A B : Poly (n + 2)} (hfAB : f = A + X u * B) (hA : FreeOf u A) (hB : FreeOf u B)
     (hBw : B.IsWeightedHomogeneous w (w (Fin.succAbove u v')))
@@ -136,7 +136,7 @@ lemma pair_step {w : Fin (n + 2) → ℕ} {d : ℕ} {f : Poly (n + 2)} (hw : ∀
     (hc : eval 0 (pderiv (Fin.succAbove u v') B) ≠ 0) :
     ∃ F : Poly n, F.IsWeightedHomogeneous (w ∘ Fin.succAbove u ∘ Fin.succAbove v') d ∧
       (IsIsolatedSingularity f → IsIsolatedSingularity F) ∧
-      (NoNegDer (w ∘ Fin.succAbove u ∘ Fin.succAbove v') F → NoNegDer w f) := by
+      (GradedLink w f (w ∘ Fin.succAbove u ∘ Fin.succAbove v') F ∧ (NoNegDer (w ∘ Fin.succAbove u ∘ Fin.succAbove v') F → NoNegDer w f)) := by
   set v := Fin.succAbove u v' with hv_def
   have huv : u ≠ v := (Fin.succAbove_ne u v').symm
   set c := eval 0 (pderiv v B) with hc_def
@@ -215,6 +215,27 @@ lemma pair_step {w : Fin (n + 2) → ℕ} {d : ℕ} {f : Poly (n + 2)} (hw : ∀
     exact hA2u.eq_sU_psiU u
   obtain ⟨hiso3, hnn3⟩ := pair_removal (w := w) (u := u) (v' := v') (hf2.trans (by rw [← hA2eq]))
   exact ⟨F, psiU_isWH v' (psiU_isWH u hA2w), fun h => hiso3.mp (hiso2.mp (hiso1.mp h)),
-    fun h => hnn1 (hnn2 (hnn3 h))⟩
+    hnn1.1.trans (hnn2.1.trans hnn3.1), fun h => hnn1.2 (hnn2.2 (hnn3.2 h))⟩
+
+lemma single_step {w : Fin (n + 1) → ℕ} {d : ℕ} {f : Poly (n + 1)} (hw : ∀ i, 0 < w i)
+    (hf : f.IsWeightedHomogeneous w d) (u : Fin (n + 1)) (hd : 2 * w u = d)
+    (hc : eval 0 (pderiv u (pderiv u f)) ≠ 0) :
+    ∃ F : Poly n, F.IsWeightedHomogeneous (w ∘ Fin.succAbove u) d ∧
+      (IsIsolatedSingularity f → IsIsolatedSingularity F) ∧
+      (NoNegDer (w ∘ Fin.succAbove u) F → NoNegDer w f) := by
+  obtain ⟨F,hF,hi,_,hn⟩ := single_step_graded hw hf u hd hc
+  exact ⟨F,hF,hi,hn⟩
+
+lemma pair_step {w : Fin (n + 2) → ℕ} {d : ℕ} {f : Poly (n + 2)} (hw : ∀ i, 0 < w i)
+    (hf : f.IsWeightedHomogeneous w d) (u : Fin (n + 2)) (v' : Fin (n + 1))
+    {A B : Poly (n + 2)} (hfAB : f = A + X u * B) (hA : FreeOf u A) (hB : FreeOf u B)
+    (hBw : B.IsWeightedHomogeneous w (w (Fin.succAbove u v')))
+    (hd : w u + w (Fin.succAbove u v') = d)
+    (hc : eval 0 (pderiv (Fin.succAbove u v') B) ≠ 0) :
+    ∃ F : Poly n, F.IsWeightedHomogeneous (w ∘ Fin.succAbove u ∘ Fin.succAbove v') d ∧
+      (IsIsolatedSingularity f → IsIsolatedSingularity F) ∧
+      (NoNegDer (w ∘ Fin.succAbove u ∘ Fin.succAbove v') F → NoNegDer w f) := by
+  obtain ⟨F,hF,hi,_,hn⟩ := pair_step_graded hw hf u v' hfAB hA hB hBw hd hc
+  exact ⟨F,hF,hi,hn⟩
 
 end Yau

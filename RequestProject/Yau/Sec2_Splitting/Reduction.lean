@@ -70,7 +70,7 @@ lemma elem_isWH {w : Fin n → ℕ} (hgw : g.IsWeightedHomogeneous w (w v)) (j :
 lemma elem_transfer {w : Fin n → ℕ} {f : Poly n} (ha : a ≠ 0) (hg : FreeOf v g)
     (hgw : g.IsWeightedHomogeneous w (w v)) :
     (IsIsolatedSingularity f ↔ IsIsolatedSingularity (elem v a g f)) ∧
-      (NoNegDer w (elem v a g f) → NoNegDer w f) := by
+      (GradedLink w f w (elem v a g f) ∧ (NoNegDer w (elem v a g f) → NoNegDer w f)) := by
   have := auto_transfer (f := f) (elemEquiv v a ha g hg) (elem_isWH hgw) (by
     intro j
     exact elem_isWH (by
@@ -201,7 +201,7 @@ lemma removal_transfer (ψ : Poly m →ₐ[ℂ] Poly n) (s : Poly n →ₐ[ℂ] 
     (hker : ∀ p, p - s (ψ p) ∈ jacobianIdeal f)
     (hsJ : ∀ j, s (pderiv j F) ∈ jacobianIdeal f)
     (hψJ : ∀ i, ψ (pderiv i f) ∈ jacobianIdeal F) :
-    (IsIsolatedSingularity f ↔ IsIsolatedSingularity F) ∧ (NoNegDer w' F → NoNegDer w f) := by
+    (IsIsolatedSingularity f ↔ IsIsolatedSingularity F) ∧ (GradedLink w f w' F ∧ (NoNegDer w' F → NoNegDer w f)) := by
   have hsJ' : ∀ q ∈ jacobianIdeal F, s q ∈ jacobianIdeal f := by
     intro q hq
     have : jacobianIdeal F ≤ (jacobianIdeal f).comap s := by
@@ -222,7 +222,7 @@ lemma removal_transfer (ψ : Poly m →ₐ[ℂ] Poly n) (s : Poly n →ₐ[ℂ] 
     refine ⟨fun h => ?_, hψJ' p⟩
     have := Ideal.add_mem _ (hker p) (hsJ' _ h)
     simpa using this
-  exact ⟨isolated_transfer ψ h2 h3, noNegDer_transfer ψ hψw h2 h3⟩
+  exact ⟨isolated_transfer ψ h2 h3, graded_transfer ψ hψw h2 h3, noNegDer_transfer ψ hψw h2 h3⟩
 
 end abstract
 

@@ -20,7 +20,7 @@ lemma pderiv_X_of_ne {i j : Fin n} (h : i ≠ j) : pderiv i (X j : Poly n) = 0 :
 lemma single_removal {w : Fin (n + 1) → ℕ} {u : Fin (n + 1)} {f : Poly (n + 1)} {a : ℂ}
     (ha : a ≠ 0) {F : Poly n} (hf : f = C a * X u ^ 2 + sU u F) :
     (IsIsolatedSingularity f ↔ IsIsolatedSingularity F) ∧
-      (NoNegDer (w ∘ Fin.succAbove u) F → NoNegDer w f) := by
+      (GradedLink w f (w ∘ Fin.succAbove u) F ∧ (NoNegDer (w ∘ Fin.succAbove u) F → NoNegDer w f)) := by
   have hsF : pderiv u (sU u F) = 0 :=
     pderiv_rename_of_ne _ (fun j => Fin.succAbove_ne u j) F
   have hdu : pderiv u f = C (2 * a) * X u := by
@@ -67,7 +67,7 @@ lemma pair_removal {w : Fin (n + 2) → ℕ} {u : Fin (n + 2)} {v' : Fin (n + 1)
     {f : Poly (n + 2)} {F : Poly n}
     (hf : f = X u * X (Fin.succAbove u v') + sU u (sU v' F)) :
     (IsIsolatedSingularity f ↔ IsIsolatedSingularity F) ∧
-      (NoNegDer (w ∘ Fin.succAbove u ∘ Fin.succAbove v') F → NoNegDer w f) := by
+      (GradedLink w f (w ∘ Fin.succAbove u ∘ Fin.succAbove v') F ∧ (NoNegDer (w ∘ Fin.succAbove u ∘ Fin.succAbove v') F → NoNegDer w f)) := by
   set v := Fin.succAbove u v' with hv
   have huv : u ≠ v := (Fin.succAbove_ne u v').symm
   have hrr : ∀ q : Poly n, sU u (sU v' q) =

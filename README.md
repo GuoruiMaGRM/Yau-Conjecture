@@ -4,6 +4,8 @@ This repository accompanies Guorui Ma's paper, **[Non-existence of Negative Weig
 
 The paper proves that the moduli algebra of an isolated weighted homogeneous hypersurface singularity over the complex numbers has no nonzero derivation of negative degree. This repository formalizes its proof in Lean, taking **Theorem 14.8 of Arnold–Gusein-Zade–Varchenko (AGV), Volume 2, p. 415**, as an explicit hypothesis. Under this textbook input, the formal proof reaches the main theorem, including the reductions and the passage from polynomial to analytic Milnor algebras.
 
+See [Verification scope](docs/VerificationScope.md) for the exact hypotheses, the analytic quotient, the scope of the auxiliary lemmas, and the axiom check.
+
 ## What the theorem says
 
 Let $`f`$ be weighted homogeneous with positive weights and an isolated critical point at the origin. Write $`\mathcal O=\mathbb C\lbrace x_1,\ldots,x_n\rbrace`$. Its Milnor algebra and moduli algebra are

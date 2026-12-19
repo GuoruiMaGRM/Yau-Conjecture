@@ -98,10 +98,23 @@ lemma iterate_mem {I : Ideal (Poly n)} (D : Derivation ℂ (Poly n) (Poly n))
   | zero => simpa
   | succ k ih => rw [Function.iterate_succ_apply']; exact hI _ ih
 
-/-- The form of Lemma 4.1 used in the proof: if `D` preserves `I` and `D²f_i∈I` for every `i`, then every `D(x_j)` belongs to `√I`. -/
-lemma Setup.orbit (H : Setup w d f) {s : ℕ} (hs : 0 < s) {h : Fin n → Poly n}
-    (hh : IsNegHomog w s h) (I : Ideal (Poly n)) (hI : ∀ p ∈ I, polyDer h p ∈ I)
-    (h2 : ∀ i, polyDer h (polyDer h (pderiv i f)) ∈ I) :
+/-- Orbit lemma in a polynomial presentation. The ideal may be nonradical.
+The coordinate iterates need only vanish modulo the ideal. No degree
+condition is imposed on the derivation. The auxiliary relations may be any family
+of homogeneous elements of the ideal. -/
+lemma orbit_of_coordinate_nilpotence {ι : Type*}
+    (hw : ∀ j, 0 < w j) (q : ι → Poly n) (degree : ι → ℕ)
+    (hq : ∀ i, (q i).IsWeightedHomogeneous w (degree i))
+    (hlarge : ∀ i j, w j < degree i)
+    (I : Ideal (Poly n))
+    (relations : Set (Poly n))
+    (hrelations : ∀ p ∈ relations, p ∈ I ∧ ∃ e : ℕ, p.IsWeightedHomogeneous w e)
+    (horigin : ∀ x : Fin n → ℂ, (∀ p ∈ relations, eval x p = 0) →
+      (∀ i, eval x (q i) = 0) → x = 0)
+    (h : Fin n → Poly n) (hI : ∀ p ∈ I, polyDer h p ∈ I)
+    (bound : Fin n → ℕ)
+    (hnil : ∀ l k, bound l < k → (polyDer h)^[k] (X l) ∈ I)
+    (h2 : ∀ i, polyDer h (polyDer h (q i)) ∈ I) :
     ∀ j, h j ∈ I.radical := by
   classical
   intro j
@@ -115,7 +128,7 @@ lemma Setup.orbit (H : Setup w d f) {s : ℕ} (hs : 0 < s) {h : Fin n → Poly n
     simpa [coe_aeval_eq_eval] using hx0 p hp
   have hne' : eval x0 (h j) ≠ 0 := by simpa [coe_aeval_eq_eval] using hne
   -- The orbit polynomials.
-  set P : Fin n → Polynomial ℂ := fun l => ∑ ν ∈ Finset.range (w l + 1),
+  set P : Fin n → Polynomial ℂ := fun l => ∑ ν ∈ Finset.range (bound l + 1),
       Polynomial.C ((ν.factorial : ℂ)⁻¹ * eval x0 ((⇑D)^[ν] (X l))) * Polynomial.X ^ ν
     with hPdef
   have hP : ∀ l k, (P l).coeff k = (k.factorial : ℂ)⁻¹ * eval x0 ((⇑D)^[k] (X l)) := by
@@ -124,19 +137,18 @@ lemma Setup.orbit (H : Setup w d f) {s : ℕ} (hs : 0 < s) {h : Fin n → Poly n
     rw [Finset.sum_ite_eq]
     split_ifs with hk
     · rfl
-    · rw [polyDer_iterate_eq_zero hh hs (isWeightedHomogeneous_X ℂ w l)
-        (by simp at hk; omega)]
+    · rw [hx0' _ (hnil l k (by simp at hk; omega))]
       simp
   have hcoef := orbit_coeff D x0 P hP
-  -- Each partial derivative has an orbit affine in `t`.
-  have hfi : ∀ i, aeval P (pderiv i f) = Polynomial.C (eval x0 (pderiv i f)) +
-      Polynomial.C (eval x0 (D (pderiv i f))) * Polynomial.X := by
+  -- Each equation has an orbit affine in `t`.
+  have hfi : ∀ i, aeval P (q i) = Polynomial.C (eval x0 (q i)) +
+      Polynomial.C (eval x0 (D (q i))) * Polynomial.X := by
     intro i; ext k
     rw [hcoef]
     rcases k with _ | _ | k
     · simp
     · simp
-    · have hmem : (⇑D)^[k + 2] (pderiv i f) ∈ I := by
+    · have hmem : (⇑D)^[k + 2] (q i) ∈ I := by
         rw [Function.iterate_add_apply]
         exact iterate_mem D hI (h2 i) k
       rw [hx0' _ hmem]
@@ -154,7 +166,7 @@ lemma Setup.orbit (H : Setup w d f) {s : ℕ} (hs : 0 < s) {h : Fin n → Poly n
   simp only [S, Finset.mem_filter, Finset.mem_univ, true_and] at hj0S hmin
   set a := w j0 with ha
   set b := (P j0).natDegree with hb
-  have hapos : 0 < a := H.pos j0
+  have hapos : 0 < a := hw j0
   have hab : ∀ l, ∀ k ≤ (P l).natDegree, a * k ≤ b * w l := by
     intro l k hk
     by_cases hl : (P l).natDegree = 0
@@ -185,18 +197,18 @@ lemma Setup.orbit (H : Setup w d f) {s : ℕ} (hs : 0 < s) {h : Fin n → Poly n
     rw [polynomial_eval_aeval, polynomial_eval_aeval]
     simp_rw [hγ ζ hζ]
     exact eval_scale hg _ _
-  -- The limiting point is a common zero of all partial derivatives.
-  have hzero : ∀ i, eval (fun l => (γ l).eval 0) (pderiv i f) = 0 := by
+  -- The limiting point is a common zero of all equations.
+  have hzero : ∀ i, eval (fun l => (γ l).eval 0) (q i) = 0 := by
     intro i
-    set e := d - w i
-    have hae : a < e := by have := H.big i; have := H.big j0; omega
+    set e := degree i
+    have hae : a < e := hlarge i j0
     have hbe : e ≤ b * e := Nat.le_mul_of_pos_left e hj0S
-    set Q : Polynomial ℂ := Polynomial.C (eval x0 (pderiv i f)) * Polynomial.X ^ (b * e) +
-      Polynomial.C (eval x0 (D (pderiv i f))) * Polynomial.X ^ (b * e - a)
-    have hQ : aeval γ (pderiv i f) = Q := by
+    set Q : Polynomial ℂ := Polynomial.C (eval x0 (q i)) * Polynomial.X ^ (b * e) +
+      Polynomial.C (eval x0 (D (q i))) * Polynomial.X ^ (b * e - a)
+    have hQ : aeval γ (q i) = Q := by
       apply poly_eq_of_eval_ne_zero
       intro ζ hζ
-      rw [hγg _ _ (pderiv_f_isWH H.hom i) ζ hζ, hfi]
+      rw [hγg _ _ (hq i) ζ hζ, hfi]
       simp only [Q, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_C,
         Polynomial.eval_pow, Polynomial.eval_X]
       rw [pow_sub₀ _ hζ (by omega), ← pow_mul, inv_pow]
@@ -206,7 +218,25 @@ lemma Setup.orbit (H : Setup w d f) {s : ℕ} (hs : 0 < s) {h : Fin n → Poly n
       Polynomial.eval_pow, Polynomial.eval_X]
     rw [zero_pow (by omega), zero_pow (by omega)]
     ring
-  have hpt := H.common_zero _ hzero
+  have hrelzero : ∀ g ∈ relations, eval (fun l => (γ l).eval 0) g = 0 := by
+    intro g hg
+    have hvan : ∀ p ∈ I, ∀ e : ℕ, p.IsWeightedHomogeneous w e →
+        eval (fun l => (γ l).eval 0) p = 0 := by
+      intro p hp e he
+      have hz : aeval P p = 0 := by
+        ext k
+        rw [hcoef, hx0' _ (iterate_mem D hI hp k)]
+        simp
+      have hz' : aeval γ p = 0 := by
+        apply poly_eq_of_eval_ne_zero
+        intro ζ hζ
+        rw [hγg p e he ζ hζ, hz]
+        simp
+      rw [← polynomial_eval_aeval, hz']
+      simp
+    obtain ⟨hgI, e, he⟩ := hrelations g hg
+    exact hvan g hgI e he
+  have hpt := horigin _ hrelzero hzero
   have hj0val := congrFun hpt j0
   simp only [Pi.zero_apply] at hj0val
   -- Its `j0`th coordinate is the nonzero leading coefficient of `P j0`.
@@ -226,5 +256,22 @@ lemma Setup.orbit (H : Setup w d f) {s : ℕ} (hs : 0 < s) {h : Fin n → Poly n
     have : a * k < b * a := by rw [mul_comm b]; exact Nat.mul_lt_mul_of_pos_left hkb' hapos
     omega
   · intro hb'; exfalso; apply hb'; simp [hb]
+
+/-- The form of Lemma 4.1 used in the proof: if `D` preserves `I` and `D²f_i∈I` for every `i`, then every `D(x_j)` belongs to `√I`. -/
+lemma Setup.orbit (H : Setup w d f) {s : ℕ} (hs : 0 < s) {h : Fin n → Poly n}
+    (hh : IsNegHomog w s h) (I : Ideal (Poly n)) (hI : ∀ p ∈ I, polyDer h p ∈ I)
+    (h2 : ∀ i, polyDer h (polyDer h (pderiv i f)) ∈ I) :
+    ∀ j, h j ∈ I.radical := by
+  refine orbit_of_coordinate_nilpotence H.pos (fun i => pderiv i f)
+    (fun i => d - w i) (fun i => pderiv_f_isWH H.hom i) ?_ I ∅
+    (by simp) (fun x _ hx => H.common_zero x hx) h hI w ?_ h2
+  · intro i j
+    change w j < d - w i
+    have := H.big i
+    have := H.big j
+    omega
+  · intro l k hk
+    rw [polyDer_iterate_eq_zero hh hs (isWeightedHomogeneous_X ℂ w l) hk]
+    exact I.zero_mem
 
 end Yau

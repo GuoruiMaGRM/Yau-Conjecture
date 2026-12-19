@@ -1,3 +1,4 @@
+import RequestProject.Yau.Sec3_Radical.WeightFiltration
 import RequestProject.Yau.Appendix.AnalyticYau
 
 /-!
@@ -82,18 +83,6 @@ theorem isIsolatedSingularity_add_sq {w : Fin n → ℕ} {d : ℕ} {f : Poly n} 
   exact ⟨finite_quotient_of_pow_X_mem _ h, ⟨quotientEquivConv h⟩⟩
 
 /-! ### The homogeneous-component argument in Lemma 3.4 -/
-
-/-- The Jacobian ideal of a weighted homogeneous polynomial is homogeneous. -/
-lemma weightedHomogeneousComponent_mem_jacobianIdeal {w : Fin n → ℕ} {d : ℕ} {f : Poly n}
-    (hf : f.IsWeightedHomogeneous w d) {g : Poly n} (hg : g ∈ jacobianIdeal f) (m : ℕ) :
-    weightedHomogeneousComponent w m g ∈ jacobianIdeal f := by
-  obtain ⟨c, hc⟩ := Ideal.mem_span_range_iff_exists_fun.mp hg
-  rw [← hc, map_sum]
-  refine Ideal.sum_mem _ fun i _ => ?_
-  rw [weightedHomogeneousComponent_mul_of_right _ _ (d - w i) m (pderiv_f_isWH hf i)]
-  split_ifs
-  · exact Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨i, rfl⟩)
-  · exact Ideal.zero_mem _
 
 /-- If homogeneous `q` has degree `e<d` and is congruent modulo `J` to a polynomial with no components of degree less than `d`, then `q∈J`. Apply this to the high-degree parameter terms in Lemma 3.4. -/
 theorem mem_jacobianIdeal_of_sub_mem {w : Fin n → ℕ} {d : ℕ} {f : Poly n}

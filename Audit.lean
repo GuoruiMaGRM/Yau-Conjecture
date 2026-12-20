@@ -323,6 +323,7 @@ run_cmd do
   let env ← getEnv
   let (_, s) := ((Lean.CollectAxioms.collect ``Yau.Germ.yau_rational_germ_of_agv148).run env).run {}
   for t in #[``Yau.Samuel.hilbert_samuel_associativity, ``Yau.Samuel.parameter_multiplicity,
+             ``Yau.Block.radical_large, ``Yau.LinearSystem.quotient, ``Yau.Block.det_base,
              ``Yau.Half.det_ne, ``Yau.Half.removal,
              ``Yau.Joint.versality, ``Yau.Joint.correction, ``Yau.eventually_deriv_formula,
              ``Yau.Paper.lemmaA1, ``Yau.Paper.weighted_inj,

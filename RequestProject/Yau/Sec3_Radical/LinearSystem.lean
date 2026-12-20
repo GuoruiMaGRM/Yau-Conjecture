@@ -1,26 +1,10 @@
 import RequestProject.Yau.Basic.Setup
-import RequestProject.Yau.Sec3_Radical.Corollary35
 
 open MvPolynomial
 noncomputable section
 namespace Yau
-set_option maxHeartbeats 1200000
-
-/-- JDG 344. The basis contains 1, independently of its ordering. -/
-theorem constant_in_basis {n μ : ℕ} {f : Poly n} {β : Fin μ → (Fin n →₀ ℕ)}
-    (hc : HasIsolatedCriticalPoint f) (hb : IsMonomialBasis f β) :
-    ∃ j, β j = 0 := by
-  by_contra! hn
-  let φ : MilnorAlgebra f →ₐ[ℂ] ℂ :=
-    Ideal.Quotient.liftₐ (jacobianIdeal f) (aeval (0 : Fin n → ℂ))
-      (fun _ h => mem_jac_eval_zero hc.1 h)
-  have hz : (⊤ : Submodule ℂ (MilnorAlgebra f)) ≤ LinearMap.ker φ.toLinearMap := by
-    rw [← hb.2,Submodule.span_le]
-    rintro _ ⟨j,rfl⟩
-    change eval (0 : Fin n → ℂ) (monomial (β j) (1 : ℂ)) = 0
-    rw [MvPolynomial.eval_zero,constantCoeff_monomial,if_neg (hn j)]
-  have h : φ 1 = 0 := hz (Submodule.mem_top (x := 1))
-  exact one_ne_zero ((map_one φ).symm.trans h)
+set_option maxHeartbeats 3200000
+set_option synthInstance.maxHeartbeats 600000
 
 namespace LinearSystem
 variable {K : Type*} [Field K] {q : ℕ}
@@ -57,8 +41,13 @@ theorem quotient (hd : H.det ≠ 0) :
   have hm : IsUnit (H.map c).det := by
     rw [show (H.map c).det = c H.det from (RingHom.map_det c H).symm]
     exact (isUnit_iff_ne_zero.mpr hd).map c
+  have hinj : Function.Injective (H.map c).mulVec := by
+    have hl : Function.LeftInverse (H.map c)⁻¹.mulVec (H.map c).mulVec := by
+      intro v
+      rw [Matrix.mulVec_mulVec,Matrix.nonsing_inv_mul _ hm,Matrix.one_mulVec]
+    exact hl.injective
   have hx : (fun i => π (X i)) = (fun i => c (y i)) := by
-    apply Matrix.mulVec_injective_iff_isUnit.mpr ((Matrix.isUnit_iff_isUnit_det _).mpr hm)
+    apply hinj
     funext i
     have h : π (equations H L i) = 0 :=
       Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (Set.mem_range_self i))

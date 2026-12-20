@@ -113,9 +113,10 @@ Specific points for review include the following.
   versality theorem. The AGV statement is a local equality of sets. The
   independent-radius version is equivalent by `stratumGerm_iff`.
 * S320–327 use a general affine linear system over a field. The principal
-  radical proof in `Setup.radical_large` instead specializes at a complex point
-  where both the determinant and the proposed counterexample are nonzero.
-  The abstract quotient calculation is a separate result.
+  radical proof now uses `Block.radical_large`, including the coefficient
+  extension to the fraction field of the light variables. Identity padding
+  forces auxiliary variables outside the selected block to vanish.
+  The previous point-evaluation proof remains as `Setup.radical_large`.
 * S329–333 give the addition and inverse laws. S365–370 encode the limiting
   point by vanishing of homogeneous relations in a polynomial presentation.
 * S461–466 use the real-valued multiplicity from the Hilbert polynomial.

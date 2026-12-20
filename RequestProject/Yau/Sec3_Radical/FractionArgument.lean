@@ -1,11 +1,31 @@
 import RequestProject.Yau.Sec3_Radical.LinearSystem
-import RequestProject.Yau.Sec3_Radical.Radical
+import RequestProject.Yau.Sec3_Radical.Hessian
 import Mathlib.RingTheory.Localization.FractionRing
 
 /-! The fraction-field argument of Theorem 3.6. The Hessian is padded by the
 identity off Y, as in hessY. The added equations set the dummy variables to zero. -/
 open MvPolynomial
 noncomputable section
+namespace Yau
+variable {n : ℕ} {w : Fin n → ℕ} {d : ℕ} {f : Poly n}
+
+/-- First-order expansion of `∂_a f` in the selected variables, using the Hessian matrix. -/
+lemma Setup.pderiv_expand (H : Setup w d f) (Y : Finset (Fin n))
+    (hY : ∀ i ∈ Y, d < 3 * w i) (x0 y : Fin n → ℂ) (hy : ∀ b, y b ≠ 0 → b ∈ Y)
+    {a : Fin n} (ha : a ∈ Y) :
+    eval (x0 + y) (pderiv a f) =
+      eval x0 (pderiv a f) + ∑ c, ((hessY Y f).map (eval x0)) a c * y c := by
+  rw [taylor1 _ x0 y (fun b c hb hc => by
+    have := hY a ha; have := hY b (hy b hb); have := hY c (hy c hc)
+    exact pderiv2_zero (pderiv_f_isWH H.hom a) b c (by omega) (H.pos b))]
+  congr 1
+  refine Finset.sum_congr rfl fun c _ => ?_
+  by_cases hc : y c = 0
+  · simp [hc]
+  · simp [hessY, ha, hy c hc, mul_comm]
+
+end Yau
+
 namespace Yau.Block
 set_option maxHeartbeats 2500000
 set_option synthInstance.maxHeartbeats 500000

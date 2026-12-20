@@ -1,0 +1,28 @@
+name: Verify Lean manuscript
+on:
+  push:
+    branches: ['audit/jdg-lean-20261219']
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    env:
+      LEAN_NUM_THREADS: '3'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          elan toolchain install "$(cat lean-toolchain)"
+          lake --version
+      - name: Get Mathlib
+        run: lake exe cache get
+      - name: Build all project modules
+        run: lake build
+      - name: Check axioms and dependencies
+        run: lake env lean Audit.lean

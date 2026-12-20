@@ -242,6 +242,56 @@ import RequestProject.Yau
 #check Yau.versality_fixed_origin
 #print axioms Yau.versality_fixed_origin
 
+#check Yau.AnalyticDivision.residual_bound
+#print axioms Yau.AnalyticDivision.residual_bound
+
+#check Yau.AnalyticDivision.qconv
+#print axioms Yau.AnalyticDivision.qconv
+
+#check Yau.AnalyticDivision.noetherian
+#print axioms Yau.AnalyticDivision.noetherian
+
+#check Yau.AnalyticDivision.unit_iff
+#print axioms Yau.AnalyticDivision.unit_iff
+
+#check Yau.AnalyticDivision.localRing
+#print axioms Yau.AnalyticDivision.localRing
+
+#check Yau.AnalyticDivision.coord_regular
+#print axioms Yau.AnalyticDivision.coord_regular
+
+#check Yau.AnalyticDivision.depth
+#print axioms Yau.AnalyticDivision.depth
+
+#check Yau.AnalyticDivision.dimension
+#print axioms Yau.AnalyticDivision.dimension
+
+#check Yau.AnalyticDivision.analytic_quotient_cm
+#print axioms Yau.AnalyticDivision.analytic_quotient_cm
+#check Yau.AnalyticDivision.compare_analytic
+#print axioms Yau.AnalyticDivision.compare_analytic
+
+#check Yau.AnalyticZero.lift_root
+#print axioms Yau.AnalyticZero.lift_root
+
+#check Yau.AnalyticZero.tendsto_root
+#print axioms Yau.AnalyticZero.tendsto_root
+
+#check Yau.AnalyticZero.prepare
+#print axioms Yau.AnalyticZero.prepare
+
+#check Yau.AnalyticZero.project
+#print axioms Yau.AnalyticZero.project
+
+#check Yau.AnalyticZero.isolated_radical
+#print axioms Yau.AnalyticZero.isolated_radical
+
+#check Yau.Germ.isolated_finite
+#print axioms Yau.Germ.isolated_finite
+
+#check Yau.Germ.geometric_zero_section
+#print axioms Yau.Germ.geometric_zero_section
+
 -- Check that the audited results occur in the proof term of the main theorem.
 open Lean in
 run_cmd do
@@ -250,7 +300,9 @@ run_cmd do
   for t in #[``Yau.Samuel.hilbert_samuel_associativity, ``Yau.Samuel.parameter_multiplicity,
              ``Yau.Paper.lemmaA1, ``Yau.Paper.weighted_inj,
              ``Yau.Samuel.Koszul.positive, ``Yau.Samuel.Koszul.euler_parameter, ``Yau.Pencil.nonsingular_part,
-             ``Yau.Germ.perturb_by_multiplicity, ``Yau.lemma34_of_agv148, ``Yau.Setup.hessY_det_ne_zero,
+             ``Yau.AnalyticZero.isolated_radical, ``Yau.Germ.geometric_family, ``Yau.Germ.isolated_finite,
+             ``Yau.AnalyticDivision.compare_analytic, ``Yau.AnalyticDivision.noetherian,
+             ``Yau.AnalyticDivision.coord_regular, ``Yau.lemma34_of_agv148, ``Yau.Setup.hessY_det_ne_zero,
              ``Yau.Samuel.regular_parameters, ``Yau.Germ.hessian_by_rank, ``Yau.Pencil.invertible_member, ``Yau.Germ.det_initial] do
     unless s.visited.contains t do throwError "Missing dependency {t}"
     logInfo m!"Verified dependency {t}"

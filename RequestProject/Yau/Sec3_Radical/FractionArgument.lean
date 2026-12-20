@@ -142,7 +142,7 @@ lemma expand (H : Setup w d f) (hY : ∀ i ∈ Y, d < 3 * w i) (i : Fin n) (hi :
   apply Finset.sum_congr rfl
   intro j _
   by_cases hj : j ∈ Y
-  · simp [v,atPair,hj,test]
+  · simp [atPair,hj,test]
   · have hij : i ≠ j := by rintro rfl; contradiction
     simp [hessY,hj,hij]
 
@@ -155,7 +155,7 @@ theorem radical_large (H : Setup w d f) (r : ℕ) (hr : d ≤ 3*r) (a : Poly n)
   let ι := algebraMap (R S) (K S)
   let φ : Poly n →+* MvPolynomial (Fin n) (K S) := (MvPolynomial.map ι).comp (splitVars S)
   let M := (hessY S f).map (ι.comp (base S))
-  let L := fun i => ι (base S (pderiv i f))
+  let L := fun i => if i ∈ S then ι (base S (pderiv i f)) else 0
   have hdet : M.det ≠ 0 := by
     rw [show M.det = (ι.comp (base S)) (hessY S f).det from
       (RingHom.map_det (ι.comp (base S)) (hessY S f)).symm]
@@ -166,7 +166,7 @@ theorem radical_large (H : Setup w d f) (r : ℕ) (hr : d ≤ 3*r) (a : Poly n)
     change φ (pderiv i f) ∈ LinearSystem.ideal M L
     have e : φ (pderiv i f) = LinearSystem.equations M L i := by
       simp only [φ,RingHom.comp_apply,expand S H hw i ((hs i).mpr hi),map_add,map_sum,
-        map_mul,map_C,map_X,LinearSystem.equations,M,L,Matrix.map_apply]
+        map_mul,map_C,map_X,LinearSystem.equations,M,L,Matrix.map_apply,if_pos ((hs i).mpr hi)]
     rw [e]
     exact Ideal.subset_span (Set.mem_range_self i)
   have he := split_constant S a (fun i hi => pderiv1_zero ha i ((hs i).mp hi))

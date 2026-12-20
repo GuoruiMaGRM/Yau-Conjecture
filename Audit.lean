@@ -486,3 +486,4 @@ run_cmd do
 #check Yau.Block.split_constant
 #check Yau.Block.expand
 #check Yau.Block.splitVars
+#check Yau.omit_zero_equations

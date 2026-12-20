@@ -36,7 +36,7 @@ not assert that every intermediate assertion has its own proof term.
 | 403–411 | Split indices at the weight of a | `Germ.square_of_agv148`. The set-indexed family allows empty blocks. |
 | 412–420 | Transfer the radical relation and apply the two lemmas | `Germ.square_of_agv148` |
 | 438–444 | Small-weight contradiction | `Setup.square`, `Setup.radical` |
-| 445–456 | Large weights, Hessian and radical | `Setup.hessY_det_ne_zero`, `Setup.radical` |
+| 445–456 | Large weights, Hessian and radical | `Setup.hessY_det_ne_zero`, `Block.radical_large`, `LinearSystem.quotient`, `Setup.radical` |
 | 460–467 | Polynomial exponential and common zeros | `iterate_leibniz`, `Orbit.exponential`, `orbit_coeff` |
 | 478–484 | Nilradical and reduction | `Orbit.preserves`, `Orbit.descends`, `graded_orbit_reduced` |
 | 485–490 | Nonconstant orbit | `abstract_orbit`, `orbit_of_coordinate_nilpotence` |

@@ -126,7 +126,7 @@ theorem lemma34_one_variable_zero :
     by_contra h; push_neg at h
     have := Nat.mul_le_mul_right (w 0) h
     omega
-  obtain ⟨t, ⟨-, hval, hμ⟩, ht0⟩ := exists_ne_zero_of_eventually_nhds hfam
+  obtain ⟨t, ⟨htcrit, hval, hμ⟩, ht0⟩ := exists_ne_zero_of_eventually_nhds hfam
   have hP : toPoly1 (f + C t * q) =
       Polynomial.C c * Polynomial.X ^ m + Polynomial.C (t * b) * Polynomial.X ^ ℓ := by
     rw [map_add, map_mul, hfc, hqc, toPoly1_C, Polynomial.C_mul]; ring
@@ -150,6 +150,14 @@ theorem lemma34_one_variable_zero :
         show ℓ - 1 + (m - ℓ) = m - 1 by omega]
       simp only [Polynomial.C_mul, map_natCast]
       ring
+    -- JDG 331. A linear perturbation would move the critical point.
+    by_cases hlin : ℓ = 1
+    · have hv : partialFun 0 (fun x => eval x (f + C t * q)) 0 = 0 := by
+        simp [partialFun,htcrit.1]
+      rw [partialFun_eval] at hv
+      change eval 0 (pderiv 0 (f + C t * q)) = 0 at hv
+      rw [eval_eq_toPoly1_eval,toPoly1_pderiv,hDt,hlin] at hv
+      exact hQ0 (by simpa using hv)
     have hDf : Polynomial.derivative (toPoly1 f) =
         Polynomial.X ^ (m - 1) * Polynomial.C (c * m) := by
       rw [hfc, Polynomial.derivative_C_mul_X_pow, mul_comm]

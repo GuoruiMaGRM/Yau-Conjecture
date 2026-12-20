@@ -312,10 +312,10 @@ S310	440	440	29926	29946	D	partialIdeal
 S311	442	442	29948	29974	P	Germ.square_of_agv148
 S312	442	443	29975	30020	P	Germ.square_of_agv148
 S313	443	443	30021	30061	P	Setup.square
-S314	445	445	30063	30094	P	Setup.radical_large
-S315	445	445	30095	30165	P	Setup.radical_large
-S316	445	445	30166	30227	P	Setup.radical_large
-S317	445	445	30228	30276	P	Setup.radical_large
+S314	445	445	30063	30094	P	Block.radical_large
+S315	445	445	30095	30165	P	Block.radical_large
+S316	445	445	30166	30227	P	Block.radical_large
+S317	445	445	30228	30276	P	Block.radical_large
 S318	445	448	30277	30369	P	Germ.quadratic_presentation
 S319	449	449	30369	30422	T	Setup.hessY_det_ne_zero
 S320	449	449	30423	30501	D	Block.splitVars Block.det_base
@@ -381,7 +381,7 @@ S379	516	516	35266	35357	P	graded_orbit
 S380	516	516	35358	35410	P	graded_orbit
 S381	518	518	35412	35479	P	abstract_orbit graded_orbit_reduced
 S382	518	518	35480	35530	P	abstract_orbit graded_orbit_reduced
-S383	522	522	35559	35604	R	graded_orbit_reduced
+S383	522	522	35559	35604	T	omit_zero_equations
 S384	522	522	35605	35683	D	graded_orbit_reduced
 S385	522	522	35684	35747	D	graded_orbit_reduced
 S386	528	528	35865	35925	T	Setup.quotient_reduced

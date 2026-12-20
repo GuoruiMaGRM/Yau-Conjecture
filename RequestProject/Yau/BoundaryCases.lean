@@ -35,4 +35,19 @@ theorem both_blocks {n r : ℕ} {w : Fin n → ℕ} {f a : Poly n} (hr : 0 < r)
     have h : {i | r < w i} = ∅ := Set.eq_empty_of_forall_notMem fun i => not_lt.mpr (hall i)
     rw [partialIdeal,h,Set.image_empty,Ideal.span_empty,Ideal.radical_bot_of_noZeroDivisors] at hm
     exact hne hm
+
+/-- JDG 522. Removing zero equations does not change the ideal. -/
+theorem omit_zero_equations {A ι : Type*} [CommRing A] (q : ι → A) :
+    Ideal.span (Set.range fun i : {j // q j ≠ 0} => q i.val) =
+      Ideal.span (Set.range q) := by
+  apply le_antisymm
+  · apply Ideal.span_mono
+    rintro _ ⟨i,rfl⟩
+    exact Set.mem_range_self i.val
+  · rw [Ideal.span_le]
+    rintro _ ⟨j,rfl⟩
+    by_cases h : q j = 0
+    · rw [h]
+      exact Ideal.zero_mem _
+    · exact Ideal.subset_span ⟨⟨j,h⟩,rfl⟩
 end Yau

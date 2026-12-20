@@ -85,6 +85,28 @@ import RequestProject.Yau
 #check Yau.Germ.lemma31_of_degree
 #print axioms Yau.Germ.lemma31_of_degree
 
+#check Yau.Samuel.local_poly
+#print axioms Yau.Samuel.local_poly
+#check Yau.Samuel.length_finrank
+#print axioms Yau.Samuel.length_finrank
+
+#check Yau.Half.inverse_shift
+#print axioms Yau.Half.inverse_shift
+#check Yau.Half.no_low_terms
+#print axioms Yau.Half.no_low_terms
+
+#check Yau.Half.det_ne
+#print axioms Yau.Half.det_ne
+#check Yau.Half.automorphism
+#print axioms Yau.Half.automorphism
+#check Yau.Half.complete
+#print axioms Yau.Half.complete
+#check Yau.Half.removal
+#print axioms Yau.Half.removal
+
+#check Yau.Mixed.lemma31
+#print axioms Yau.Mixed.lemma31
+
 #check Yau.Germ.lemma31
 #print axioms Yau.Germ.lemma31
 
@@ -203,13 +225,111 @@ import RequestProject.Yau
 #check Yau.agvTheorem148_one_variable
 #print axioms Yau.agvTheorem148_one_variable
 
+#check Yau.Paper.box_power
+#print axioms Yau.Paper.box_power
+#check Yau.Paper.jet_surj
+#print axioms Yau.Paper.jet_surj
+#check Yau.Paper.weighted_inj
+#print axioms Yau.Paper.weighted_inj
+#check Yau.Paper.lemmaA1
+#print axioms Yau.Paper.lemmaA1
+
+#check Yau.Pencil.nonsingular_part
+#print axioms Yau.Pencil.nonsingular_part
+
+#check Yau.Samuel.Koszul.positive
+#print axioms Yau.Samuel.Koszul.positive
+
+#check Yau.Samuel.Koszul.H0
+#print axioms Yau.Samuel.Koszul.H0
+
+#check Yau.Samuel.Koszul.acyclic
+#print axioms Yau.Samuel.Koszul.acyclic
+
+#check Yau.Samuel.Koszul.euler_parameter
+#print axioms Yau.Samuel.Koszul.euler_parameter
+
+#check Yau.Orbit.exponential
+#print axioms Yau.Orbit.exponential
+
+#check Yau.Orbit.preserves
+#print axioms Yau.Orbit.preserves
+
+#check Yau.Orbit.descends
+#print axioms Yau.Orbit.descends
+
+#check Yau.graded_orbit_reduced
+#print axioms Yau.graded_orbit_reduced
+
+#check Yau.Joint.versality
+#print axioms Yau.Joint.versality
+
+#check Yau.versality_fixed_origin
+#print axioms Yau.versality_fixed_origin
+
+#check Yau.AnalyticDivision.residual_bound
+#print axioms Yau.AnalyticDivision.residual_bound
+
+#check Yau.AnalyticDivision.qconv
+#print axioms Yau.AnalyticDivision.qconv
+
+#check Yau.AnalyticDivision.noetherian
+#print axioms Yau.AnalyticDivision.noetherian
+
+#check Yau.AnalyticDivision.unit_iff
+#print axioms Yau.AnalyticDivision.unit_iff
+
+#check Yau.AnalyticDivision.localRing
+#print axioms Yau.AnalyticDivision.localRing
+
+#check Yau.AnalyticDivision.coord_regular
+#print axioms Yau.AnalyticDivision.coord_regular
+
+#check Yau.AnalyticDivision.depth
+#print axioms Yau.AnalyticDivision.depth
+
+#check Yau.AnalyticDivision.dimension
+#print axioms Yau.AnalyticDivision.dimension
+
+#check Yau.AnalyticDivision.analytic_quotient_cm
+#print axioms Yau.AnalyticDivision.analytic_quotient_cm
+#check Yau.AnalyticDivision.compare_analytic
+#print axioms Yau.AnalyticDivision.compare_analytic
+
+#check Yau.AnalyticZero.lift_root
+#print axioms Yau.AnalyticZero.lift_root
+
+#check Yau.AnalyticZero.tendsto_root
+#print axioms Yau.AnalyticZero.tendsto_root
+
+#check Yau.AnalyticZero.prepare
+#print axioms Yau.AnalyticZero.prepare
+
+#check Yau.AnalyticZero.project
+#print axioms Yau.AnalyticZero.project
+
+#check Yau.AnalyticZero.isolated_radical
+#print axioms Yau.AnalyticZero.isolated_radical
+
+#check Yau.Germ.isolated_finite
+#print axioms Yau.Germ.isolated_finite
+
+#check Yau.Germ.geometric_zero_section
+#print axioms Yau.Germ.geometric_zero_section
+
 -- Check that the audited results occur in the proof term of the main theorem.
 open Lean in
 run_cmd do
   let env ← getEnv
   let (_, s) := ((Lean.CollectAxioms.collect ``Yau.Germ.yau_rational_germ_of_agv148).run env).run {}
   for t in #[``Yau.Samuel.hilbert_samuel_associativity, ``Yau.Samuel.parameter_multiplicity,
-             ``Yau.Germ.perturb_by_multiplicity, ``Yau.lemma34_of_agv148, ``Yau.Setup.hessY_det_ne_zero,
+             ``Yau.Half.det_ne, ``Yau.Half.removal,
+             ``Yau.Joint.versality, ``Yau.Joint.correction, ``Yau.eventually_deriv_formula,
+             ``Yau.Paper.lemmaA1, ``Yau.Paper.weighted_inj,
+             ``Yau.Samuel.Koszul.positive, ``Yau.Samuel.Koszul.euler_parameter, ``Yau.Pencil.nonsingular_part,
+             ``Yau.AnalyticZero.isolated_radical, ``Yau.Germ.geometric_family, ``Yau.Germ.isolated_finite,
+             ``Yau.AnalyticDivision.compare_analytic, ``Yau.AnalyticDivision.noetherian,
+             ``Yau.AnalyticDivision.coord_regular, ``Yau.lemma34_of_agv148, ``Yau.Setup.hessY_det_ne_zero,
              ``Yau.Samuel.regular_parameters, ``Yau.Germ.hessian_by_rank, ``Yau.Pencil.invertible_member, ``Yau.Germ.det_initial] do
     unless s.visited.contains t do throwError "Missing dependency {t}"
     logInfo m!"Verified dependency {t}"

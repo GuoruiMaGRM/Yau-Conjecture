@@ -1,4 +1,4 @@
-import RequestProject.Yau.Sec3_Radical.GermFamily
+import RequestProject.Yau.Analytic.RegularLocal
 open MvPowerSeries IsLocalRing
 noncomputable section
 namespace Yau.Germ
@@ -88,6 +88,7 @@ lemma jac_map (g : Fin n → ConvSeries n) :
     (jac g).map (ConvSeries n).val = jac (fun i => (g i).val) := by
   rw [jac,Ideal.map_span,← Set.range_comp]; rfl
 
+set_option synthInstance.maxHeartbeats 400000 in
 lemma analytic_pert (g b : Fin n → ConvSeries n) (a : ConvSeries n) (Y : Set (Fin n))
     (ha : a ∈ (Ideal.span (g '' Y)).radical) (hb : ∀ i ∈ Y, b i = 0)
     (hg : ∀ i, constantCoeff (g i).val = 0)
@@ -100,25 +101,12 @@ lemma analytic_pert (g b : Fin n → ConvSeries n) (a : ConvSeries n) (Y : Set (
   have hr : (jac G).radical = (jac g).radical := by
     rw [show G = pert g b a Finset.univ by funext i; simp [G,pert]]
     exact same_radical g b a Y ha hb Finset.univ
-  obtain ⟨hf,he⟩ := analytic_size (jac g) hi
-  obtain ⟨hf',he'⟩ := analytic_size (jac G) (fun i => by rw [hr]; exact hi i)
+  have hm := AnalyticDivision.full g hg hi
+  have hf := AnalyticDivision.finite (jac g) hm
+  have hf' := AnalyticDivision.finite (jac G) (hr.trans hm)
   refine ⟨hr,hf',?_⟩
-  have hsize : size (jac G) = size (jac g) := by
-    rw [← he',← he,jac_map,jac_map]
-    have ha' := Ideal.map_radical_le (ConvSeries n).val (Ideal.mem_map_of_mem (ConvSeries n).val ha)
-    rw [Ideal.map_span,← Set.image_comp] at ha'
-    have hi' : ∀ i, X i ∈ (jac (fun i => (g i).val)).radical := by
-      intro i
-      have h := Ideal.map_radical_le (ConvSeries n).val (Ideal.mem_map_of_mem (ConvSeries n).val (hi i))
-      rw [jac_map] at h
-      simpa using h
-    have h := perturb_by_multiplicity (fun i => (g i).val) (fun i => (b i).val) a.val Y ha'
-      (by intro i hy; simp [hb i hy])
-      (by intro i; change ¬ IsUnit _; simp [MvPowerSeries.isUnit_iff_constantCoeff,hg i]) hi'
-      Finset.univ
-    rw [show pert (fun i => (g i).val) (fun i => (b i).val) a.val Finset.univ =
-      (fun i => (G i).val) by funext i; simp [G,pert]] at h
-    exact h
+  have hsize : size (jac G) = size (jac g) :=
+    AnalyticDivision.compare_analytic g b a Y ha hb hg hi
   unfold size at hsize
   rw [Module.length_eq_finrank,Module.length_eq_finrank] at hsize
   exact_mod_cast hsize

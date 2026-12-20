@@ -24,6 +24,12 @@ For the rationally graded analytic theorem start with the first row. See
 | [AbstractOrbit.lean](../RequestProject/Yau/Sec4_Proof/AbstractOrbit.lean), [GradedOrbit.lean](../RequestProject/Yau/Sec4_Proof/GradedOrbit.lean), [Components.lean](../RequestProject/Yau/Sec4_Proof/Components.lean) | Abstract graded orbit lemma and decomposition of derivations. |
 | [LocalAndSplit.lean](../RequestProject/Yau/Appendix/LocalAndSplit.lean) | Local Milnor algebra, geometric splitting and stability of potentials. |
 
+The [ordinary jet proof](../RequestProject/Yau/Appendix/OrdinaryJets.lean)
+also proves contraction for finitely generated weighted homogeneous ideals
+without a finite length hypothesis. The [nilradical proof](../RequestProject/Yau/Sec4_Proof/Nilradical.lean)
+uses the polynomial exponential and Vandermonde interpolation in each
+prime quotient. See also the [manuscript proof index](ManuscriptProofMap.md).
+
 ## How to read the directory
 
 Each Lean file proves one part of the argument and imports the results it needs from other files. The complete entry point is [`RequestProject/Yau.lean`](../RequestProject/Yau.lean). To read the mathematics, follow the sections below in the order of the paper.
@@ -83,6 +89,11 @@ The proof moves between polynomial calculations and analytic local algebras. The
 | [Basic/Convergent.lean](../RequestProject/Yau/Basic/Convergent.lean) | Defines the ring of convergent power series and the map sending a polynomial to its power series. This supplies the analytic local ring used to define the Milnor algebra in the paper. |
 | [Analytic/Expansion.lean](../RequestProject/Yau/Analytic/Expansion.lean) | Associates a convergent Taylor series to an analytic function and proves that it represents the function near the expansion point. It allows statements about analytic functions to be used in the local power series ring. |
 | [Analytic/LocalMilnor.lean](../RequestProject/Yau/Analytic/LocalMilnor.lean) | Defines the local Milnor number at a specified critical point and proves that an invertible analytic change of coordinates preserves it. This is needed when versality changes coordinates in Lemma 3.4. |
+| [Analytic/Division.lean](../RequestProject/Yau/Analytic/Division.lean) | Division of convergent series, Noetherianity and the local ring structure. |
+| [Analytic/Mixed.lean](../RequestProject/Yau/Analytic/Mixed.lean), [MixedGerm.lean](../RequestProject/Yau/Sec3_Radical/MixedGerm.lean) | Derive the coefficient conditions in Lemma 3.1 from cubic vanishing in the mixed polynomial and convergent series ring. |
+| [Analytic/RegularLocal.lean](../RequestProject/Yau/Analytic/RegularLocal.lean) | Regularity of the coordinates, dimension, quotients and comparison of lengths. |
+| [Analytic/Projection.lean](../RequestProject/Yau/Analytic/Projection.lean) | Lifting common roots and projection of isolated zeros. |
+| [Analytic/Isolated.lean](../RequestProject/Yau/Analytic/Isolated.lean) | Induction on dimension to obtain radical membership of all coordinates. |
 
 ## Section 2: remove quadratic variables and select D
 
@@ -95,6 +106,8 @@ The first six files below implement weight-preserving substitutions and the remo
 | [Sec2_Splitting/Transfer.lean](../RequestProject/Yau/Sec2_Splitting/Transfer.lean) | Transfers the Milnor algebra and its derivations through a graded algebra isomorphism. Consequently, proving the theorem after a splitting step proves it for the polynomial before that step. |
 | [Sec2_Splitting/Reduction.lean](../RequestProject/Yau/Sec2_Splitting/Reduction.lean) | Constructs the elementary coordinate changes and the maps to polynomial rings with fewer variables. These are the actual maps used in each splitting step. |
 | [Sec2_Splitting/Steps.lean](../RequestProject/Yau/Sec2_Splitting/Steps.lean) | Carries out the two cases of Lemma 2.1: removing a square term and removing a term pairing two variables. It checks that the required coefficients are nonzero using isolatedness. |
+| [Sec2_Splitting/HalfBlock.lean](../RequestProject/Yau/Sec2_Splitting/HalfBlock.lean) | Proves invertibility and simultaneous completion of the square, then removes all variables of weight d/2 by a graded retraction. |
+| [Appendix/LocalFacts.lean](../RequestProject/Yau/Appendix/LocalFacts.lean) | Compares length and complex dimension by induction on finite length and computes dimension and depth at the polynomial origin. |
 | [Sec2_Splitting/Splitting.lean](../RequestProject/Yau/Sec2_Splitting/Splitting.lean) | Packages the removal of a quadratic variable or a pair of variables together with the resulting Milnor-algebra comparison. Section 4 applies these steps repeatedly by induction. |
 | [Sec2_Splitting/Minimum.lean](../RequestProject/Yau/Sec2_Splitting/Minimum.lean) | Implements the least-degree choice in Proposition 2.4. Starting from a nonzero negative-degree derivation, it selects one satisfying the extra vanishing condition needed for the orbit argument. |
 
@@ -125,6 +138,7 @@ The formalization proves the first-order consequence through a monomial-basis de
 | [Versality/Jet.lean](../RequestProject/Yau/Versality/Jet.lean) | A jet is a Taylor expansion truncated at a finite order. This file first solves the deformation problem at that finite order, producing the parameter curve and the first-order identity needed in Lemma 3.4. |
 | [Versality/Determinacy.lean](../RequestProject/Yau/Versality/Determinacy.lean) | Finite determinacy allows sufficiently high finite-order information to determine right equivalence. This file proves the Tougeron statement used to turn the jet construction into an actual analytic change of coordinates. |
 | [Versality/FixedPoint.lean](../RequestProject/Yau/Versality/FixedPoint.lean) | Here the fixed point is the origin, which remains a critical point throughout the family. The file combines the jet and determinacy arguments to prove versality for these families, then derives their first-order Jacobian-ideal conclusion from the stratum hypothesis. |
+| [Versality/Joint.lean](../RequestProject/Yau/Versality/Joint.lean) | Constructs a jointly analytic right equivalence for the linear family of Lemma 3.4. The matrix correction vanishes along the entire central slice. |
 
 ### Supporting modules for the stratum's reverse inclusion
 

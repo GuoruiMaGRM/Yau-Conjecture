@@ -1,4 +1,5 @@
-import RequestProject.Yau.Sec3_Radical.AnalyticFamily
+import RequestProject.Yau.Appendix.OrdinaryJets
+import RequestProject.Yau.Sec3_Radical.GeometricFamily
 import RequestProject.Yau.Final.AnalyticEndpoint
 open MvPolynomial Filter Topology
 noncomputable section
@@ -23,13 +24,8 @@ theorem square_of_agv148 (hA : ∀ m, 2 ≤ m → AGVTheorem148For m) :
   let F := fun x => eval x f
   let A := fun x => eval x a
   let Y := {i | r < w i}
-  have hC : fderiv ℂ F 0 = 0 := (grad_zero F 0).mpr fun i => by
-    unfold F; rw [partialFun_eval]; exact hcrit.1 i
-  haveI : Module.Finite ℂ (MilnorAlgebra f) := H.iso
-  haveI : Module.Finite ℂ (ConvSeries n ⧸ localJacobianIdeal F 0) := by
-    unfold F
-    rw [localJacobianIdeal_eval_zero]
-    exact Module.Finite.equiv (milnorAlgebraEquivAnalytic H.pos H.hom hcrit).toLinearEquiv
+  have hiso : IsIsolatedCriticalPointAt F 0 :=
+    isIsolatedCriticalPointAt_of_hasIsolatedCriticalPoint hcrit
   have hy : ∀ i ∈ Y, taylorAt (partialFun i A) 0 = 0 := by
     intro i hi
     unfold A
@@ -40,7 +36,7 @@ theorem square_of_agv148 (hA : ∀ m, 2 ≤ m → AGVTheorem148For m) :
       (Ideal.mem_map_of_mem polyToConv haI)
     rw [partialIdeal,Ideal.map_span,← Set.image_comp] at he
     simpa only [A,F,Y,taylorAt_eval_zero,partialFun_eval,Function.comp_def] using he
-  have ht := (analytic_family (analyticAt_eval f 0) (analyticAt_eval a 0) h0 hC Y hy hh).1
+  have ht := (geometric_family (analyticAt_eval f 0) (analyticAt_eval a 0) h0 hiso Y hy hh).1
   apply Filter.Eventually.of_forall
   intro t
   have he : (fun x => eval x (f + C t * a^2)) = ft F A t := by
@@ -49,7 +45,7 @@ theorem square_of_agv148 (hA : ∀ m, 2 ≤ m → AGVTheorem148For m) :
   change IsIsolatedCriticalPointAt (fun x => eval x (f + C t * a^2)) 0 ∧
     (fun x => eval x (f + C t * a^2)) 0 = 0 ∧ _
   rw [he]
-  exact hv
+  exact ⟨hv.1,hv.2.1,hv.2.2.1⟩
 
 theorem radical_of_agv148 (hA : ∀ m, 2 ≤ m → AGVTheorem148For m)
     {w : Fin n → ℕ} {d : ℕ} {f : Poly n} (H : Setup w d f)
@@ -69,16 +65,16 @@ set_option maxHeartbeats 1200000 in
 lemma piece_transport {p : Poly n} {d : ℕ} {w : Fin n → ℕ}
     (hw : ∀ i, 0 < w i) (hp : p.IsWeightedHomogeneous w d)
     (hc : HasIsolatedCriticalPoint p) (m : ℤ) (x : MilnorAlgebra p) :
-    milnorAlgebraEquivAnalytic hw hp hc x ∈ piece (convIdeal (jacobianIdeal p)) w m ↔
+    Paper.analyticEquiv hw hp hc x ∈ piece (convIdeal (jacobianIdeal p)) w m ↔
       x ∈ gradedPiece w p m := by
   unfold gradedPiece piece
   split
   · constructor
     · rintro ⟨q,hq,he⟩
-      exact ⟨q,hq,(milnorAlgebraEquivAnalytic hw hp hc).injective
-        ((milnorAlgebraEquivAnalytic_mk hw hp hc q).trans he)⟩
+      exact ⟨q,hq,(Paper.analyticEquiv hw hp hc).injective
+        ((Paper.analyticEquiv_mk hw hp hc q).trans he)⟩
     · rintro ⟨q,hq,rfl⟩
-      exact ⟨q,hq,(milnorAlgebraEquivAnalytic_mk hw hp hc q).symm⟩
+      exact ⟨q,hq,(Paper.analyticEquiv_mk hw hp hc q).symm⟩
   · simp
 
 set_option synthInstance.maxHeartbeats 500000 in
@@ -117,7 +113,7 @@ theorem yau_germ_of_agv148 (hA : ∀ m, 2 ≤ m → AGVTheorem148For m)
       ∀ D : Derivation ℂ (ConvSeries n ⧸ J) (ConvSeries n ⧸ J),
       (∀ j : ℕ, ∀ a ∈ piece J w j, D a ∈ piece J w (j+k)) → D = 0 := by
     intro J hJ; subst J; intro D hD
-    let e := milnorAlgebraEquivAnalytic hw hp hpc
+    let e := Paper.analyticEquiv hw hp hpc
     have hz : conjDer e.symm D = 0 := by
       apply yau_conjecture_of_critical (square_of_agv148 hA) w d p hw hp hpc k hk
       intro j a ha

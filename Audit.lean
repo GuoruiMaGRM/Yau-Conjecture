@@ -239,6 +239,9 @@ import RequestProject.Yau
 #check Yau.graded_orbit_reduced
 #print axioms Yau.graded_orbit_reduced
 
+#check Yau.Joint.versality
+#print axioms Yau.Joint.versality
+
 #check Yau.versality_fixed_origin
 #print axioms Yau.versality_fixed_origin
 
@@ -298,6 +301,7 @@ run_cmd do
   let env ← getEnv
   let (_, s) := ((Lean.CollectAxioms.collect ``Yau.Germ.yau_rational_germ_of_agv148).run env).run {}
   for t in #[``Yau.Samuel.hilbert_samuel_associativity, ``Yau.Samuel.parameter_multiplicity,
+             ``Yau.Joint.versality, ``Yau.Joint.correction, ``Yau.eventually_deriv_formula,
              ``Yau.Paper.lemmaA1, ``Yau.Paper.weighted_inj,
              ``Yau.Samuel.Koszul.positive, ``Yau.Samuel.Koszul.euler_parameter, ``Yau.Pencil.nonsingular_part,
              ``Yau.AnalyticZero.isolated_radical, ``Yau.Germ.geometric_family, ``Yau.Germ.isolated_finite,

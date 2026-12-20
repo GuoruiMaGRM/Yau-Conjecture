@@ -56,7 +56,10 @@ theorem isolated_radical (I : Ideal (ConvSeries n)) (hi : Isolated I) :
       rw [psi_sub,map_pow,psi_X] at hp
       have he := I.radical.add_mem (Ideal.le_radical hp) ht
       rw [sub_add_cancel] at he
-      exact I.radical.isRadical.mem_of_pow_mem d he
+      obtain ⟨k,hk⟩ := he
+      refine ⟨d*k,?_⟩
+      rw [pow_mul]
+      exact hk
     · rename_i j
       change polyToConv (MvPolynomial.X j.succ) ∈ I.radical
       rw [← inc_coord]

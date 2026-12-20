@@ -22,17 +22,17 @@ not assert that every intermediate assertion has its own proof term.
 | 254–255 | Independence of the second block forces vanishing | `Germ.lemma31`, `Germ.lemma31_of_degree`. The relations are tested on constant vectors. |
 | 261–273 | Restrict indices by weights | `Setup.square` |
 | 274–279 | At most two heavy variables per monomial and Hessian exclusion | `Setup.hessY_det_ne_zero`, `Setup.square` |
-| 291–292 | Finite colength, regular gradient, quotient by unchanged derivatives | `Germ.formal_regular`, `Germ.descend`. The proof of regularity here is in the formal completion. |
+| 291–292 | Finite colength, regular gradient, quotient by unchanged derivatives | `Germ.isolated_finite`, `AnalyticDivision.depth`, `Samuel.regular_parameters`, `AnalyticDivision.analytic_quotient_cm`, `Germ.descend`. |
 | 293–299 | Parameter ideals and equality after reduction | `Germ.same_radical`, `Germ.compare_jac`, `Samuel.regular_parameters` |
 | 300–309 | Compare lengths using minimal primes | `Samuel.parameter_comparison`, `Samuel.hilbert_samuel_associativity`, `Samuel.parameter_multiplicity` |
-| 310–311 | Gradient and constancy for each parameter | `Germ.analytic_pert`, `Germ.analytic_family`, `Germ.geometric_family`. See the finite-colength qualification below. |
-| 312–313 | Relative radical, critical set and value | `Germ.Parameter.relative_radical`, `Germ.Parameter.relative_zero_section`, `Germ.geometric_family` |
+| 310–311 | Gradient and constancy for each parameter | `Germ.analytic_pert`, `Germ.analytic_family`, `Germ.geometric_family`. |
+| 312–313 | Relative radical, critical set and value | `Germ.Parameter.relative_radical`, `Germ.geometric_zero_section`, `Germ.geometric_family` |
 | 327–339 | One variable | `agvTheorem148_one_variable`, `lemma34_of_agv148`. The one-variable stratum statement is proved separately. |
 | 340–356 | Monomial basis and parameter weights | `exists_monomialBasis`, `miniversalDeformation`, `AGVTheorem148For`. The sign condition is encoded by comparison of the two degrees. |
 | 357–363 | Constant Milnor number stratum | External input in dimension at least two, `AGVTheorem148For` |
-| 364–370 | Right equivalence | `versality_fixed_origin`. Analytic parameter curve and pointwise right equivalences. Joint analyticity of the correcting coordinate change is a stronger assertion. |
+| 364–370 | Right equivalence | `Joint.powers`, `Joint.factor`, `Joint.correction`, `Joint.versality`. These produce a jointly analytic family fixing the central slice. |
 | 371–378 | Transport the critical point and local Milnor number | `isIsolatedCriticalPointAt_of_comp`, `localMilnorNumber_comp`, `corollary35_fixed_origin_of_varchenkoTheoremFor` |
-| 379–391 | First derivative and weight component | `versality_fixed_origin`, `lemma34_of_agv148`. The first-order congruence comes from the finite jet calculation. |
+| 379–391 | First derivative and weight component | `eventually_deriv_formula`, `corollary35_fixed_origin_of_varchenkoTheoremFor`, `lemma34_of_agv148`. Differentiate the joint identity and project to weight e. |
 | 403–411 | Split indices at the weight of a | `Germ.square_of_agv148`. The set-indexed family allows empty blocks. |
 | 412–420 | Transfer the radical relation and apply the two lemmas | `Germ.square_of_agv148` |
 | 438–444 | Small-weight contradiction | `Setup.square`, `Setup.radical` |
@@ -64,15 +64,14 @@ not assert that every intermediate assertion has its own proof term.
 
 ## Scope of the comparison
 
-The proof of the weighted application obtains finite colength before using
-the deformation argument. In the general analytic statement,
-`Germ.geometric_family` treats infinite length separately. Equality of
-extended lengths alone does not establish their finiteness. The deduction
-of finite colength from punctured-neighbourhood isolation for arbitrary
-analytic germs remains a separate obligation.
+For Lemma 3.3, the auxiliary proof of finite colength uses analytic
+division and projection in `AnalyticZero.prepare`, `AnalyticZero.project`
+and `AnalyticZero.isolated_radical`. The length computation takes place
+in the convergent local ring via `AnalyticDivision.compare_analytic`.
 
-In Lemma 3.4, `VersalityTheorem` is a proposition defined in the project.
-The main implication uses the proved fixed-origin construction. It does
-not take that general proposition as a hypothesis. A proof of joint
-analyticity of the correcting family would still be needed to match
-the exact intermediate sentence in the manuscript.
+In Lemma 3.4, `Joint.versality` treats the specific linear deformation.
+Scaling extends the critical-locus condition over the whole parameter
+line. Uniform coordinate powers in the spatial Jacobian ideal allow a
+single analytic inverse function argument with the parameter retained.
+The proposition `VersalityTheorem` for arbitrary analytic deformations
+is used only in a separate conditional result.

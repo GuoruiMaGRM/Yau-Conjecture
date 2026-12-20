@@ -1,3 +1,4 @@
+import RequestProject.Yau.Versality.Joint
 import RequestProject.Yau.Final.AGV148
 
 /-!
@@ -185,6 +186,24 @@ theorem lemma34For_iff_globalLemma34For (n : ℕ) : Lemma34For n ↔ GlobalLemma
 
 /-! ## 4. Deriving Lemma 3.4 from AGV, Theorem 14.8 -/
 
+/-- Scaling identity: if `λ^{d-e} = t`, then `∂_i(f+tq)(λ^w · x) = λ^{d-w_i} ∂_i(f+q)(x)`. -/
+lemma eval_scale_pderiv_add {w : Fin n → ℕ} {d e : ℕ} {f q : Poly n}
+    (hf : f.IsWeightedHomogeneous w d) (hq : q.IsWeightedHomogeneous w e) (he : e ≤ d)
+    {l t : ℂ} (hl : l ^ (d - e) = t) (x : Fin n → ℂ) (i : Fin n) :
+    eval (fun j => l ^ w j * x j) (pderiv i (f + C t * q)) =
+      l ^ (d - w i) * eval x (pderiv i (f + q)) := by
+  have hCq : pderiv i (C t * q) = C t * pderiv i q := by
+    rw [Derivation.leibniz, pderiv_C, smul_zero, add_zero, smul_eq_mul]
+  rw [map_add, hCq, map_add, map_add, map_mul, eval_C, eval_scale (pderiv_isWH hf i).1, map_add,
+    mul_add]
+  congr 1
+  rcases lt_or_ge e (w i) with h | h
+  · rw [pderiv_eq_zero_of_lt hq i h]; simp
+  · rw [eval_scale (pderiv_isWH hq i).1, ← hl, ← mul_assoc, ← pow_add]
+    congr 2
+    omega
+
+set_option maxHeartbeats 1600000 in
 /-- The fixed-origin first-order Jacobian-ideal conclusion, using the stratum theorem only in `n` variables. -/
 theorem corollary35_fixed_origin_of_varchenkoTheoremFor (hV : VarchenkoTheoremFor n) {w : Fin n → ℕ} {d : ℕ} {f : Poly n}
     (hw : ∀ i, 0 < w i) (hf : f.IsWeightedHomogeneous w d) (hcrit : HasIsolatedCriticalPoint f)
@@ -195,33 +214,85 @@ theorem corollary35_fixed_origin_of_varchenkoTheoremFor (hV : VarchenkoTheoremFo
     q ∈ jacobianIdeal f := by
   have hiso := isIsolatedSingularity_of_hasIsolatedCriticalPoint hw hf hcrit
   obtain ⟨μ, β, hβ⟩ := exists_monomialBasis hiso
-  obtain ⟨γ, hγan, hγ0, hfirst, c, hc, hev⟩ := versality_fixed_origin hβ q
-    (hfam.mono fun t ht => ⟨ht.1, ht.2.2⟩)
+  have hz : ∀ t : ℂ, ∀ y : Fin n → ℂ,
+      (∀ i, eval y (pderiv i (f + C t * q)) = 0) → y = 0 := by
+    intro t y hy
+    by_cases ht : t = 0
+    · exact (hfam.self_of_nhds.1 y).mp (ht ▸ hy)
+    obtain ⟨u,hu,hu0⟩ := exists_ne_zero_of_eventually_nhds hfam
+    obtain ⟨l,hl⟩ := IsAlgClosed.exists_pow_nat_eq (u/t) (by omega : 0 < d - e)
+    have hl0 : l ≠ 0 := by
+      rintro rfl
+      rw [zero_pow (by omega)] at hl
+      exact div_ne_zero hu0 ht hl.symm
+    have hqt : (C t * q).IsWeightedHomogeneous w e := by
+      have h := (isWeightedHomogeneous_C w t).mul hq
+      rwa [zero_add] at h
+    have hs := (hu.1 (fun j => l ^ w j * y j)).mp fun i => by
+      have hm := eval_scale_pderiv_add hf hqt he.le hl y i
+      rw [← mul_assoc (C (u / t)),← map_mul,div_mul_cancel₀ _ ht,hy i,mul_zero] at hm
+      exact hm
+    funext i
+    simpa [hl0] using congrFun hs i
+  obtain ⟨γ, Φ, hγ, hγ0, hΦ, hΦ0, hFΦ⟩ := Joint.versality hβ q hcrit.1 hz
   obtain ⟨ε, hε0, hε⟩ := hV w d f hw hf hcrit hf0 μ β hβ
-  have hγε : ∀ᶠ t in 𝓝 (0 : ℂ), ‖γ t‖ < ε :=
-    hγan.continuousAt.norm.eventually (gt_mem_nhds (by simpa [hγ0] using hε0))
-  have hcε : ∀ᶠ t in 𝓝 (0 : ℂ), ‖c t‖ < ε :=
-    hc.norm.eventually (gt_mem_nhds (by simpa using hε0))
-  have hvan : ∀ᶠ t in 𝓝 (0 : ℂ), ∀ j, Finsupp.weight w (β j) < d → γ t j = 0 := by
-    filter_upwards [hev, hfam, hγε, hcε] with t ⟨Θ, hΘan, hΘ0, ⟨e', he'⟩, hΘeq⟩ ⟨hz, hval, hμ⟩
-      h1 h2
-    have hg := analyticAt_miniversalDeformation f β (γ t) (Θ 0)
-    have hisoh : IsIsolatedCriticalPointAt (fun y => eval y (f + C t * q)) 0 :=
-      isIsolatedCriticalPointAt_of_hasIsolatedCriticalPoint
-        ⟨(hz 0).2 rfl, Set.univ, univ_mem, fun x _ hx => (hz x).1 hx⟩
-    apply hε (γ t) (Θ 0) h1 (by rw [hΘ0]; exact h2)
-    · exact isIsolatedCriticalPointAt_of_comp hg hΘan he'
-        ((isIsolatedCriticalPointAt_congr hΘeq).1 hisoh)
-    · rw [← hΘeq.self_of_nhds]; exact hval
-    · rw [← localMilnorNumber_comp hg hΘan he', ← localMilnorNumber_congr hΘeq,
-        localMilnorNumber_eval_zero, localMilnorNumber_eval_zero, hμ]
+  let F := fun t : ℂ => fun x : Fin n → ℂ => eval x (f + C t * q)
+  let p := fun _ : ℂ => (0 : Fin n → ℂ)
+  have hp : Tendsto p (𝓝 0) (𝓝 0) := tendsto_const_nhds
+  have hev : ∀ᶠ t in 𝓝 (0 : ℂ), IsIsolatedCriticalPointAt (F t) (p t) ∧
+      F t (p t) = 0 ∧ localMilnorNumber (F t) (p t) = localMilnorNumber (fun x => eval x f) 0 := by
+    filter_upwards [hfam] with t ⟨ht,hval,hμ⟩
+    refine ⟨isIsolatedCriticalPointAt_of_hasIsolatedCriticalPoint
+      ⟨(ht 0).2 rfl,Set.univ,univ_mem,fun x _ hx => (ht x).1 hx⟩,hval,?_⟩
+    unfold F p
+    rw [localMilnorNumber_eval_zero,localMilnorNumber_eval_zero,hμ]
+  have hderiv : ∀ᶠ x in 𝓝 (0 : Fin n → ℂ), deriv (fun t => F t x) 0 = eval x q := by
+    exact Eventually.of_forall fun x => by
+      simp only [F,map_add,map_mul,eval_C]
+      simpa using (((hasDerivAt_id' (0 : ℂ)).mul_const (eval x q)).const_add (eval x f)).deriv
+  -- Step 1: the low-degree coordinates `γ_j(t)` and their derivatives at zero vanish.
+  have hvan := eventually_gamma_eq_zero (F := F) (Φ := Φ) hε hε0 hγ.continuousAt hγ0 hΦ hΦ0 hFΦ hp hev
   have hd0 : ∀ j, Finsupp.weight w (β j) < d → deriv γ 0 j = 0 := by
     intro j hj
     have h1 : (fun t => γ t j) =ᶠ[𝓝 0] fun _ => 0 := by
       filter_upwards [hvan] with t ht using ht j hj
-    rw [← (hasDerivAt_pi.1 hγan.differentiableAt.hasDerivAt j).deriv, h1.deriv_eq, deriv_const]
+    rw [← (hasDerivAt_pi.1 hγ.differentiableAt.hasDerivAt j).deriv, h1.deriv_eq, deriv_const]
+  -- Step 2: differentiate with respect to `t`.
+  set G := fun z : ℂ × (Fin n → ℂ) => Φ z.1 z.2 with hG
+  set v : Fin n → (Fin n → ℂ) → ℂ := fun i x => fderiv ℂ G (0, x) (1, 0) i with hv
+  set r : Poly n := ∑ j, monomial (β j) (deriv γ 0 j) with hr
+  have hform := eventually_deriv_formula (F := F) (Φ := Φ) hγ.differentiableAt hγ0 hΦ hΦ0 hFΦ
+  have hQeq : (fun x => eval x q) =ᶠ[𝓝 0]
+      fun x => ∑ i, eval x (pderiv i f) * v i x + eval x r := by
+    filter_upwards [hform, hderiv] with x h1 h2
+    rw [← h2, h1, hr, map_sum]
+    congr 1
+    refine Finset.sum_congr rfl fun j _ => ?_
+    simp [eval_monomial]
+  -- Step 3: take Taylor series.
+  have hva : ∀ i, AnalyticAt ℂ (v i) 0 := by
+    intro i
+    have h1 : AnalyticAt ℂ (fun x : Fin n → ℂ => fderiv ℂ G (0, x)) 0 :=
+      hΦ.fderiv.comp (analyticAt_const.prod analyticAt_id)
+    have h2 := analyticAt_clm_apply h1 ((1 : ℂ), (0 : Fin n → ℂ))
+    exact ((ContinuousLinearMap.proj i : (Fin n → ℂ) →L[ℂ] ℂ).analyticAt _).comp h2
+  have htay := taylorAt_congr hQeq
+  have hA : AnalyticAt ℂ (fun x => ∑ i, eval x (pderiv i f) * v i x) 0 := by
+    have := Finset.univ.analyticAt_sum (fun i _ => (analyticAt_eval (pderiv i f) 0).mul (hva i))
+    convert this using 1
+    funext x; simp
+  rw [taylorAt_eval_zero, taylorAt_add hA (analyticAt_eval _ 0),
+    taylorAt_sum (h := fun i x => eval x (pderiv i f) * v i x) _
+      (fun i _ => (analyticAt_eval _ 0).mul (hva i)), taylorAt_eval_zero] at htay
+  have hmem : polyToConv (q - r) ∈ convIdeal (jacobianIdeal f) := by
+    rw [map_sub, htay, add_sub_cancel_right]
+    refine Ideal.sum_mem _ fun i _ => ?_
+    rw [taylorAt_mul (analyticAt_eval _ 0) (hva i), taylorAt_eval_zero]
+    exact Ideal.mul_mem_right _ _ (Ideal.mem_map_of_mem _ (Ideal.subset_span ⟨i, rfl⟩))
+  have hsub := mem_of_polyToConv_mem_convIdeal (exists_pow_X_mem_jacobianIdeal hw hf hcrit) hmem
+  -- Step 4: use the grading.
   exact mem_jacobianIdeal_of_sub_mem hf hq he
-    (weightedHomogeneousComponent_sum_monomial_eq_zero hd0) hfirst
+    (weightedHomogeneousComponent_sum_monomial_eq_zero hd0) hsub
 
 /-- The `n`-variable stratum hypothesis implies the local formulation of Lemma 3.4 in `n` variables. -/
 theorem lemma34For_of_varchenkoTheoremFor (hV : VarchenkoTheoremFor n) : Lemma34For n :=
@@ -249,23 +320,6 @@ theorem yau_conjecture_of_agv148 (hA : ∀ m, 2 ≤ m → AGVTheorem148For m) {n
   yau_conjecture_of_lemma34 (fun m _ => lemma34_of_agv148 hA m) w d f hw hf hcrit k hk δ hδ
 
 /-! ## 5. A polynomial-only formulation of Lemma 3.4 -/
-
-/-- Scaling identity: if `λ^{d-e} = t`, then `∂_i(f+tq)(λ^w · x) = λ^{d-w_i} ∂_i(f+q)(x)`. -/
-lemma eval_scale_pderiv_add {w : Fin n → ℕ} {d e : ℕ} {f q : Poly n}
-    (hf : f.IsWeightedHomogeneous w d) (hq : q.IsWeightedHomogeneous w e) (he : e ≤ d)
-    {l t : ℂ} (hl : l ^ (d - e) = t) (x : Fin n → ℂ) (i : Fin n) :
-    eval (fun j => l ^ w j * x j) (pderiv i (f + C t * q)) =
-      l ^ (d - w i) * eval x (pderiv i (f + q)) := by
-  have hCq : pderiv i (C t * q) = C t * pderiv i q := by
-    rw [Derivation.leibniz, pderiv_C, smul_zero, add_zero, smul_eq_mul]
-  rw [map_add, hCq, map_add, map_add, map_mul, eval_C, eval_scale (pderiv_isWH hf i).1, map_add,
-    mul_add]
-  congr 1
-  rcases lt_or_ge e (w i) with h | h
-  · rw [pderiv_eq_zero_of_lt hq i h]; simp
-  · rw [eval_scale (pderiv_isWH hq i).1, ← hl, ← mul_assoc, ← pow_add]
-    congr 2
-    omega
 
 /-- The algebraic formulation of Lemma 3.4: for homogeneous `q` of degree less than `d` with `q(0)=0`, if `f+q` has no critical point other than the origin, then `q ∈ J_f`. -/
 def AlgebraicLemma34For (n : ℕ) : Prop :=

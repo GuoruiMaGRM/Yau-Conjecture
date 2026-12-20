@@ -54,6 +54,17 @@ Names below are relative to the namespace `Yau`.
 | Graded decomposition | `Components.finite_decomposition` |
 | Local comparisons and relations | `local_milnor`, `milnorAlgebraEquivAnalytic_mk`, `syzygy`, `syzygy_unique`, `derivation_mem_maximalIdeal` |
 
+## Lemma 2.1
+
+`graded_splitting` selects a variable of maximum weight when some weight
+exceeds half the degree. Once all weights are at most half the degree,
+`Half.det_ne` rules out a kernel vector using the critical locus.
+`Half.removal` substitutes the solution of the linear gradient equations
+for the entire half-weight block. The retraction gives a graded isomorphism.
+`Half.automorphism` and `Half.complete` verify the coordinate translation
+and completed square identity separately. The matrix has identity entries
+on the complementary diagonal, so the empty block needs no exception.
+
 ## Lemma 3.1
 
 `Mixed.lemma31` takes a polynomial in Y with coefficients in the

@@ -85,6 +85,11 @@ import RequestProject.Yau
 #check Yau.Germ.lemma31_of_degree
 #print axioms Yau.Germ.lemma31_of_degree
 
+#check Yau.Samuel.local_poly
+#print axioms Yau.Samuel.local_poly
+#check Yau.Samuel.length_finrank
+#print axioms Yau.Samuel.length_finrank
+
 #check Yau.Half.det_ne
 #print axioms Yau.Half.det_ne
 #check Yau.Half.automorphism

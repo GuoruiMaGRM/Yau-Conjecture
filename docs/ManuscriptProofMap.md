@@ -9,7 +9,7 @@ not assert that every intermediate assertion has its own proof term.
 | TeX lines | Argument | Lean location and scope |
 |---|---|---|
 | 126–144 | Remove a variable above half the degree and its partner | `pair_removal`, `graded_splitting`. The coordinate substitutions are implemented by elementary changes. |
-| 145–157 | Remove the half-degree block | `single_removal`, `pair_removal`, `graded_splitting`. Successive elimination replaces simultaneous matrix diagonalization. |
+| 145–157 | Remove the half-degree block | `Half.det_ne`, `Half.automorphism`, `Half.complete`, `Half.removal`. The induction uses the simultaneous retraction. The translation and the square identity are checked separately. |
 | 158–160 | Cubic remainder, strict weight bound | `Setup.cubic`, `splitting_critical` |
 | 182–188 | The potential of a lift belongs to the required space | `Setup.full_lift`, `Setup.potential_bijection` |
 | 189–194 | Inverse and linearity | `Setup.potential_bijection`, `potential_linear`, `syzygy_unique` |
@@ -49,7 +49,7 @@ not assert that every intermediate assertion has its own proof term.
 | 572–581 | Choose a derivation and a moved coordinate | `Setup.minimum_full`, `Setup.no_neg_derivation` |
 | 582–589 | Reduced quotient and contradiction | `Setup.quotient_reduced`, `Setup.radical`, `Setup.no_neg_derivation` |
 | 592 | Decompose derivations | `Components.finite_decomposition` |
-| 598–603 | Local lengths, depth, regularity | `Germ.compare_base`, `Samuel.regular_parameters`, `Germ.formal_regular`. The full general local-ring assertions need separate comparison. |
+| 598–603 | Local lengths, depth, regularity | `Samuel.length_finrank`, `Samuel.local_poly`, `AnalyticDivision.dimension`, `Samuel.regular_parameters`, `Samuel.quotient_cm`, `mem_of_algebraMap_mem`, `isWeaklyRegular_of_finite_quotient`. |
 | 604–610 | Length and multiplicity | `Samuel.Koszul.acyclic`, `Samuel.Koszul.H0`, `Samuel.Koszul.positive`, `Samuel.parameter_multiplicity`. The Euler formula is for regular systems. |
 | 611–617 | Associativity | `Samuel.hilbert_samuel_associativity`, `Samuel.cm_parameter`. The local weight is the length over the localization at the prime. |
 | 626–632 | Scaling a critical point | `critical_eq_zero_of_isolated`, `radical_jacobianIdeal_eq_idealOfVars` |

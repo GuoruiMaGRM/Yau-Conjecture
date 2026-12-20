@@ -229,7 +229,7 @@ theorem complete :
     exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by
       unfold M; rw [symm j i]; ring
   refine ⟨rest w d f + c * ∑ i, a i * k i,fun j hj => ?_,?_,by rw [add_sub_cancel_right]⟩
-  · simp only [map_add,drest h hj,zero_add,c,pderiv_C,map_sum,Derivation.leibniz,
+  · simp only [map_add,drest h hj,c,pderiv_C,map_sum,Derivation.leibniz,
       a,k,dA h hj,dK h hj,smul_zero,add_zero,Finset.sum_const_zero]
   have hm : (∑ i, ∑ j, u i * M i j * u j) = ∑ i, u i * L i := by
     simp only [L,Finset.mul_sum,mul_assoc]
@@ -349,4 +349,38 @@ theorem removal {m : ℕ} (e : Fin m ≃ {i : Fin n // i ∉ indices w d}) :
     (fun _ _ hp => algHom_isWH s (fun j => by rw [hs]; exact isWeightedHomogeneous_X _ _ _) hp)
     hker hin hout
   exact ⟨g,aeval_isWH hφ h.wt,hr.1.mp h.iso,hr.2⟩
+
+/-- The shift is exactly H⁻¹a on the selected coordinates. -/
+theorem inverse_shift (i : Fin n) :
+    K w d f i = ∑ j, C ((B w d f)⁻¹ i j) * A w d f j := by
+  have he (k) : ∑ j, (B w d f)⁻¹ i j * B w d f j k = if i = k then 1 else 0 := by
+    rw [← Matrix.mul_apply,Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.mpr (det_ne h)),
+      Matrix.one_apply]
+  symm
+  simp only [A,Finset.mul_sum,← mul_assoc,← map_mul]
+  rw [Finset.sum_comm]
+  simp_rw [← Finset.sum_mul,← map_sum,he]
+  simp [apply_ite C,ite_mul]
+
+/-- The linear coefficients in the half-weight variables have no terms of
+order zero or one in the complementary variables. -/
+theorem no_low_terms {i : Fin n} (hi : i ∈ indices w d) :
+    (A w d f i).IsWeightedHomogeneous w (w i) ∧ eval 0 (A w d f i) = 0 ∧
+      ∀ j, eval 0 (pderiv j (A w d f i)) = 0 := by
+  have hw : (A w d f i).IsWeightedHomogeneous w (w i) := by
+    refine IsWeightedHomogeneous.sum _ _ _ fun j _ => ?_
+    by_cases hj : j ∈ indices w d
+    · have := (mem i).mp hi
+      have := (mem j).mp hj
+      rw [show w i = w j by omega]
+      exact isWH_C_mul (wtK h j) _
+    rw [offK h hj,mul_zero]
+    simp [isWeightedHomogeneous_zero]
+  refine ⟨hw,eval_zero_of_isWH_pos hw (h.pos i),fun j => ?_⟩
+  by_cases hj : j ∈ indices w d
+  · rw [dA h hj i,map_zero]
+  have := (mem i).mp hi
+  have := mt (mem j).mpr hj
+  have := h.bound j
+  exact eval_zero_of_isWH_pos (pderiv_isWH hw j).1 (by omega)
 end Yau.Half

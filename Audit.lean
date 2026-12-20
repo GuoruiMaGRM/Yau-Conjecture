@@ -90,6 +90,11 @@ import RequestProject.Yau
 #check Yau.Samuel.length_finrank
 #print axioms Yau.Samuel.length_finrank
 
+#check Yau.Half.inverse_shift
+#print axioms Yau.Half.inverse_shift
+#check Yau.Half.no_low_terms
+#print axioms Yau.Half.no_low_terms
+
 #check Yau.Half.det_ne
 #print axioms Yau.Half.det_ne
 #check Yau.Half.automorphism

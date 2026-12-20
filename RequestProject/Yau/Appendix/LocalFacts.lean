@@ -25,11 +25,13 @@ lemma simple_scalar {M : Type*} [AddCommGroup M] [Module R M] [Module ℂ M]
   exact ⟨c,hz.symm.trans hr⟩
 
 theorem length_scalar {M : Type*} [AddCommGroup M] [Module R M]
-    [Module ℂ M] [IsScalarTower ℂ R M] (h : IsFiniteLength R M) :
+    [mC : Module ℂ M] [IsScalarTower ℂ R M] (h : IsFiniteLength R M) :
     Module.length R M = Module.length ℂ M := by
+  revert mC
   induction h with
-  | of_subsingleton => rw [Module.length_eq_zero,Module.length_eq_zero]
+  | of_subsingleton => intro _ _; rw [Module.length_eq_zero,Module.length_eq_zero]
   | @of_simple_quotient M _ _ N _ _ ih =>
+    intro _ _
     have hq : Function.Exact N.subtype N.mkQ := LinearMap.exact_subtype_mkQ N
     haveI : IsSimpleModule ℂ (M ⧸ N) := simple_scalar hc
     rw [Module.length_eq_add_of_exact N.subtype N.mkQ N.subtype_injective N.mkQ_surjective hq,
@@ -69,7 +71,7 @@ theorem local_poly (n : ℕ) :
   have hm : Ideal.ofList l = maximalIdeal (LocalPoly n) := by
     unfold l
     rw [ofList_map,he]
-    exact Localization.AtPrime.map_eq_maximalIdeal _
+    exact Localization.AtPrime.map_eq_maximalIdeal (I := originIdeal n)
   have hs (x) (hx : x ∈ l) : x ∈ maximalIdeal (LocalPoly n) := by
     rw [← hm]; exact Ideal.subset_span hx
   refine ⟨?_,l,by simp [l],hs,h⟩

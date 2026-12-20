@@ -9,7 +9,7 @@ not assert that every intermediate assertion has its own proof term.
 | TeX lines | Argument | Lean location and scope |
 |---|---|---|
 | 126–144 | Remove a variable above half the degree and its partner | `pair_removal`, `graded_splitting`. The coordinate substitutions are implemented by elementary changes. |
-| 145–157 | Remove the half-degree block | `Half.det_ne`, `Half.automorphism`, `Half.complete`, `Half.removal`. The induction uses the simultaneous retraction. The translation and the square identity are checked separately. |
+| 145–157 | Remove the half-degree block | `Half.det_ne`, `Half.no_low_terms`, `Half.inverse_shift`, `Half.automorphism`, `Half.complete`, `Half.removal`. The induction uses the simultaneous retraction. The translation and the square identity are checked separately. |
 | 158–160 | Cubic remainder, strict weight bound | `Setup.cubic`, `splitting_critical` |
 | 182–188 | The potential of a lift belongs to the required space | `Setup.full_lift`, `Setup.potential_bijection` |
 | 189–194 | Inverse and linearity | `Setup.potential_bijection`, `potential_linear`, `syzygy_unique` |

@@ -469,3 +469,10 @@ run_cmd do
 #check Yau.pderiv_aeval
 #check Yau.polyDer_f_inV
 #check Yau.varchenkoTheoremFor_of_AGV
+#check Yau.constant_in_basis
+#check Yau.lemma34_one_variable_zero
+#check Yau.LinearSystem.ideal
+#check Yau.LinearSystem.solve
+#check Yau.LinearSystem.quotient
+#check Yau.LinearSystem.constant_not_radical
+#check Yau.Setup.radical_large

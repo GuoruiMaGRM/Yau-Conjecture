@@ -108,11 +108,19 @@ theorem lemma34_zero_variables : Lemma34For 0 := by
   exact zero_mem _
 
 /-- Lemma 3.4 in one variable, by the direct argument in the paper. -/
-theorem lemma34_one_variable : Lemma34For 1 := by
+theorem lemma34_one_variable_zero :
+  ∀ (w : Fin 1 → ℕ) (d : ℕ) (f : Poly 1), (∀ i, 0 < w i) →
+    f.IsWeightedHomogeneous w d → HasIsolatedCriticalPoint f → eval 0 f = 0 →
+    ∀ (q : Poly 1) (e : ℕ), q.IsWeightedHomogeneous w e → e < d →
+    (∀ᶠ t in 𝓝 (0 : ℂ),
+      IsIsolatedCriticalPointAt (fun x => eval x (f + C t * q)) 0 ∧
+        eval 0 (f + C t * q) = 0 ∧
+        localMilnorNumber (fun x => eval x (f + C t * q)) 0 =
+          localMilnorNumber (fun x => eval x f) 0) →
+    q = 0 := by
   intro w d f hw hf hcrit hf0 q e hq he hfam
   obtain ⟨c, m, hc, hm, hmd, hfc⟩ := eq_C_mul_X_pow_of_isolated hw hf hcrit hf0
-  by_contra hqJ
-  have hq0 : q ≠ 0 := by rintro rfl; exact hqJ (zero_mem _)
+  by_contra hq0
   obtain ⟨b, ℓ, hb, hℓe, hqc⟩ := eq_C_mul_X_pow_of_isWH1 (hw 0) hq hq0
   have hℓm : ℓ < m := by
     by_contra h; push_neg at h
@@ -163,6 +171,11 @@ theorem lemma34_one_variable : Lemma34For 1 := by
     simp only [Pi.zero_apply] at hμ
     rw [rootMultiplicity_zero_X_pow_mul hQ0, rootMultiplicity_zero_X_pow_mul hcm] at hμ
     omega
+
+theorem lemma34_one_variable : Lemma34For 1 := by
+  intro w d f hw hf hcrit hf0 q e hq he hfam
+  rw [lemma34_one_variable_zero w d f hw hf hcrit hf0 q e hq he hfam]
+  exact zero_mem _
 
 /-- The global form of Lemma 3.4 yields the square-deformation input `VarchenkoHypothesis`, as in Corollary 3.5. -/
 theorem varchenkoHypothesis_of_newLemma34 (h : ∀ m, GlobalLemma34For m) :

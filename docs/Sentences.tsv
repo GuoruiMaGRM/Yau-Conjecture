@@ -1,0 +1,538 @@
+id	from	to	start	end	tag	Yau declarations
+S001	57	57	2463	2623	H	-
+S002	57	57	2624	2789	T	Germ.yau_rational_germ_of_agv148
+S003	57	57	2790	2815	T	Germ.yau_rational_germ_of_agv148
+S004	65	65	2905	3008	D	IsIsolatedCriticalPointAt
+S005	65	70	3009	3193	D	Germ.tjurina localJacobianIdeal
+S006	70	70	3194	3248	H	-
+S007	70	70	3249	3438	H	-
+S008	72	72	3440	3542	D	PowerSeriesIsWeightedHomogeneous
+S009	72	72	3543	3592	T	exists_poly_of_isWeightedHomogeneous
+S010	72	72	3593	3665	P	exists_clearing
+S011	72	72	3666	3728	T	euler_identity moduliIdeal_eq_jacobianIdeal
+S012	72	72	3729	3774	D	Germ.pieceRat IsDerivationOfDegree
+S013	72	72	3775	3965	D	Germ.pieceRat IsDerivationOfDegree
+S014	74	74	3967	4020	T	Germ.yau_rational_germ_of_agv148
+S015	74	74	4021	4170	H	-
+S016	74	74	4171	4267	H	-
+S017	74	74	4268	4334	H	-
+S018	74	74	4335	4480	H	-
+S019	74	74	4481	4617	H	-
+S020	74	74	4618	4783	H	-
+S021	74	74	4784	4864	H	-
+S022	76	76	4866	4937	H	-
+S023	76	76	4938	5094	H	-
+S024	80	80	5134	5254	T	Germ.yau_rational_germ_of_agv148 convModuliIdeal_eq
+S025	80	83	5255	5330	T	Germ.yau_rational_germ_of_agv148 convModuliIdeal_eq
+S026	87	87	5369	5481	H	-
+S027	87	87	5482	5613	H	-
+S028	87	87	5614	5688	H	-
+S029	87	87	5689	5813	P	Germ.radical_of_agv148
+S030	89	89	5815	5933	D	jacobianIdeal gradedPiece
+S031	89	89	5934	5974	D	jacobianIdeal gradedPiece
+S032	89	90	5975	6105	P	graded_splitting Setup.cubic
+S033	91	94	6106	6223	T	Germ.radical_of_agv148
+S034	95	95	6223	6335	P	Germ.geometric_family
+S035	95	95	6336	6442	P	Germ.square_of_agv148 lemma34_of_agv148
+S036	95	95	6443	6508	T	Setup.square
+S037	95	95	6509	6733	P	Setup.radical
+S038	97	97	6735	6892	T	Setup.full_lift
+S039	97	97	6893	7021	T	Setup.minimum_full
+S040	97	97	7022	7189	P	graded_orbit_reduced Setup.quotient_reduced
+S041	97	97	7190	7320	P	Setup.no_neg_derivation
+S042	97	97	7321	7484	T	graded_orbit_reduced
+S043	99	99	7486	7566	H	-
+S044	99	99	7567	7623	H	-
+S045	99	99	7624	7719	H	-
+S046	99	99	7720	7818	H	-
+S047	102	102	7853	7922	R	Germ.yau_rational_germ_of_agv148 AGVTheorem148For
+S048	102	102	7923	8077	R	Germ.yau_rational_germ_of_agv148 AGVTheorem148For
+S049	102	102	8078	8159	R	Germ.yau_rational_germ_of_agv148 AGVTheorem148For
+S050	102	102	8160	8216	H	-
+S051	102	102	8217	8294	H	-
+S052	108	108	8401	8479	H	-
+S053	108	108	8480	8695	H	-
+S054	108	108	8696	8766	H	-
+S055	108	108	8767	8858	H	-
+S056	113	113	9008	9092	D	gradedPiece
+S057	113	113	9093	9165	D	gradedPiece
+S058	113	113	9166	9202	D	gradedPiece
+S059	113	113	9203	9269	D	gradedPiece
+S060	113	113	9270	9343	T	Paper.lemmaA1
+S061	113	113	9344	9393	D	Orbit.descends
+S062	116	116	9413	9511	D	elemEquiv elem_isWH
+S063	116	116	9512	9551	D	elemEquiv elem_isWH
+S064	116	116	9552	9639	P	pderiv_aeval mem_jac_equiv_iff
+S065	116	116	9640	9707	T	auto_transfer
+S066	119	119	9744	9833	P	graded_splitting Setup.cubic
+S067	119	122	9834	10139	P	graded_splitting Setup.cubic
+S068	123	123	10139	10195	T	splitting_critical
+S069	127	127	10223	10284	P	pair_step_graded
+S070	127	127	10285	10323	P	pair_step_graded
+S071	127	127	10324	10357	P	pair_step_graded
+S072	127	130	10358	10423	P	pair_step_graded
+S073	131	131	10423	10470	P	pair_step_graded
+S074	131	131	10471	10522	P	exists_v_of_linear pair_step_graded
+S075	131	131	10523	10666	P	exists_v_of_linear pair_step_graded
+S076	131	131	10667	10702	P	exists_v_of_linear pair_step_graded
+S077	133	133	10704	10752	P	pair_step_graded elemEquiv
+S078	133	133	10753	10775	P	pair_step_graded elemEquiv
+S079	133	133	10776	10926	P	pair_step_graded elemEquiv
+S080	133	133	10927	11006	P	pair_step_graded elemEquiv
+S081	133	133	11007	11112	P	pair_step_graded elemEquiv
+S082	133	133	11113	11132	P	pair_step_graded elemEquiv
+S083	133	133	11133	11152	P	pair_step_graded elemEquiv
+S084	135	135	11154	11207	P	exists_killV_decomp pair_removal
+S085	135	138	11208	11295	P	exists_killV_decomp pair_removal
+S086	139	139	11295	11320	P	exists_killV_decomp pair_removal
+S087	139	139	11321	11346	P	exists_killV_decomp pair_removal
+S088	139	142	11347	11459	P	exists_killV_decomp pair_removal
+S089	143	143	11459	11500	P	pair_removal isolated_transfer
+S090	143	143	11501	11577	P	pair_removal isolated_transfer
+S091	143	143	11578	11685	P	pair_removal isolated_transfer
+S092	143	143	11686	11729	P	pair_removal isolated_transfer
+S093	143	143	11730	11752	P	graded_splitting
+S094	143	143	11753	11798	P	graded_splitting
+S095	143	143	11799	11839	P	graded_splitting
+S096	145	145	11841	11961	P	Half.B Half.G Half.T
+S097	145	149	11962	12117	P	Half.B Half.G Half.T
+S098	149	149	12118	12153	P	Half.no_low_terms Half.homogeneous
+S099	149	149	12154	12235	P	Half.no_low_terms Half.homogeneous
+S100	151	151	12238	12267	P	Half.det_ne
+S101	151	151	12268	12336	P	Half.det_ne
+S102	151	151	12337	12459	P	Half.det_ne
+S103	151	151	12460	12501	P	Half.det_ne
+S104	153	153	12503	12525	T	Half.inverse_shift
+S105	153	156	12526	12662	T	Half.automorphism Half.complete
+S106	157	157	12662	12748	P	Half.recover Half.T_mem
+S107	157	157	12749	12837	P	Half.removal
+S108	159	159	12839	12890	P	graded_splitting
+S109	159	159	12891	12947	P	Setup.cubic splitting_critical
+S110	159	159	12948	12991	P	Setup.cubic splitting_critical
+S111	159	159	12992	13056	P	Setup.cubic splitting_critical
+S112	159	159	13057	13110	T	empty_milnor
+S113	162	162	13124	13247	D	Setup
+S114	162	162	13248	13308	D	Setup
+S115	162	162	13309	13374	D	Setup
+S116	164	168	13376	13534	D	InV
+S117	173	178	13588	13842	T	Setup.potential_bijection potential_linear
+S118	183	183	13885	13972	P	Setup.full_lift
+S119	183	183	13973	14019	P	Setup.full_lift
+S120	183	183	14020	14048	P	polyDer_f_inV
+S121	183	186	14049	14170	P	polyDer_f_inV
+S122	187	187	14170	14195	P	polyDer_f_inV
+S123	189	189	14197	14232	P	Setup.potential_bijection
+S124	189	189	14233	14328	P	Setup.potential_bijection
+S125	189	189	14329	14360	P	Setup.potential_bijection
+S126	189	192	14361	14465	P	Setup.potential_bijection
+S127	193	193	14465	14544	P	Setup.potential_bijection
+S128	193	193	14545	14608	T	derivation_mem_maximalIdeal
+S129	193	193	14609	14676	P	Setup.lift_unique Setup.origin_coefficients
+S130	193	193	14677	14727	P	Setup.lift_unique Setup.origin_coefficients
+S131	193	193	14728	14829	T	syzygy_unique
+S132	197	197	14875	14975	T	stable_potential
+S133	201	201	15003	15043	P	stable_potential
+S134	201	204	15044	15193	P	stable_potential
+S135	205	205	15193	15273	P	stable_potential
+S136	205	205	15274	15338	P	stable_potential
+S137	205	205	15339	15363	P	stable_potential
+S138	209	212	15417	15660	T	Setup.minimum_full
+S139	213	213	15660	15731	T	Setup.minimum_full
+S140	217	217	15765	15870	P	Setup.minimum
+S141	217	217	15871	15986	P	Setup.minimum
+S142	217	217	15987	16030	P	Setup.minimum
+S143	217	217	16031	16096	P	Setup.minimum
+S144	217	217	16097	16157	P	Setup.minimum
+S145	219	219	16159	16226	P	Setup.minimum Setup.potential_bijection
+S146	219	219	16227	16310	P	Setup.minimum Setup.potential_bijection
+S147	219	219	16311	16358	P	Setup.minimum stable_potential
+S148	219	219	16359	16381	P	Setup.minimum stable_potential
+S149	219	219	16382	16443	P	Setup.minimum stable_potential
+S150	219	219	16444	16512	P	Setup.minimum stable_potential
+S151	219	219	16513	16571	P	Setup.full_lift
+S152	225	225	16718	16849	D	Mixed.origin Mixed.value Mixed.joint_analytic
+S153	225	225	16850	16984	D	Mixed.origin Mixed.value Mixed.joint_analytic
+S154	225	228	16985	17106	P	Germ.extract_block Mixed.taylor
+S155	229	229	17106	17173	T	Mixed.lemma31
+S156	229	229	17174	17309	T	Mixed.independent Mixed.lemma31
+S157	229	229	17310	17358	D	Mixed.hessian
+S158	233	233	17386	17460	P	Mixed.cubic Germ.cubic_jets Germ.vanish_of_cubic
+S159	233	233	17461	17500	P	Germ.first_taylor Germ.lemma31
+S160	233	236	17501	17620	P	Germ.first_taylor Germ.lemma31
+S161	237	237	17620	17681	P	Germ.lemma31 Germ.hessian_by_rank
+S162	237	237	17682	17826	P	Germ.lemma31 Germ.hessian_by_rank
+S163	237	237	17827	17872	T	Mixed.positive_left
+S164	239	239	17874	17972	P	Pencil.invertible_member
+S165	239	239	17973	18019	P	Pencil.invertible_member
+S166	239	239	18020	18064	P	Pencil.invertible_member
+S167	239	239	18065	18100	P	Pencil.invertible_member
+S168	239	239	18101	18210	P	Pencil.nonsingular_part
+S169	239	239	18211	18388	P	Pencil.nonsingular_part
+S170	239	239	18389	18431	P	Pencil.nonsingular_part
+S171	241	241	18433	18459	P	Pencil.bound Pencil.kernel_quad
+S172	241	241	18460	18535	P	Pencil.bound Pencil.kernel_quad
+S173	241	241	18536	18614	P	Pencil.bound Pencil.kernel_quad
+S174	241	247	18615	18811	P	Pencil.bound Pencil.kernel_quad
+S175	248	248	18811	18883	P	Pencil.factor_row Pencil.first_coefficient
+S176	248	248	18884	19014	P	Pencil.factor_row Pencil.first_coefficient
+S177	248	248	19015	19072	P	Pencil.kernel_quad
+S178	248	248	19073	19172	P	Pencil.kernel_quad
+S179	250	250	19174	19235	P	Pencil.invertible_member
+S180	250	250	19236	19311	P	Pencil.invertible_member
+S181	250	250	19312	19371	P	Pencil.invertible_member
+S182	252	252	19373	19417	P	Germ.linPart Germ.hessian_by_rank
+S183	252	252	19418	19493	P	Germ.linPart Germ.hessian_by_rank
+S184	252	252	19494	19604	T	Germ.det_initial
+S185	252	252	19605	19644	T	Mixed.lemma31
+S186	254	254	19646	19672	P	Germ.blockGradient Germ.lemma31_of_degree
+S187	254	254	19673	19747	P	Germ.blockGradient Germ.lemma31_of_degree
+S188	254	254	19748	19789	P	Mixed.independent Germ.lemma31_of_degree
+S189	254	254	19790	19866	P	Mixed.independent Germ.lemma31_of_degree
+S190	254	254	19867	19946	P	Mixed.independent Germ.lemma31_of_degree
+S191	258	258	19992	20066	T	Setup.square
+S192	258	258	20067	20119	T	Setup.square
+S193	262	262	20147	20179	P	Setup.square
+S194	262	265	20180	20260	P	Setup.square
+S195	266	266	20260	20323	P	Setup.square
+S196	266	266	20324	20403	P	Setup.square
+S197	266	266	20404	20487	P	Setup.square
+S198	268	268	20489	20579	P	Setup.square
+S199	268	268	20580	20611	P	Setup.square
+S200	268	271	20612	20672	P	Setup.square
+S201	272	272	20672	20748	P	Setup.square
+S202	272	272	20749	20806	P	Setup.square
+S203	274	274	20808	20889	P	Setup.hessY_det_ne_zero Setup.square
+S204	274	274	20890	20939	P	Setup.hessY_det_ne_zero Setup.square
+S205	274	277	20940	21053	P	Setup.hessY_det_ne_zero Setup.square
+S206	278	278	21053	21090	P	Setup.square
+S207	278	278	21091	21130	P	Setup.square
+S208	278	278	21131	21194	P	Setup.square
+S209	281	284	21270	21421	D	localMilnorNumber
+S210	285	285	21421	21522	D	Lemma34For
+S211	285	285	21523	21548	D	Lemma34For
+S212	285	285	21549	21671	D	Lemma34For
+S213	288	288	21701	21786	D	Germ.lemma33_projection
+S214	288	288	21787	21852	D	Germ.lemma33_projection
+S215	288	288	21853	21928	D	Germ.lemma33_projection
+S216	288	288	21929	22049	T	Germ.lemma33_projection Germ.geometric_family
+S217	288	288	22050	22194	T	Germ.joint_critical_value
+S218	292	292	22222	22283	D	Germ.descend
+S219	292	292	22284	22338	P	Germ.isolated_finite Samuel.regular_parameters
+S220	292	292	22339	22385	T	AnalyticDivision.analytic_quotient_cm
+S221	292	292	22386	22449	P	Germ.same_radical
+S222	292	292	22450	22536	T	Germ.zero_of_radical
+S223	294	297	22538	22685	P	Germ.same_radical
+S224	298	298	22685	22734	P	Germ.same_radical
+S225	298	298	22735	22818	P	Germ.same_radical
+S226	298	298	22819	22894	P	Germ.compare_jac Samuel.regular_parameters
+S227	298	298	22895	22923	P	Germ.compare_jac Samuel.regular_parameters
+S228	298	298	22924	22998	P	Germ.compare_jac Samuel.regular_parameters
+S229	300	300	23000	23047	P	Samuel.parameter_comparison
+S230	300	300	23048	23120	P	Samuel.parameter_comparison
+S231	300	300	23121	23187	P	Samuel.parameter_comparison
+S232	300	300	23188	23282	P	Samuel.hilbert_samuel_associativity
+S233	300	300	23283	23399	T	Samuel.parameter_multiplicity
+S234	300	309	23400	23676	P	Samuel.parameter_comparison AnalyticDivision.compare_analytic
+S235	310	310	23676	23753	P	Germ.ft_rule
+S236	310	310	23754	23800	P	Germ.ft_rule
+S237	310	310	23801	23850	P	Germ.analytic_pert Germ.analytic_family
+S238	310	310	23851	23902	P	Germ.analytic_pert Germ.analytic_family
+S239	310	310	23903	23964	P	Germ.analytic_family
+S240	310	310	23965	24014	P	Germ.analytic_family
+S241	312	312	24016	24061	P	Germ.Parameter.relative_radical
+S242	312	312	24062	24090	P	Germ.Parameter.relative_radical
+S243	312	312	24091	24150	P	Germ.Parameter.relative_radical
+S244	312	312	24151	24225	P	Germ.Parameter.relative_radical
+S245	312	312	24226	24350	P	Germ.Parameter.relative_radical
+S246	312	312	24351	24381	T	Germ.relative_section Germ.Parameter.section_radical
+S247	312	312	24382	24471	T	Germ.joint_critical_value
+S248	312	312	24472	24538	T	Germ.joint_critical_value
+S249	316	317	24569	24677	P	lemma34_of_agv148
+S250	317	318	24678	24778	P	lemma34_of_agv148
+S251	318	318	24779	24850	H	-
+S252	318	318	24851	24952	H	-
+S253	318	318	24953	25027	D	Lemma34For
+S254	321	321	25064	25146	T	Lemma34For lemma34_of_agv148
+S255	322	322	25147	25175	T	Lemma34For lemma34_of_agv148
+S256	322	324	25176	25333	T	Lemma34For lemma34_of_agv148
+S257	324	324	25334	25348	T	Lemma34For lemma34_of_agv148
+S258	328	328	25376	25412	P	lemma34_one_variable
+S259	328	328	25413	25438	P	lemma34_one_variable
+S260	329	329	25439	25480	P	eq_C_mul_X_pow_of_isolated
+S261	329	330	25481	25554	P	lemma34_one_variable_zero localMilnorNumber_eval_one
+S262	331	332	25555	25647	P	lemma34_one_variable_zero localMilnorNumber_eval_one
+S263	332	335	25648	25740	P	lemma34_one_variable_zero localMilnorNumber_eval_one
+S264	336	337	25740	25848	P	lemma34_one_variable_zero localMilnorNumber_eval_one
+S265	338	338	25849	25885	T	lemma34_one_variable_zero
+S266	340	340	25887	25904	P	lemma34_of_agv148
+S267	340	341	25905	26007	A	AGVTheorem148For
+S268	341	343	26008	26115	H	-
+S269	344	346	26116	26266	T	exists_monomialBasis constant_in_basis
+S270	347	350	26267	26383	D	miniversalDeformation
+S271	351	351	26383	26453	T	parameter_weight_positive
+S272	352	356	26454	26568	T	parameter_weight_positive
+S273	357	359	26568	26732	D	StratumGerm stratumGerm_iff
+S274	360	363	26733	26823	A	AGVTheorem148For
+S275	364	369	26823	27045	P	Joint.versality
+S276	370	370	27045	27084	P	Joint.versality
+S277	370	370	27085	27106	P	corollary35_fixed_origin_of_varchenkoTheoremFor
+S278	371	372	27107	27206	P	isIsolatedCriticalPointAt_of_comp
+S279	372	376	27207	27301	P	localMilnorNumber_comp
+S280	377	378	27301	27376	P	varchenkoTheoremFor_of_AGV corollary35_fixed_origin_of_varchenkoTheoremFor
+S281	379	383	27377	27533	P	eventually_deriv_formula corollary35_fixed_origin_of_varchenkoTheoremFor
+S282	384	384	27533	27587	P	corollary35_fixed_origin_of_varchenkoTheoremFor
+S283	384	385	27588	27639	P	corollary35_fixed_origin_of_varchenkoTheoremFor
+S284	385	388	27640	27687	P	corollary35_fixed_origin_of_varchenkoTheoremFor
+S285	389	390	27687	27820	P	corollary35_fixed_origin_of_varchenkoTheoremFor
+S286	395	396	27898	27983	T	Germ.square_of_agv148
+S287	396	396	27984	28023	T	Germ.square_of_agv148
+S288	396	400	28024	28074	T	Germ.square_of_agv148
+S289	404	404	28106	28143	P	Germ.square_of_agv148
+S290	404	404	28144	28159	P	Germ.square_of_agv148
+S291	405	406	28160	28244	P	Germ.square_of_agv148
+S292	406	406	28245	28293	P	Germ.square_of_agv148
+S293	407	408	28294	28435	T	both_blocks
+S294	409	410	28436	28549	T	both_blocks
+S295	412	413	28551	28684	P	Germ.square_of_agv148
+S296	414	414	28685	28735	P	Germ.geometric_family
+S297	415	416	28736	28872	P	Germ.geometric_family
+S298	417	418	28873	28950	P	Germ.square_of_agv148 lemma34_of_agv148
+S299	418	419	28951	29041	D	Germ.square_of_agv148
+S300	425	428	29123	29212	D	partialIdeal
+S301	429	429	29212	29267	D	partialIdeal
+S302	432	432	29304	29378	T	Germ.radical_of_agv148
+S303	432	435	29379	29472	T	Germ.radical_of_agv148
+S304	439	439	29501	29544	P	Setup.radical
+S305	439	439	29545	29665	P	Setup.radical
+S306	439	439	29666	29715	P	Setup.radical
+S307	439	439	29716	29777	T	both_blocks
+S308	439	440	29778	29876	T	both_blocks
+S309	440	440	29877	29925	T	both_blocks
+S310	440	440	29926	29946	D	partialIdeal
+S311	442	442	29948	29974	P	Germ.square_of_agv148
+S312	442	443	29975	30020	P	Germ.square_of_agv148
+S313	443	443	30021	30061	P	Setup.square
+S314	445	445	30063	30094	P	Block.radical_large
+S315	445	445	30095	30165	P	Block.radical_large
+S316	445	445	30166	30227	P	Block.radical_large
+S317	445	445	30228	30276	P	Block.radical_large
+S318	445	448	30277	30369	P	Germ.quadratic_presentation
+S319	449	449	30369	30422	T	Setup.hessY_det_ne_zero
+S320	449	449	30423	30501	D	Block.splitVars Block.det_base
+S321	449	449	30502	30600	T	LinearSystem.solve Block.expand
+S322	449	452	30601	30665	T	LinearSystem.quotient
+S323	453	453	30665	30716	T	LinearSystem.quotient
+S324	455	455	30718	30797	P	LinearSystem.constant_not_radical Block.radical_large
+S325	455	455	30798	30865	P	LinearSystem.constant_not_radical Block.radical_large
+S326	455	455	30866	30932	P	LinearSystem.constant_not_radical Block.radical_large
+S327	455	455	30933	30967	P	LinearSystem.constant_not_radical Block.radical_large
+S328	455	455	30968	31000	P	Setup.radical
+S329	460	463	31072	31261	D	Orbit.expPoly Orbit.exp_coeff
+S330	464	464	31261	31292	D	Orbit.expPoly Orbit.exp_coeff
+S331	464	464	31293	31359	T	Orbit.exponential Orbit.flow
+S332	464	464	31360	31441	T	Orbit.flow_add Orbit.flowEquiv
+S333	464	464	31442	31489	P	Orbit.flow_zero Orbit.flow_add
+S334	467	467	31511	31672	P	abstract_orbit
+S335	467	467	31673	31756	P	abstract_orbit
+S336	471	471	31807	31895	T	graded_orbit_reduced
+S337	471	471	31896	32002	T	graded_orbit_reduced
+S338	471	471	32003	32120	T	graded_orbit_reduced
+S339	471	475	32121	32304	T	graded_orbit_reduced
+S340	475	475	32305	32363	T	graded_orbit_reduced
+S341	479	479	32391	32432	P	Orbit.preserves
+S342	479	479	32433	32529	P	Orbit.preserves
+S343	479	483	32530	32669	P	Orbit.preserves
+S344	483	483	32670	32723	P	Orbit.preserves
+S345	483	483	32724	32814	P	Orbit.preserves
+S346	483	483	32815	32853	P	Orbit.preserves
+S347	483	483	32854	32904	T	Orbit.descends
+S348	485	485	32906	32953	P	abstract_orbit
+S349	485	485	32954	33049	P	abstract_orbit
+S350	485	485	33050	33134	P	abstract_orbit
+S351	485	488	33135	33252	P	orbit_of_coordinate_nilpotence
+S352	489	489	33252	33344	P	orbit_of_coordinate_nilpotence
+S353	491	491	33346	33420	P	orbit_of_coordinate_nilpotence
+S354	491	495	33421	33555	P	orbit_of_coordinate_nilpotence
+S355	495	495	33556	33581	P	orbit_of_coordinate_nilpotence
+S356	495	498	33582	33697	P	orbit_of_coordinate_nilpotence
+S357	499	499	33697	33740	P	orbit_of_coordinate_nilpotence
+S358	499	499	33741	33856	P	orbit_of_coordinate_nilpotence
+S359	499	499	33857	33904	P	orbit_of_coordinate_nilpotence
+S360	499	499	33905	33944	P	orbit_of_coordinate_nilpotence
+S361	501	501	33946	34002	P	orbit_of_coordinate_nilpotence
+S362	501	501	34003	34098	P	orbit_of_coordinate_nilpotence
+S363	501	501	34099	34134	P	orbit_of_coordinate_nilpotence
+S364	501	501	34135	34178	P	orbit_of_coordinate_nilpotence
+S365	503	503	34180	34248	R	orbit_of_coordinate_nilpotence
+S366	503	503	34249	34398	R	orbit_of_coordinate_nilpotence
+S367	503	503	34399	34436	R	orbit_of_coordinate_nilpotence
+S368	503	503	34437	34520	R	orbit_of_coordinate_nilpotence
+S369	503	503	34521	34598	R	orbit_of_coordinate_nilpotence
+S370	503	503	34599	34640	R	orbit_of_coordinate_nilpotence
+S371	505	508	34642	34789	P	orbit_of_coordinate_nilpotence
+S372	509	513	34789	34927	P	orbit_of_coordinate_nilpotence
+S373	514	514	34927	34955	P	orbit_of_coordinate_nilpotence
+S374	514	514	34956	34998	P	orbit_of_coordinate_nilpotence
+S375	514	514	34999	35038	P	orbit_of_coordinate_nilpotence
+S376	516	516	35040	35110	P	graded_orbit
+S377	516	516	35111	35195	P	graded_orbit
+S378	516	516	35196	35265	P	graded_orbit
+S379	516	516	35266	35357	P	graded_orbit
+S380	516	516	35358	35410	P	graded_orbit
+S381	518	518	35412	35479	P	abstract_orbit graded_orbit_reduced
+S382	518	518	35480	35530	P	abstract_orbit graded_orbit_reduced
+S383	522	522	35559	35604	T	omit_zero_equations
+S384	522	522	35605	35683	D	graded_orbit_reduced
+S385	522	522	35684	35747	D	graded_orbit_reduced
+S386	528	528	35865	35925	T	Setup.quotient_reduced
+S387	528	528	35926	35969	T	Setup.quotient_reduced
+S388	528	528	35970	36036	T	Setup.quotient_reduced
+S389	528	528	36037	36118	T	Setup.quotient_reduced
+S390	532	532	36146	36224	P	Setup.quotient
+S391	532	535	36225	36347	P	Setup.quotient
+S392	536	536	36347	36420	P	Setup.quotient
+S393	536	536	36421	36449	P	Setup.quotient
+S394	536	536	36450	36484	P	Setup.quotient
+S395	538	538	36486	36520	P	Setup.quotient Setup.pderiv_mul_mem_partialIdeal
+S396	538	541	36521	36659	P	Setup.quotient Setup.pderiv_mul_mem_partialIdeal
+S397	542	542	36659	36712	P	Setup.quotient Setup.pderiv_mul_mem_partialIdeal
+S398	542	542	36713	36789	P	Setup.quotient Setup.pderiv_mul_mem_partialIdeal
+S399	544	544	36791	36827	P	Setup.quotient
+S400	544	547	36828	36964	P	Setup.quotient
+S401	548	548	36964	37005	P	Setup.quotient
+S402	548	548	37006	37047	P	Setup.quotient
+S403	548	548	37048	37081	P	Setup.quotient
+S404	548	551	37082	37208	P	Setup.quotient
+S405	554	554	37210	37228	P	Setup.quotient_reduced
+S406	554	554	37229	37330	P	Setup.quotient_reduced
+S407	554	554	37331	37433	P	nil_on_poly Setup.quotient_reduced
+S408	554	554	37434	37490	P	nil_on_poly Setup.quotient_reduced
+S409	554	554	37491	37568	P	Setup.quotient
+S410	554	557	37569	37665	P	Setup.quotient
+S411	558	558	37665	37723	P	Setup.quotient
+S412	558	562	37724	37808	P	Setup.quotient
+S413	562	562	37809	37848	P	Setup.quotient
+S414	562	562	37849	37939	P	Setup.orbit Setup.quotient_reduced
+S415	568	568	38033	38101	P	exists_clearing Germ.yau_rational_germ_of_agv148
+S416	568	568	38102	38146	P	exists_clearing Germ.yau_rational_germ_of_agv148
+S417	568	568	38147	38209	T	exists_poly_of_isWeightedHomogeneous
+S418	568	568	38210	38298	T	Paper.lemmaA1
+S419	568	568	38299	38364	T	euler_identity convModuliIdeal_eq
+S420	570	570	38366	38497	P	graded_splitting noNegDer_transfer
+S421	570	570	38498	38570	P	graded_splitting noNegDer_transfer
+S422	570	570	38571	38633	T	empty_derivation
+S423	570	570	38634	38674	P	Setup.cubic
+S424	572	572	38676	38772	P	Setup.minimum_full
+S425	572	575	38773	38969	P	Setup.minimum_full
+S426	576	576	38969	39043	P	Setup.no_neg_derivation
+S427	576	579	39044	39098	P	Setup.no_neg_derivation
+S428	580	580	39098	39162	P	Setup.no_neg_derivation
+S429	580	580	39163	39206	P	Setup.no_neg_derivation
+S430	580	580	39207	39241	P	Setup.no_neg_derivation
+S431	582	582	39243	39274	P	Setup.no_neg_derivation
+S432	582	582	39275	39305	P	Setup.no_neg_derivation
+S433	582	582	39306	39373	P	Setup.quotient_reduced
+S434	582	582	39374	39441	P	Setup.quotient_reduced
+S435	584	584	39443	39510	P	Setup.no_neg_derivation
+S436	584	584	39511	39600	P	Setup.no_neg_derivation
+S437	584	587	39601	39707	P	Setup.no_neg_derivation
+S438	588	588	39707	39750	P	Germ.radical_of_agv148 Setup.no_neg_derivation
+S439	588	588	39751	39806	T	Germ.yau_rational_germ_of_agv148
+S440	588	588	39807	39930	T	Germ.yau_rational_germ_of_agv148
+S441	592	592	39959	40060	T	Components.finite_decomposition
+S442	592	592	40061	40167	P	Components.part_apply
+S443	592	592	40168	40238	T	Components.leibniz_part
+S444	592	592	40239	40320	T	Components.finite_degrees
+S445	592	592	40321	40416	P	Germ.yau_rational_germ_of_agv148 Components.finite_decomposition
+S446	598	598	40503	40564	D	Samuel.components
+S447	598	598	40565	40605	D	Samuel.components
+S448	598	598	40606	40696	D	Samuel.components
+S449	598	598	40697	40789	T	Samuel.length_finrank
+S450	600	600	40791	40906	P	Samuel.local_poly AnalyticDivision.dimension AnalyticDivision.depth
+S451	600	600	40907	41002	T	Samuel.regular_parameters
+S452	600	600	41003	41235	P	Samuel.quotient_cm
+S453	603	603	41255	41351	P	Samuel.regular_parameters Germ.isolated_finite
+S454	603	603	41352	41378	T	isWeaklyRegular_of_finite_quotient
+S455	603	603	41379	41485	P	mem_of_algebraMap_mem
+S456	603	603	41486	41526	P	mem_of_algebraMap_mem
+S457	603	603	41527	41709	P	mem_of_algebraMap_mem
+S458	603	603	41710	41727	P	mem_of_algebraMap_mem
+S459	603	603	41728	41832	P	isWeaklyRegular_of_localization isWeaklyRegular_of_finite_quotient
+S460	603	603	41833	41880	P	isWeaklyRegular_of_localization isWeaklyRegular_of_finite_quotient
+S461	606	606	41902	41984	T	Samuel.parameter_multiplicity Samuel.cm_parameter
+S462	606	609	41985	42057	T	Samuel.parameter_multiplicity Samuel.cm_parameter
+S463	610	610	42057	42219	P	Samuel.Koszul.acyclic Samuel.Koszul.euler_parameter
+S464	610	615	42220	42429	T	Samuel.hilbert_samuel_associativity
+S465	615	615	42430	42480	D	Samuel.mult Samuel.components
+S466	615	615	42481	42588	P	AnalyticDivision.compare_analytic
+S467	619	619	42642	42742	T	radical_jacobianIdeal_eq_idealOfVars
+S468	619	623	42743	42844	T	Paper.lemmaA1
+S469	623	623	42845	42928	T	local_milnor
+S470	627	627	42956	43045	P	critical_eq_zero_of_isolated
+S471	627	630	43046	43135	P	critical_eq_zero_of_isolated
+S472	631	631	43135	43219	P	critical_eq_zero_of_isolated
+S473	631	631	43220	43282	P	critical_eq_zero_of_isolated
+S474	631	631	43283	43339	P	critical_eq_zero_of_isolated
+S475	631	631	43340	43393	P	critical_eq_zero_of_isolated
+S476	631	631	43394	43452	T	radical_jacobianIdeal_eq_idealOfVars
+S477	633	633	43454	43503	P	Paper.box_power
+S478	633	633	43504	43608	P	Paper.box_power
+S479	633	633	43609	43631	P	Paper.box_power
+S480	633	633	43632	43736	P	Paper.jet_surj
+S481	633	633	43737	43783	P	Paper.jet_surj
+S482	635	635	43785	43869	P	Paper.weighted_inj
+S483	635	635	43870	43929	P	Paper.weighted_inj
+S484	635	635	43930	43998	P	Paper.weighted_inj
+S485	635	638	43999	44104	P	Paper.weighted_inj
+S486	639	639	44104	44152	P	Paper.weighted_inj
+S487	639	639	44153	44178	P	Paper.weighted_inj
+S488	639	639	44179	44205	P	Paper.weighted_inj
+S489	639	639	44206	44265	P	local_milnor
+S490	639	639	44266	44319	P	local_milnor
+S491	642	642	44333	44447	T	Paper.weighted_inj
+S492	642	642	44448	44558	T	Paper.weighted_inj
+S493	646	648	44624	44809	D	Setup
+S494	651	651	44843	44935	T	syzygy
+S495	651	651	44936	44973	T	syzygy
+S496	651	651	44974	45127	T	syzygy_unique
+S497	655	655	45155	45185	P	syzygy
+S498	655	655	45186	45220	P	syzygy
+S499	655	655	45221	45270	P	syzygy
+S500	655	658	45271	45361	P	syzygy
+S501	659	659	45361	45453	P	syzygy
+S502	659	659	45454	45526	P	syzygy
+S503	659	659	45527	45552	P	syzygy
+S504	659	659	45553	45634	P	syzygy
+S505	661	661	45636	45697	P	syzygy_unique
+S506	661	661	45698	45763	P	syzygy_unique
+S507	661	661	45764	45792	P	syzygy_unique
+S508	665	665	45839	45927	T	derivation_mem_maximalIdeal
+S509	669	669	45955	46035	P	derivation_mem_maximalIdeal
+S510	669	669	46036	46087	P	derivation_mem_maximalIdeal
+S511	671	671	46089	46164	P	derivation_mem_maximalIdeal
+S512	671	671	46165	46211	P	derivation_mem_maximalIdeal
+S513	671	674	46212	46297	P	derivation_mem_maximalIdeal
+S514	675	675	46297	46397	P	derivation_mem_maximalIdeal
+S515	675	675	46398	46434	P	derivation_mem_maximalIdeal
+S516	675	675	46435	46472	P	derivation_mem_maximalIdeal
+S517	679	679	46516	46552	T	Setup.full_lift Setup.lift_unique
+S518	679	683	46553	46731	T	Setup.full_lift Setup.lift_unique
+S519	684	684	46731	46820	T	nil_on_poly
+S520	688	688	46848	46937	P	Setup.full_lift
+S521	688	688	46938	46990	P	Setup.full_lift
+S522	688	688	46991	47072	P	Setup.full_lift
+S523	688	688	47073	47128	P	Setup.full_lift
+S524	688	688	47129	47214	P	Setup.origin_coefficients derivation_mem_maximalIdeal
+S525	688	688	47215	47239	P	Setup.origin_coefficients derivation_mem_maximalIdeal
+S526	690	690	47241	47319	P	Setup.full_lift
+S527	690	690	47320	47377	P	Setup.full_lift
+S528	690	690	47378	47436	P	Setup.full_lift
+S529	690	690	47437	47487	P	Setup.full_lift
+S530	690	690	47488	47554	P	Setup.full_lift
+S531	690	690	47555	47604	P	Setup.lift_unique
+S532	692	692	47606	47708	P	nil_on_poly
+S533	692	692	47709	47732	P	nil_on_poly
+S534	692	692	47733	47855	P	nil_on_poly
+S535	697	697	47916	48057	H	-
+S536	697	697	48058	48187	H	-
+S537	697	697	48188	48244	H	-

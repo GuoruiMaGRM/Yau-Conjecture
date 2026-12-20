@@ -36,7 +36,7 @@ not assert that every intermediate assertion has its own proof term.
 | 403–411 | Split indices at the weight of a | `Germ.square_of_agv148`. The set-indexed family allows empty blocks. |
 | 412–420 | Transfer the radical relation and apply the two lemmas | `Germ.square_of_agv148` |
 | 438–444 | Small-weight contradiction | `Setup.square`, `Setup.radical` |
-| 445–456 | Large weights, Hessian and radical | `Setup.hessY_det_ne_zero`, `Setup.radical` |
+| 445–456 | Large weights, Hessian and radical | `Setup.hessY_det_ne_zero`, `Block.radical_large`, `LinearSystem.quotient`, `Setup.radical` |
 | 460–467 | Polynomial exponential and common zeros | `iterate_leibniz`, `Orbit.exponential`, `orbit_coeff` |
 | 478–484 | Nilradical and reduction | `Orbit.preserves`, `Orbit.descends`, `graded_orbit_reduced` |
 | 485–490 | Nonconstant orbit | `abstract_orbit`, `orbit_of_coordinate_nilpotence` |
@@ -75,3 +75,49 @@ line. Uniform coordinate powers in the spatial Jacobian ideal allow a
 single analytic inverse function argument with the parameter retained.
 The proposition `VersalityTheorem` for arbitrary analytic deformations
 is used only in a separate conditional result.
+
+## Sentence index for the JDG source
+
+[Sentences.tsv](Sentences.tsv) partitions the prose from the abstract through
+the acknowledgements. Offsets are zero-based, half-open Unicode character
+intervals of the original UTF-8 source. Lines are one-based and inclusive.
+A displayed formula stays with its sentence. The preamble, headings,
+structural commands, comments and bibliography entries are outside this index.
+The tags describe the role of each reference.
+
+| Tag | Meaning |
+|---|---|
+| T | Target statement or specialization, possibly covering several adjacent sentences |
+| P | Step within a proof or a related argument. The method or generality can differ |
+| D | Setup, definition, notation or hypothesis |
+| A | External stratum input, required for dimensions at least two |
+| R | Review separately, including claims about formalization or alternate formulations |
+| H | Historical, editorial or navigational prose |
+
+Run `python3 docs/check_sentences.py /path/to/Yau_JDG.tex` to verify the digest,
+offsets and coverage. Without the private source, the checker tests index
+structure and reference inclusion only. Run `lake build` followed by
+`lake env lean Audit.lean` for the declarations and the project axiom audit.
+Neither coverage nor name resolution certifies semantic equivalence.
+
+Specific points for review include the following.
+
+* S024–025 use the positive rational weights established in the introduction.
+  The analytic endpoint uses the Tjurina quotient, with Euler's identity
+  supplying the identification with the Milnor quotient.
+* S152–163 use a polynomial in the second block over convergent coefficients.
+  The determinant argument only needs isolation on the punctured neighborhood.
+* S213–217 use a projection and its kernel on the selected coordinate vectors.
+  S246 proves equality to the spatial ideal itself.
+* S254–285 distinguish the particular linear deformation from a general
+  versality theorem. The AGV statement is a local equality of sets. The
+  independent-radius version is equivalent by `stratumGerm_iff`.
+* S320–327 use a general affine linear system over a field. The principal
+  radical proof now uses `Block.radical_large`, including the coefficient
+  extension to the fraction field of the light variables. Identity padding
+  forces auxiliary variables outside the selected block to vanish.
+  The previous point-evaluation proof remains as `Setup.radical_large`.
+* S329–333 give the addition and inverse laws. S365–370 encode the limiting
+  point by vanishing of homogeneous relations in a polynomial presentation.
+* S461–466 use the real-valued multiplicity from the Hilbert polynomial.
+  The summation runs over minimal primes of the specified dimension.

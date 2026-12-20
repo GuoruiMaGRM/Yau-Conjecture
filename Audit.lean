@@ -323,6 +323,7 @@ run_cmd do
   let env ← getEnv
   let (_, s) := ((Lean.CollectAxioms.collect ``Yau.Germ.yau_rational_germ_of_agv148).run env).run {}
   for t in #[``Yau.Samuel.hilbert_samuel_associativity, ``Yau.Samuel.parameter_multiplicity,
+             ``Yau.Block.radical_large, ``Yau.LinearSystem.quotient, ``Yau.Block.det_base,
              ``Yau.Half.det_ne, ``Yau.Half.removal,
              ``Yau.Joint.versality, ``Yau.Joint.correction, ``Yau.eventually_deriv_formula,
              ``Yau.Paper.lemmaA1, ``Yau.Paper.weighted_inj,
@@ -355,3 +356,134 @@ run_cmd do
   for ax in state.axioms do
     unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
       throwError "Unexpected axiom {ax}"
+
+#check Yau.Mixed.positive_left
+#print axioms Yau.Mixed.positive_left
+
+#check Yau.Germ.joint_critical_value
+#print axioms Yau.Germ.joint_critical_value
+
+#check Yau.parameter_weight_positive
+#print axioms Yau.parameter_weight_positive
+
+#check Yau.stratumGerm_iff
+#print axioms Yau.stratumGerm_iff
+
+#check Yau.Orbit.flow_zero
+#print axioms Yau.Orbit.flow_zero
+
+#check Yau.Orbit.flow_add
+#print axioms Yau.Orbit.flow_add
+
+#check Yau.Orbit.flowEquiv
+#print axioms Yau.Orbit.flowEquiv
+
+-- Sentence references from the JDG concordance.
+#check Yau.AGVTheorem148For
+#check Yau.Components.finite_degrees
+#check Yau.Components.leibniz_part
+#check Yau.Components.part_apply
+#check Yau.Germ.Parameter.section_radical
+#check Yau.Germ.blockGradient
+#check Yau.Germ.descend
+#check Yau.Germ.first_taylor
+#check Yau.Germ.ft_rule
+#check Yau.Germ.linPart
+#check Yau.Germ.pieceRat
+#check Yau.Germ.relative_section
+#check Yau.Germ.same_radical
+#check Yau.Germ.tjurina
+#check Yau.Germ.vanish_of_cubic
+#check Yau.Germ.zero_of_radical
+#check Yau.Half.B
+#check Yau.Half.G
+#check Yau.Half.T
+#check Yau.Half.T_mem
+#check Yau.Half.homogeneous
+#check Yau.Half.recover
+#check Yau.InV
+#check Yau.IsDerivationOfDegree
+#check Yau.IsIsolatedCriticalPointAt
+#check Yau.Lemma34For
+#check Yau.Mixed.cubic
+#check Yau.Mixed.hessian
+#check Yau.Mixed.independent
+#check Yau.Mixed.joint_analytic
+#check Yau.Mixed.origin
+#check Yau.Mixed.taylor
+#check Yau.Mixed.value
+#check Yau.Orbit.expPoly
+#check Yau.Orbit.exp_coeff
+#check Yau.Orbit.flow
+#check Yau.Pencil.bound
+#check Yau.Pencil.kernel_quad
+#check Yau.PowerSeriesIsWeightedHomogeneous
+#check Yau.Samuel.components
+#check Yau.Samuel.mult
+#check Yau.Samuel.quotient_cm
+#check Yau.Setup
+#check Yau.Setup.lift_unique
+#check Yau.Setup.minimum
+#check Yau.Setup.no_neg_derivation
+#check Yau.Setup.orbit
+#check Yau.Setup.origin_coefficients
+#check Yau.Setup.pderiv_mul_mem_partialIdeal
+#check Yau.Setup.quotient
+#check Yau.Setup.radical
+#check Yau.StratumGerm
+#check Yau.abstract_orbit
+#check Yau.auto_transfer
+#check Yau.convModuliIdeal_eq
+#check Yau.corollary35_fixed_origin_of_varchenkoTheoremFor
+#check Yau.critical_eq_zero_of_isolated
+#check Yau.elemEquiv
+#check Yau.elem_isWH
+#check Yau.eq_C_mul_X_pow_of_isolated
+#check Yau.euler_identity
+#check Yau.eventually_deriv_formula
+#check Yau.exists_clearing
+#check Yau.exists_killV_decomp
+#check Yau.exists_monomialBasis
+#check Yau.exists_poly_of_isWeightedHomogeneous
+#check Yau.exists_v_of_linear
+#check Yau.gradedPiece
+#check Yau.isIsolatedCriticalPointAt_of_comp
+#check Yau.isWeaklyRegular_of_finite_quotient
+#check Yau.isWeaklyRegular_of_localization
+#check Yau.isolated_transfer
+#check Yau.jacobianIdeal
+#check Yau.lemma34_one_variable
+#check Yau.localJacobianIdeal
+#check Yau.localMilnorNumber
+#check Yau.localMilnorNumber_comp
+#check Yau.localMilnorNumber_eval_one
+#check Yau.mem_jac_equiv_iff
+#check Yau.mem_of_algebraMap_mem
+#check Yau.miniversalDeformation
+#check Yau.moduliIdeal_eq_jacobianIdeal
+#check Yau.nil_on_poly
+#check Yau.noNegDer_transfer
+#check Yau.orbit_of_coordinate_nilpotence
+#check Yau.pair_removal
+#check Yau.pair_step_graded
+#check Yau.partialIdeal
+#check Yau.pderiv_aeval
+#check Yau.polyDer_f_inV
+#check Yau.varchenkoTheoremFor_of_AGV
+#check Yau.constant_in_basis
+#check Yau.lemma34_one_variable_zero
+#check Yau.LinearSystem.ideal
+#check Yau.LinearSystem.solve
+#check Yau.LinearSystem.quotient
+#check Yau.LinearSystem.constant_not_radical
+#check Yau.Setup.radical_large
+#check Yau.empty_milnor
+#check Yau.empty_derivation
+#check Yau.both_blocks
+#check Yau.Germ.lemma33_projection
+#check Yau.Block.radical_large
+#check Yau.Block.det_base
+#check Yau.Block.split_constant
+#check Yau.Block.expand
+#check Yau.Block.splitVars
+#check Yau.omit_zero_equations

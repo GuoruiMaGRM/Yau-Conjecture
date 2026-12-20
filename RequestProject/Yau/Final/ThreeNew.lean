@@ -108,17 +108,25 @@ theorem lemma34_zero_variables : Lemma34For 0 := by
   exact zero_mem _
 
 /-- Lemma 3.4 in one variable, by the direct argument in the paper. -/
-theorem lemma34_one_variable : Lemma34For 1 := by
+theorem lemma34_one_variable_zero :
+  ∀ (w : Fin 1 → ℕ) (d : ℕ) (f : Poly 1), (∀ i, 0 < w i) →
+    f.IsWeightedHomogeneous w d → HasIsolatedCriticalPoint f → eval 0 f = 0 →
+    ∀ (q : Poly 1) (e : ℕ), q.IsWeightedHomogeneous w e → e < d →
+    (∀ᶠ t in 𝓝 (0 : ℂ),
+      IsIsolatedCriticalPointAt (fun x => eval x (f + C t * q)) 0 ∧
+        eval 0 (f + C t * q) = 0 ∧
+        localMilnorNumber (fun x => eval x (f + C t * q)) 0 =
+          localMilnorNumber (fun x => eval x f) 0) →
+    q = 0 := by
   intro w d f hw hf hcrit hf0 q e hq he hfam
   obtain ⟨c, m, hc, hm, hmd, hfc⟩ := eq_C_mul_X_pow_of_isolated hw hf hcrit hf0
-  by_contra hqJ
-  have hq0 : q ≠ 0 := by rintro rfl; exact hqJ (zero_mem _)
+  by_contra hq0
   obtain ⟨b, ℓ, hb, hℓe, hqc⟩ := eq_C_mul_X_pow_of_isWH1 (hw 0) hq hq0
   have hℓm : ℓ < m := by
     by_contra h; push_neg at h
     have := Nat.mul_le_mul_right (w 0) h
     omega
-  obtain ⟨t, ⟨-, hval, hμ⟩, ht0⟩ := exists_ne_zero_of_eventually_nhds hfam
+  obtain ⟨t, ⟨htcrit, hval, hμ⟩, ht0⟩ := exists_ne_zero_of_eventually_nhds hfam
   have hP : toPoly1 (f + C t * q) =
       Polynomial.C c * Polynomial.X ^ m + Polynomial.C (t * b) * Polynomial.X ^ ℓ := by
     rw [map_add, map_mul, hfc, hqc, toPoly1_C, Polynomial.C_mul]; ring
@@ -142,6 +150,14 @@ theorem lemma34_one_variable : Lemma34For 1 := by
         show ℓ - 1 + (m - ℓ) = m - 1 by omega]
       simp only [Polynomial.C_mul, map_natCast]
       ring
+    -- JDG 331. A linear perturbation would move the critical point.
+    by_cases hlin : ℓ = 1
+    · have hv : partialFun 0 (fun x => eval x (f + C t * q)) 0 = 0 := by
+        exact DFunLike.congr_fun htcrit.1 (Pi.single 0 1)
+      rw [partialFun_eval] at hv
+      change eval 0 (pderiv 0 (f + C t * q)) = 0 at hv
+      rw [eval_eq_toPoly1_eval,toPoly1_pderiv,hDt,hlin] at hv
+      exact hQ0 (by simpa using hv)
     have hDf : Polynomial.derivative (toPoly1 f) =
         Polynomial.X ^ (m - 1) * Polynomial.C (c * m) := by
       rw [hfc, Polynomial.derivative_C_mul_X_pow, mul_comm]
@@ -163,6 +179,11 @@ theorem lemma34_one_variable : Lemma34For 1 := by
     simp only [Pi.zero_apply] at hμ
     rw [rootMultiplicity_zero_X_pow_mul hQ0, rootMultiplicity_zero_X_pow_mul hcm] at hμ
     omega
+
+theorem lemma34_one_variable : Lemma34For 1 := by
+  intro w d f hw hf hcrit hf0 q e hq he hfam
+  rw [lemma34_one_variable_zero w d f hw hf hcrit hf0 q e hq he hfam]
+  exact zero_mem _
 
 /-- The global form of Lemma 3.4 yields the square-deformation input `VarchenkoHypothesis`, as in Corollary 3.5. -/
 theorem varchenkoHypothesis_of_newLemma34 (h : ∀ m, GlobalLemma34For m) :

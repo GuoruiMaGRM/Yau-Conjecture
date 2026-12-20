@@ -1,4 +1,4 @@
-import RequestProject.Yau.Sec3_Radical.Hessian
+import RequestProject.Yau.Sec3_Radical.FractionArgument
 
 /-! # The radical of `I_r`: Lemma 3.2 and Theorem 3.6 -/
 
@@ -22,21 +22,6 @@ lemma exists_eval_ne_zero {p : Poly n} (hp : p ≠ 0) : ∃ x : Fin n → ℂ, e
   by_contra h
   push_neg at h
   exact hp (MvPolynomial.funext fun x => by rw [map_zero]; exact h x)
-
-/-- First-order expansion of `∂_a f` in the selected variables, using the Hessian matrix. -/
-lemma Setup.pderiv_expand (H : Setup w d f) (Y : Finset (Fin n))
-    (hY : ∀ i ∈ Y, d < 3 * w i) (x0 y : Fin n → ℂ) (hy : ∀ b, y b ≠ 0 → b ∈ Y)
-    {a : Fin n} (ha : a ∈ Y) :
-    eval (x0 + y) (pderiv a f) =
-      eval x0 (pderiv a f) + ∑ c, ((hessY Y f).map (eval x0)) a c * y c := by
-  rw [taylor1 _ x0 y (fun b c hb hc => by
-    have := hY a ha; have := hY b (hy b hb); have := hY c (hy c hc)
-    exact pderiv2_zero (pderiv_f_isWH H.hom a) b c (by omega) (H.pos b))]
-  congr 1
-  refine Finset.sum_congr rfl fun c _ => ?_
-  by_cases hc : y c = 0
-  · simp [hc]
-  · simp [hessY, ha, hy c hc, mul_comm]
 
 /-- The large-degree case of Theorem 3.6. -/
 lemma Setup.radical_large (H : Setup w d f) (r : ℕ) (hr : d ≤ 3 * r) (a : Poly n)
@@ -183,7 +168,7 @@ lemma Setup.radical (H : Setup w d f) (hV : SquareDeformationProperty w d f)
   rcases Nat.eq_zero_or_pos r with hr | hr
   · subst hr; exact H.radical_zero a ha hrad
   by_cases h3 : d ≤ 3 * r
-  · exact H.radical_large r h3 a ha hrad
+  · exact Block.radical_large H r h3 a ha hrad
   · exact H.square r (by omega) a ha (hV r a ha (by omega) hrad)
 
 end Yau

@@ -85,6 +85,9 @@ import RequestProject.Yau
 #check Yau.Germ.lemma31_of_degree
 #print axioms Yau.Germ.lemma31_of_degree
 
+#check Yau.Mixed.lemma31
+#print axioms Yau.Mixed.lemma31
+
 #check Yau.Germ.lemma31
 #print axioms Yau.Germ.lemma31
 

@@ -15,11 +15,11 @@ not assert that every intermediate assertion has its own proof term.
 | 189–194 | Inverse and linearity | `Setup.potential_bijection`, `potential_linear`, `syzygy_unique` |
 | 200–206 | Differentiate the potential again | `stable_potential` |
 | 216–220 | Choose the smallest degree | `Setup.minimum_full` |
-| 232–238 | Cubic vanishing and the critical slice | `Germ.vanish_of_cubic`, `Germ.cubic_jets`, `Germ.lemma31`. Local Taylor data are grouped by the first variable block. |
+| 232–238 | Cubic vanishing and the critical slice | `Germ.vanish_of_cubic`, `Germ.cubic_jets`, `Germ.lemma31`. `Mixed.order`, `Mixed.cubic`, `Mixed.taylor` derive the block conditions from a polynomial in Y over the convergent series ring in z. |
 | 239–240 | Maximal rank and kernel complement | `Pencil.nonsingular_part`, `Pencil.invertible_member` |
 | 241–249 | Augmented minor and its first coefficient | `Pencil.factor_row`, `Pencil.first_coefficient`, `Pencil.kernel_quad`. The linear coefficient is obtained by extracting a factor of the pencil parameter. |
 | 250–253 | Common zero and the initial determinant | `Pencil.invertible_member`, `Germ.det_initial`, `Germ.hessian_by_rank` |
-| 254–255 | Independence of the second block forces vanishing | `Germ.lemma31`, `Germ.lemma31_of_degree`. The relations are tested on constant vectors. |
+| 254–255 | Independence of the second block forces vanishing | `Germ.lemma31`, `Germ.lemma31_of_degree`. `Mixed.lemma31` proves the conclusion over the convergent coefficient ring. `Mixed.independent` differentiates the constant relation and uses the integral-domain matrix criterion. |
 | 261–273 | Restrict indices by weights | `Setup.square` |
 | 274–279 | At most two heavy variables per monomial and Hessian exclusion | `Setup.hessY_det_ne_zero`, `Setup.square` |
 | 291–292 | Finite colength, regular gradient, quotient by unchanged derivatives | `Germ.isolated_finite`, `AnalyticDivision.depth`, `Samuel.regular_parameters`, `AnalyticDivision.analytic_quotient_cm`, `Germ.descend`. |

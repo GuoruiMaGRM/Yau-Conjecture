@@ -56,6 +56,15 @@ Names below are relative to the namespace `Yau`.
 
 ## Lemma 3.1
 
+`Mixed.lemma31` takes a polynomial in Y with coefficients in the
+convergent series ring in z. Its hypotheses are the ordinary Y-degree
+bound, membership in the cube of the kernel of evaluation at the origin,
+and nonvanishing of the joint differential on a punctured neighborhood.
+The cubic condition already enforces criticality at zero. The proof
+derives the block hypotheses below from the input polynomial, identifies
+the formal Hessian with the image of its convergent Hessian, and proves
+that a convergent column giving a constant polynomial relation is zero.
+
 `Germ.represents` specifies the Taylor coefficients in the first block of
 variables, for each nearby value of the second block. They are polynomials of
 degree at most two in the second block, with symmetric quadratic part.

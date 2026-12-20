@@ -90,6 +90,7 @@ The proof moves between polynomial calculations and analytic local algebras. The
 | [Analytic/Expansion.lean](../RequestProject/Yau/Analytic/Expansion.lean) | Associates a convergent Taylor series to an analytic function and proves that it represents the function near the expansion point. It allows statements about analytic functions to be used in the local power series ring. |
 | [Analytic/LocalMilnor.lean](../RequestProject/Yau/Analytic/LocalMilnor.lean) | Defines the local Milnor number at a specified critical point and proves that an invertible analytic change of coordinates preserves it. This is needed when versality changes coordinates in Lemma 3.4. |
 | [Analytic/Division.lean](../RequestProject/Yau/Analytic/Division.lean) | Division of convergent series, Noetherianity and the local ring structure. |
+| [Analytic/Mixed.lean](../RequestProject/Yau/Analytic/Mixed.lean), [MixedGerm.lean](../RequestProject/Yau/Sec3_Radical/MixedGerm.lean) | Derive the coefficient conditions in Lemma 3.1 from cubic vanishing in the mixed polynomial and convergent series ring. |
 | [Analytic/RegularLocal.lean](../RequestProject/Yau/Analytic/RegularLocal.lean) | Regularity of the coordinates, dimension, quotients and comparison of lengths. |
 | [Analytic/Projection.lean](../RequestProject/Yau/Analytic/Projection.lean) | Lifting common roots and projection of isolated zeros. |
 | [Analytic/Isolated.lean](../RequestProject/Yau/Analytic/Isolated.lean) | Induction on dimension to obtain radical membership of all coordinates. |

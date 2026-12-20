@@ -85,6 +85,15 @@ import RequestProject.Yau
 #check Yau.Germ.lemma31_of_degree
 #print axioms Yau.Germ.lemma31_of_degree
 
+#check Yau.Half.det_ne
+#print axioms Yau.Half.det_ne
+#check Yau.Half.automorphism
+#print axioms Yau.Half.automorphism
+#check Yau.Half.complete
+#print axioms Yau.Half.complete
+#check Yau.Half.removal
+#print axioms Yau.Half.removal
+
 #check Yau.Mixed.lemma31
 #print axioms Yau.Mixed.lemma31
 
@@ -304,6 +313,7 @@ run_cmd do
   let env ← getEnv
   let (_, s) := ((Lean.CollectAxioms.collect ``Yau.Germ.yau_rational_germ_of_agv148).run env).run {}
   for t in #[``Yau.Samuel.hilbert_samuel_associativity, ``Yau.Samuel.parameter_multiplicity,
+             ``Yau.Half.det_ne, ``Yau.Half.removal,
              ``Yau.Joint.versality, ``Yau.Joint.correction, ``Yau.eventually_deriv_formula,
              ``Yau.Paper.lemmaA1, ``Yau.Paper.weighted_inj,
              ``Yau.Samuel.Koszul.positive, ``Yau.Samuel.Koszul.euler_parameter, ``Yau.Pencil.nonsingular_part,

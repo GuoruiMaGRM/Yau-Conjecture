@@ -1,3 +1,4 @@
+import RequestProject.Yau.Sec2_Splitting.HalfBlock
 import RequestProject.Yau.Sec2_Splitting.Steps
 
 /-!
@@ -51,65 +52,57 @@ theorem graded_splitting :
   induction n using Nat.strong_induction_on with
   | _ n ih =>
   intro w d f hw hf hiso hJ
-  by_cases hbig : ∀ i, 2 * w i < d
-  · have H : Setup w d f := ⟨hw, hf, hbig, hiso⟩
-    exact ⟨n,w,f,H,⟨AlgEquiv.refl,fun _ _ => Iff.rfl⟩,id⟩
-  push_neg at hbig
-  obtain ⟨u, hu⟩ := hbig
+  classical
+  by_cases hb : ∀ i, 2 * w i ≤ d
+  · let e := (Fintype.equivFin {i : Fin n // i ∉ Half.indices w d}).symm
+    obtain ⟨g,hg,hgiso,hl,hn⟩ := Half.removal (f := f) ⟨hw,hf,hb,hiso,hJ⟩ e
+    refine ⟨_,fun i => w (e i),g,⟨fun i => hw (e i),hg,fun i => ?_,hgiso⟩,hl,hn⟩
+    have hh := hb (e i)
+    have he := mt (Half.mem (w := w) (d := d) (e i).val).mpr (e i).property
+    exact lt_of_le_of_ne hh he
+  push_neg at hb
+  obtain ⟨v,hv⟩ := hb
+  obtain ⟨u,_,hu'⟩ := Finset.exists_max_image Finset.univ w ⟨v,Finset.mem_univ v⟩
+  have hu : d < 2 * w u := lt_of_lt_of_le hv (Nat.mul_le_mul_left 2 (hu' v (Finset.mem_univ _)))
   obtain ⟨n', rfl⟩ : ∃ n', n = n' + 1 := ⟨n - 1, by have := u.pos; omega⟩
-  by_cases hc : eval 0 (pderiv u (pderiv u f)) ≠ 0
-  · have hd : 2 * w u = d := by
-      by_contra hne
-      apply hc
-      rw [pderiv_eq_zero_of_lt (pderiv_isWH hf u).1 u (by omega), map_zero]
-    obtain ⟨F, hFw, hFi, hlink, hFn⟩ := single_step_graded hw hf u hd hc
-    obtain ⟨m,u,g,hg,he,hn⟩ :=
-      ih n' (by omega) _ d F (fun i => hw _) hFw (hFi hiso) (hlink.proper hJ)
-    exact ⟨m,u,g,hg,hlink.trans he,fun h => hFn (hn h)⟩
-  · push_neg at hc
-    have hdeg : ∀ μ ∈ f.support, μ u ≤ 2 := by
-      intro μ hμ
-      have h1 := degree_le_of_isWH hf hμ (v := u)
-      have h2 := hw u
-      by_contra h3
-      have : 3 * w u ≤ μ u * w u := Nat.mul_le_mul_right _ (by omega)
-      omega
-    have htay := taylor2_killV f hdeg
-    have hQ : killV u (pderiv u (pderiv u f)) = 0 := by
-      by_cases hd : 2 * w u = d
-      · have hQw := killV_isWH (v := u) (pderiv_isWH (pderiv_isWH hf u).1 u).1
-        rw [show d - w u - w u = 0 by omega] at hQw
-        rw [eq_C_of_isWH_zero hw hQw, eval_killV,
-          show Function.update (0 : Fin (n' + 1) → ℂ) u 0 = 0 by simp, hc, map_zero]
-      · rw [pderiv_eq_zero_of_lt (pderiv_isWH hf u).1 u (by omega), map_zero]
-    set A := killV u f
-    set B := killV u (pderiv u f)
-    have hfAB : f = A + X u * B := by
-      conv_lhs => rw [htay]
-      rw [hQ, mul_zero, add_zero]
-    have hA : FreeOf u A := freeOf_killV f
-    have hB : FreeOf u B := freeOf_killV _
-    obtain ⟨v, hv⟩ := exists_v_of_linear hw hf hiso hJ u hfAB hA hB
-    have hvu : v ≠ u := by
-      rintro rfl; apply hv; rw [hB.pderiv_eq_zero, map_zero]
-    obtain ⟨v', rfl⟩ := Fin.exists_succAbove_eq hvu
-    obtain ⟨n'', rfl⟩ : ∃ n'', n' = n'' + 1 := ⟨n' - 1, by have := v'.pos; omega⟩
-    have hBw0 : B.IsWeightedHomogeneous w (d - w u) := killV_isWH (pderiv_isWH hf u).1
-    have h1 : w (Fin.succAbove u v') ≤ d - w u := by
-      by_contra hlt
-      apply hv
-      rw [pderiv_eq_zero_of_lt hBw0 _ (by omega), map_zero]
-    have h2 : d - w u - w (Fin.succAbove u v') = 0 := by
-      by_contra hpos
-      exact hv (eval_zero_of_isWH_pos (pderiv_isWH hBw0 _).1 (by omega))
-    have hwv := hw (Fin.succAbove u v')
-    have hd : w u + w (Fin.succAbove u v') = d := by omega
-    have hBw : B.IsWeightedHomogeneous w (w (Fin.succAbove u v')) := by
-      rwa [show d - w u = w (Fin.succAbove u v') by omega] at hBw0
-    obtain ⟨F, hFw, hFi, hlink, hFn⟩ := pair_step_graded hw hf u v' hfAB hA hB hBw hd hv
-    obtain ⟨m,u,g,hg,he,hn⟩ :=
-      ih n'' (by omega) _ d F (fun i => hw _) hFw (hFi hiso) (hlink.proper hJ)
-    exact ⟨m,u,g,hg,hlink.trans he,fun h => hFn (hn h)⟩
+  have hdeg : ∀ μ ∈ f.support, μ u ≤ 2 := by
+    intro μ hμ
+    have h1 := degree_le_of_isWH hf hμ (v := u)
+    have h2 := hw u
+    by_contra h3
+    have : 3 * w u ≤ μ u * w u := Nat.mul_le_mul_right _ (by omega)
+    omega
+  have htay := taylor2_killV f hdeg
+  have hQ : killV u (pderiv u (pderiv u f)) = 0 := by
+    rw [pderiv_eq_zero_of_lt (pderiv_isWH hf u).1 u (by omega), map_zero]
+  set A := killV u f
+  set B := killV u (pderiv u f)
+  have hfAB : f = A + X u * B := by
+    conv_lhs => rw [htay]
+    rw [hQ, mul_zero, add_zero]
+  have hA : FreeOf u A := freeOf_killV f
+  have hB : FreeOf u B := freeOf_killV _
+  obtain ⟨v, hv⟩ := exists_v_of_linear hw hf hiso hJ u hfAB hA hB
+  have hvu : v ≠ u := by
+    rintro rfl; apply hv; rw [hB.pderiv_eq_zero, map_zero]
+  obtain ⟨v', rfl⟩ := Fin.exists_succAbove_eq hvu
+  obtain ⟨n'', rfl⟩ : ∃ n'', n' = n'' + 1 := ⟨n' - 1, by have := v'.pos; omega⟩
+  have hBw0 : B.IsWeightedHomogeneous w (d - w u) := killV_isWH (pderiv_isWH hf u).1
+  have h1 : w (Fin.succAbove u v') ≤ d - w u := by
+    by_contra hlt
+    apply hv
+    rw [pderiv_eq_zero_of_lt hBw0 _ (by omega), map_zero]
+  have h2 : d - w u - w (Fin.succAbove u v') = 0 := by
+    by_contra hpos
+    exact hv (eval_zero_of_isWH_pos (pderiv_isWH hBw0 _).1 (by omega))
+  have hwv := hw (Fin.succAbove u v')
+  have hd : w u + w (Fin.succAbove u v') = d := by omega
+  have hBw : B.IsWeightedHomogeneous w (w (Fin.succAbove u v')) := by
+    rwa [show d - w u = w (Fin.succAbove u v') by omega] at hBw0
+  obtain ⟨F, hFw, hFi, hlink, hFn⟩ := pair_step_graded hw hf u v' hfAB hA hB hBw hd hv
+  obtain ⟨m,u,g,hg,he,hn⟩ :=
+    ih n'' (by omega) _ d F (fun i => hw _) hFw (hFi hiso) (hlink.proper hJ)
+  exact ⟨m,u,g,hg,hlink.trans he,fun h => hFn (hn h)⟩
 
 theorem noNegDer_of_isolated (hV : VarchenkoHypothesis) :
     ∀ (n : ℕ) (w : Fin n → ℕ) (d : ℕ) (f : Poly n), (∀ i, 0 < w i) →

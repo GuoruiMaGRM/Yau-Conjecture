@@ -355,3 +355,15 @@ run_cmd do
   for ax in state.axioms do
     unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
       throwError "Unexpected axiom {ax}"
+
+#check Yau.Mixed.positive_left
+#print axioms Yau.Mixed.positive_left
+
+#check Yau.Germ.joint_critical_value
+#print axioms Yau.Germ.joint_critical_value
+
+#check Yau.parameter_weight_positive
+#print axioms Yau.parameter_weight_positive
+
+#check Yau.stratumGerm_iff
+#print axioms Yau.stratumGerm_iff

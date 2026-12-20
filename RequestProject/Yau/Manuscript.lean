@@ -78,3 +78,33 @@ theorem stratumGerm_iff (n : ℕ) : StratumGerm n ↔ AGVTheorem148For n := by
     obtain ⟨ε,he,H⟩ := ha w d f hw hd hf hcrit hf0 μ β hβ
     exact ⟨ε,he,ε,he,H⟩
 end Yau
+
+namespace Yau.Germ
+variable {p n : ℕ}
+
+/-- JDG 288. Write a = A ∘ u with u the projection to the retained variables.
+The hypothesis on u says precisely that changing a y coordinate leaves u fixed. -/
+theorem lemma33_projection {f : Space n → ℂ} {A : Space p → ℂ}
+    (u : Space n →L[ℂ] Space p) (Y : Set (Fin n))
+    (hu : ∀ i ∈ Y, u (Pi.single i 1) = 0)
+    (hf : AnalyticAt ℂ f 0) (hA : AnalyticAt ℂ A 0) (hf0 : f 0 = 0)
+    (hiso : IsIsolatedCriticalPointAt f 0)
+    (hr : taylorAt (A ∘ u) 0 ∈ (Ideal.span ((fun i => taylorAt (partialFun i f) 0) '' Y)).radical) :
+    (∀ t : ℂ, IsIsolatedCriticalPointAt (ft f (A ∘ u) t) 0 ∧
+      localMilnorNumber (ft f (A ∘ u) t) 0 = localMilnorNumber f 0) ∧
+    (∀ᶠ z in 𝓝 (0 : Space n × ℂ),
+      (fderiv ℂ (ft f (A ∘ u) z.2) z.1 = 0 ↔ z.1 = 0) ∧
+      (fderiv ℂ (ft f (A ∘ u) z.2) z.1 = 0 → ft f (A ∘ u) z.2 z.1 = 0)) := by
+  have ha : AnalyticAt ℂ (A ∘ u) 0 := AnalyticAt.comp_of_eq hA (u.analyticAt 0) (map_zero u)
+  have ht : Tendsto u (𝓝 0) (𝓝 0) := by simpa using u.continuous.tendsto 0
+  have hy (i) (hi : i ∈ Y) : taylorAt (partialFun i (A ∘ u)) 0 = 0 := by
+    have he : partialFun i (A ∘ u) =ᶠ[𝓝 0] (fun _ => 0) := by
+      filter_upwards [ht.eventually hA.eventually_analyticAt] with x hx
+      change fderiv ℂ (A ∘ u) x (Pi.single i 1) = 0
+      rw [fderiv_comp x hx.differentiableAt u.differentiableAt,u.hasFDerivAt.fderiv,
+        ContinuousLinearMap.comp_apply,hu i hi,map_zero]
+    rw [taylorAt_congr he,taylorAt_const,map_zero]
+  have hall := (geometric_family hf ha hf0 hiso Y hy hr).1
+  exact ⟨fun t => ⟨(hall t).1,(hall t).2.2.1⟩,
+    joint_critical_value hf ha hf0 hiso Y hy hr⟩
+end Yau.Germ

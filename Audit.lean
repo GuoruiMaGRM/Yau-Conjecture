@@ -476,3 +476,7 @@ run_cmd do
 #check Yau.LinearSystem.quotient
 #check Yau.LinearSystem.constant_not_radical
 #check Yau.Setup.radical_large
+#check Yau.empty_milnor
+#check Yau.empty_derivation
+#check Yau.both_blocks
+#check Yau.Germ.lemma33_projection

@@ -57,7 +57,7 @@ theorem quotient_cm (g : Fin n → R) (s : Finset (Fin n))
     have he := ringKrullDim_add_length_eq_ringKrullDim_of_isRegular _ hr
     rw [gen_list,Finset.toList_toFinset,hd] at he
     simpa using he
-  · refine ⟨inferInstance,sᶜ.toList.map (φ ∘ g),by simp,?_,weak_list _ _ (Germ.descend g s h)⟩
+  · refine ⟨inferInstance,sᶜ.toList.map (φ ∘ g),by simp [Finset.card_compl],?_,weak_list _ _ (Germ.descend g s h)⟩
     intro x hx
     obtain ⟨i,_,rfl⟩ := List.mem_map.mp hx
     change φ (g i) ∈ _

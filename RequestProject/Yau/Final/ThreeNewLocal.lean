@@ -249,7 +249,7 @@ theorem corollary35_fixed_origin_of_varchenkoTheoremFor (hV : VarchenkoTheoremFo
   have hderiv : ∀ᶠ x in 𝓝 (0 : Fin n → ℂ), deriv (fun t => F t x) 0 = eval x q := by
     exact Eventually.of_forall fun x => by
       simp only [F,map_add,map_mul,eval_C]
-      simpa using (((hasDerivAt_id' (0 : ℂ)).mul_const (eval x q)).const_add (eval x f)).deriv
+      rw [(((hasDerivAt_id' (0 : ℂ)).mul_const (eval x q)).const_add (eval x f)).deriv,one_mul]
   -- Step 1: the low-degree coordinates `γ_j(t)` and their derivatives at zero vanish.
   have hvan := eventually_gamma_eq_zero (F := F) (Φ := Φ) hε hε0 hγ.continuousAt hγ0 hΦ hΦ0 hFΦ hp hev
   have hd0 : ∀ j, Finsupp.weight w (β j) < d → deriv γ 0 j = 0 := by

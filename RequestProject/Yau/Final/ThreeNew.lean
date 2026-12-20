@@ -153,7 +153,7 @@ theorem lemma34_one_variable_zero :
     -- JDG 331. A linear perturbation would move the critical point.
     by_cases hlin : ℓ = 1
     · have hv : partialFun 0 (fun x => eval x (f + C t * q)) 0 = 0 := by
-        simp [partialFun,htcrit.1]
+        exact DFunLike.congr_fun htcrit.1 (Pi.single 0 1)
       rw [partialFun_eval] at hv
       change eval 0 (pderiv 0 (f + C t * q)) = 0 at hv
       rw [eval_eq_toPoly1_eval,toPoly1_pderiv,hDt,hlin] at hv

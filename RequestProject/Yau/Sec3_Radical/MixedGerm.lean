@@ -13,7 +13,8 @@ lemma joint_analytic (P : RingXY p q) :
     AnalyticAt ℂ (Function.uncurry (value P)) 0 := by
   refine P.support.analyticAt_fun_sum (fun b _ => ?_)
   exact ((analyticAt_eval (monomial b 1) _).comp analyticAt_snd).mul
-    (AnalyticAt.comp_of_eq (analyticAt_sumAt (coeff b P) 0) analyticAt_fst rfl)
+    (AnalyticAt.comp_of_eq (g := sumAt (coeff b P) 0) (f := fun x : Space p × Space q => x.1)
+      (analyticAt_sumAt (coeff b P) 0) analyticAt_fst rfl)
 
 lemma pair_of_isolated (P : RingXY p q)
     (hi : ∀ᶠ x in 𝓝[≠] (0 : Space p × Space q),
@@ -24,10 +25,14 @@ lemma pair_of_isolated (P : RingXY p q)
   apply h ⟨hv,hne⟩
   let F := Function.uncurry (value P)
   have hd : HasFDerivAt F (fderiv ℂ F x) x := hx.differentiableAt.hasFDerivAt
-  have h1 := (hd.comp x.1 ((hasFDerivAt_id (𝕜 := ℂ) x.1).prodMk
-    (hasFDerivAt_const x.1 x.2))).fderiv
-  have h2 := (hd.comp x.2 ((hasFDerivAt_const x.2 x.1).prodMk
-    (hasFDerivAt_id (𝕜 := ℂ) x.2))).fderiv
+  have hz' : HasFDerivAt (fun z : Space p => (z,x.2))
+      (ContinuousLinearMap.inl ℂ (Space p) (Space q)) x.1 :=
+    (hasFDerivAt_id x.1).prodMk (hasFDerivAt_const x.2 x.1)
+  have hy' : HasFDerivAt (fun y : Space q => (x.1,y))
+      (ContinuousLinearMap.inr ℂ (Space p) (Space q)) x.2 :=
+    (hasFDerivAt_const x.1 x.2).prodMk (hasFDerivAt_id x.2)
+  have h1 := (hd.comp x.1 hz').fderiv
+  have h2 := (hd.comp x.2 hy').fderiv
   replace h1 := h1.symm.trans hz
   replace h2 := h2.symm.trans hy
   apply ContinuousLinearMap.ext
@@ -58,6 +63,7 @@ theorem lemma31 (P : RingXY p q) (hd : P.totalDegree ≤ 2)
   have hn : (hessian P).det ≠ 0 := by
     intro hz
     apply h.2.1
-    rw [← he,← RingHom.map_det,hz,map_zero]
+    rw [← he]
+    exact (RingHom.map_det φ (hessian P)).symm.trans ((congrArg φ hz).trans (map_zero φ))
   exact ⟨hn,independent P hn⟩
 end Yau.Mixed

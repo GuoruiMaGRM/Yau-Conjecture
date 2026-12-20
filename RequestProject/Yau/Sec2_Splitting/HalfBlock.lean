@@ -135,7 +135,7 @@ lemma homogeneous {i : Fin n} (hi : i ∈ indices w d) :
     have := (mem j).mp hj
     rw [show w i = d - w j by omega]
     exact (pderiv_isWH h.wt j).1
-  exact isWeightedHomogeneous_zero _ _
+  simp [isWeightedHomogeneous_zero]
 
 omit h in
 lemma fixed (ρ : Poly n →ₐ[ℂ] Poly n) (hr : ∀ j ∉ indices w d, ρ (X j) = X j)
@@ -145,7 +145,7 @@ lemma fixed (ρ : Poly n →ₐ[ℂ] Poly n) (hr : ∀ j ∉ indices w d, ρ (X 
   let y := fun i => eval x (ρ (X i))
   have he : (aeval x).comp ρ = aeval y := by
     apply algHom_ext; intro i
-    simp [y,coe_aeval_eq_eval]
+    simp [y]
   have hx : eval x (ρ P) = eval y P := by
     simpa [coe_aeval_eq_eval] using DFunLike.congr_fun he P
   rw [hx]
@@ -160,7 +160,7 @@ lemma offK {i : Fin n} (hi : i ∉ indices w d) : K w d f i = 0 := by
 lemma wtK (i : Fin n) : (K w d f i).IsWeightedHomogeneous w (w i) := by
   by_cases hi : i ∈ indices w d
   · rw [K,U,if_pos hi]; exact isWH_sub (homogeneous h hi) (isWeightedHomogeneous_X _ _ _)
-  rw [offK h hi]; exact isWeightedHomogeneous_zero _ _
+  rw [offK h hi]; simp [isWeightedHomogeneous_zero]
 
 /-- Simultaneous translation in the half-weight variables. -/
 theorem automorphism : ∃ E : Poly n ≃ₐ[ℂ] Poly n, (∀ i, E (X i) = X i + K w d f i) ∧
@@ -229,8 +229,8 @@ theorem complete :
     exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by
       unfold M; rw [symm j i]; ring
   refine ⟨rest w d f + c * ∑ i, a i * k i,fun j hj => ?_,?_,by rw [add_sub_cancel_right]⟩
-  · simp only [map_add,drest h hj,zero_add,c,pderiv_C_mul,map_sum,Derivation.leibniz,
-      a,k,dA h hj,dK h hj,smul_zero,add_zero,Finset.sum_const_zero,mul_zero]
+  · simp only [map_add,drest h hj,zero_add,c,pderiv_C,map_sum,Derivation.leibniz,
+      a,k,dA h hj,dK h hj,smul_zero,add_zero,Finset.sum_const_zero]
   have hm : (∑ i, ∑ j, u i * M i j * u j) = ∑ i, u i * L i := by
     simp only [L,Finset.mul_sum,mul_assoc]
   have hs : rest w d f = f - c * ((∑ i, u i * L i) + (∑ i, u i * a i) +
@@ -271,7 +271,7 @@ theorem removal {m : ℕ} (e : Fin m ≃ {i : Fin n // i ∉ indices w d}) :
     split
     next hi =>
       simpa only [v,e.apply_symm_apply] using isWeightedHomogeneous_X ℂ v (e.symm ⟨i,hi⟩)
-    exact isWeightedHomogeneous_zero _ _
+    simp [isWeightedHomogeneous_zero]
   have hφ (i) : (φ i).IsWeightedHomogeneous v (w i) :=
     algHom_isWH π hπw (isWH_sub (isWeightedHomogeneous_X _ _ _) (wtK h i))
   have hψ (i) : ψ (X i) = φ i := aeval_X _ _
@@ -325,7 +325,7 @@ theorem removal {m : ℕ} (e : Fin m ≃ {i : Fin n // i ∉ indices w d}) :
   have hg (j) : pderiv j g = ψ (pderiv (e j).val f) := by
     change pderiv j (aeval φ f) = _
     rw [pderiv_aeval,Finset.sum_eq_single (e j).val]
-    · rw [hsmall,pderiv_X_self,mul_one]; rfl
+    · rw [hsmall,pderiv_X_self,mul_one]
     · intro i _ hi
       by_cases ht : i ∈ indices w d
       · exact mul_eq_zero_of_left (hder i ht) _

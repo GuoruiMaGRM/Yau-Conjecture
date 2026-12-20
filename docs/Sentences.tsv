@@ -318,14 +318,14 @@ S316	445	445	30166	30227	P	Setup.radical_large
 S317	445	445	30228	30276	P	Setup.radical_large
 S318	445	448	30277	30369	P	Germ.quadratic_presentation
 S319	449	449	30369	30422	T	Setup.hessY_det_ne_zero
-S320	449	449	30423	30501	D	LinearSystem.ideal
-S321	449	449	30502	30600	T	LinearSystem.solve
+S320	449	449	30423	30501	D	Block.splitVars Block.det_base
+S321	449	449	30502	30600	T	LinearSystem.solve Block.expand
 S322	449	452	30601	30665	T	LinearSystem.quotient
 S323	453	453	30665	30716	T	LinearSystem.quotient
-S324	455	455	30718	30797	P	LinearSystem.constant_not_radical Setup.radical_large
-S325	455	455	30798	30865	P	LinearSystem.constant_not_radical Setup.radical_large
-S326	455	455	30866	30932	P	LinearSystem.constant_not_radical Setup.radical_large
-S327	455	455	30933	30967	P	LinearSystem.constant_not_radical Setup.radical_large
+S324	455	455	30718	30797	P	LinearSystem.constant_not_radical Block.radical_large
+S325	455	455	30798	30865	P	LinearSystem.constant_not_radical Block.radical_large
+S326	455	455	30866	30932	P	LinearSystem.constant_not_radical Block.radical_large
+S327	455	455	30933	30967	P	LinearSystem.constant_not_radical Block.radical_large
 S328	455	455	30968	31000	P	Setup.radical
 S329	460	463	31072	31261	D	Orbit.expPoly Orbit.exp_coeff
 S330	464	464	31261	31292	D	Orbit.expPoly Orbit.exp_coeff

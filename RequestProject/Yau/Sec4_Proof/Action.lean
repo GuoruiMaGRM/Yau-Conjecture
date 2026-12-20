@@ -15,7 +15,7 @@ lemma exp_scalar (c : ℂ) : expPoly D hn (algebraMap ℂ A c) = C (algebraMap �
   cases k with
   | zero => simp
   | succ k =>
-    simp [coeff_C,Function.iterate_succ_apply,Derivation.map_algebraMap,
+    simp [Function.iterate_succ_apply,Derivation.map_algebraMap,
       Function.iterate_fixed (map_zero D)]
 
 def flow (t : ℂ) : A →ₐ[ℂ] A where

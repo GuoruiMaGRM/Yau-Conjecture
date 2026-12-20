@@ -480,3 +480,8 @@ run_cmd do
 #check Yau.empty_derivation
 #check Yau.both_blocks
 #check Yau.Germ.lemma33_projection
+#check Yau.Block.radical_large
+#check Yau.Block.det_base
+#check Yau.Block.split_constant
+#check Yau.Block.expand
+#check Yau.Block.splitVars

@@ -28,7 +28,7 @@ lemma restrictVars_mul (s : Set (Fin n)) (f g : Series n) :
       rw [← huv,Finsupp.add_apply] at e
       exact Nat.add_eq_zero_iff.mp e
     change _ = restrictVars s f u * restrictVars s g v
-    rw [restrictVars s f,restrictVars s g,if_pos (fun i hi => (hz i hi).1),
+    simp only [restrictVars,if_pos (fun i hi => (hz i hi).1),
       if_pos (fun i hi => (hz i hi).2)]
   next h =>
     symm
@@ -42,8 +42,8 @@ lemma restrictVars_mul (s : Set (Fin n)) (f g : Series n) :
         apply h
         intro i hi
         rw [← huv,Finsupp.add_apply,hu i hi,hv i hi,zero_add]
-      rw [restrictVars s g,if_neg hv,mul_zero]
-    · rw [restrictVars s f,if_neg hu,zero_mul]
+      simp only [restrictVars,if_neg hv,mul_zero]
+    · simp only [restrictVars,if_neg hu,zero_mul]
 
 lemma restrictVars_eq_zero (s : Set (Fin n)) (f : Series n) :
     restrictVars s f = 0 ↔ f ∈ Ideal.span (X '' s) := by
@@ -65,7 +65,7 @@ theorem coord_radical (s : Set (Fin n)) :
       Ideal.span (AnalyticDivision.coord '' s) := by
   refine le_antisymm ?_ Ideal.le_radical
   intro f hf
-  obtain ⟨k,hk⟩ := Ideal.mem_radical.mp hf
+  obtain ⟨k,hk⟩ := hf
   rw [AnalyticDivision.coord_mem,← restrictVars_eq_zero] at hk ⊢
   rw [Subalgebra.coe_pow] at hk
   have he : ∀ m : ℕ, restrictVars s (f.val ^ (m+1)) =

@@ -71,41 +71,80 @@ lemma kernel_quad (M N : Mat q) (u : ι → V q) (v : V q)
     (hnear.filter_mono (nhdsWithin_le_nhds (s := ({0} : Set ℂ)ᶜ)))).exists
   exact mul_ne_zero (show t ≠ 0 from ht0) hd ((factor_row M N u v hs hv t).symm.trans (ht t))
 
-/-- Maximize the dimension of a nonsingular restriction over the whole
-linear system. This is the rank of the nonsingular part. -/
+/-- Restriction of a symmetric form to a complement of its kernel. -/
+theorem nonsingular_part (M : Mat q) (hs : Mᵀ = M) :
+    ∃ (r : ℕ) (u : Fin r → V q), r = M.rank ∧ (gram M u).det ≠ 0 := by
+  classical
+  let K := LinearMap.ker M.mulVecLin
+  obtain ⟨U,hU⟩ := Submodule.exists_isCompl K
+  let r := Module.finrank ℂ U
+  let b := Module.finBasis ℂ U
+  let u : Fin r → V q := fun i => b i
+  have hr : r = M.rank := Nat.add_right_cancel
+    ((Submodule.finrank_add_eq_of_isCompl hU.symm).trans
+      (LinearMap.finrank_range_add_finrank_ker M.mulVecLin).symm)
+  refine ⟨r,u,hr,?_⟩
+  intro h
+  obtain ⟨c,hc,hg⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr h
+  let v : U := ∑ j, c j • b j
+  have hv : (v : V q) = ∑ j, c j • u j := by simp [v,u]
+  have hu (i : Fin r) : u i ⬝ᵥ (M *ᵥ (v : V q)) = 0 := by
+    rw [hv]
+    change u i ⬝ᵥ M.mulVecLin (∑ j, c j • u j) = 0
+    rw [map_sum,dotProduct_sum]
+    refine Eq.trans (Finset.sum_congr rfl fun j _ => ?_) (congrFun hg i)
+    rw [map_smul,dotProduct_smul,smul_eq_mul,mul_comm]
+    rfl
+  have hall (x : V q) : x ⬝ᵥ (M *ᵥ (v : V q)) = 0 := by
+    obtain ⟨y,hy,z,hz,rfl⟩ := Submodule.mem_sup.mp
+      (show x ∈ K ⊔ U by rw [hU.sup_eq_top]; trivial)
+    have hy' : M *ᵥ y = 0 := hy
+    rw [add_dotProduct,dotProduct_mulVec,← mulVec_transpose,hs,hy',zero_dotProduct,zero_add]
+    have hz' : z = ∑ j, b.repr ⟨z,hz⟩ j • u j := by
+      simpa only [map_sum,map_smul,Submodule.subtype_apply,u] using congrArg U.subtype (b.sum_repr ⟨z,hz⟩).symm
+    rw [hz',sum_dotProduct]
+    exact Finset.sum_eq_zero fun j _ => by rw [smul_dotProduct,hu,smul_zero]
+  have hk : (v : V q) ∈ K := by
+    change M *ᵥ (v : V q) = 0
+    funext i
+    simpa using hall (Pi.single i 1)
+  have hv0 : v = 0 := Subtype.ext (Submodule.disjoint_def.mp hU.disjoint _ hk v.property)
+  exact hc (funext (Fintype.linearIndependent_iff.mp b.linearIndependent c hv0))
+
+/-- Choose a member of maximal matrix rank, then test the full pencil
+through it in an arbitrary direction of the linear system. -/
 theorem invertible_member (A : Fin p → Mat q) (hs : ∀ i, (A i)ᵀ = A i)
     (h0 : ∀ v : V q, (∀ i, v ⬝ᵥ (A i *ᵥ v) = 0) → v = 0) :
     ∃ z : V p, (∑ i, z i • A i).det ≠ 0 := by
   classical
   let B := fun z : V p => ∑ i, z i • A i
-  let P := fun e : ℕ => ∃ (α : Type) (inst : Fintype α) (dec : DecidableEq α)
-    (u : α → V q) (z : V p), Fintype.card α = e ∧ (gram (B z) u).det ≠ 0
-  have hb {e} (h : P e) : e ≤ q := by
-    obtain ⟨α,_,_,u,z,rfl,hu⟩ := h
-    exact (bound _ _ hu).trans (by simpa using (B z).rank_le_card_width)
-  have base : P 0 := by
-    refine ⟨Fin 0,inferInstance,inferInstance,Fin.elim0,0,by simp,?_⟩
-    simp
+  let P := fun e : ℕ => ∃ z : V p, (B z).rank = e
+  have hb (y : V p) : (B y).rank ≤ q := by simpa using (B y).rank_le_card_width
   let e := Nat.findGreatest P q
-  have hem : P e := Nat.findGreatest_spec (Nat.zero_le _) base
-  obtain ⟨α,_,_,u,z,he,hu⟩ := hem
+  obtain ⟨z,hz⟩ := (show P e from Nat.findGreatest_spec (hb 0) ⟨0,rfl⟩)
+  have hm (y : V p) : (B y).rank ≤ (B z).rank := by
+    rw [hz]; exact Nat.le_findGreatest (hb y) ⟨y,rfl⟩
+  have hsym : (B z)ᵀ = B z := by simp [B,transpose_sum,hs]
+  obtain ⟨r,u,hr,hu⟩ := nonsingular_part (B z) hsym
   refine ⟨z,?_⟩
   change (B z).det ≠ 0
   intro h
   obtain ⟨v,hv,hk⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr h
+  have hdir (y : V p) : v ⬝ᵥ (B y *ᵥ v) = 0 := by
+    apply kernel_quad _ _ u _ hsym hk hu
+    intro t
+    by_contra hn
+    have he : B (z + t • y) = B z + t • B y := by
+      simp [B,add_smul,Finset.sum_add_distrib,Finset.smul_sum,SemigroupAction.mul_smul]
+    have ht := hm (z + t • y)
+    rw [he] at ht
+    have hle := (bound _ _ hn).trans ht
+    simp only [Fintype.card_sum,Fintype.card_fin,Fintype.card_unit] at hle
+    omega
   apply hv
   apply h0
   intro i
-  have hsym : (B z)ᵀ = B z := by simp [B,transpose_sum,hs]
-  apply kernel_quad _ _ u _ hsym hk hu
-  intro t
-  by_contra hne
-  have hid : B (z + Pi.single i t) = B z + t • A i := by
-    simp [B,Pi.single_apply,add_smul,Finset.sum_add_distrib,ite_smul]
-  have hnext : P (e + 1) := by
-    refine ⟨α ⊕ Unit,inferInstance,inferInstance,extend u v,z + Pi.single i t,
-      by simp [he],by rw [hid]; exact hne⟩
-  exact (Nat.not_succ_le_self e) (Nat.le_findGreatest (hb hnext) hnext)
+  simpa [B,Pi.single_apply,ite_smul] using hdir (Pi.single i 1)
 end Yau.Pencil
 end
 open MvPolynomial Finsupp Filter Topology

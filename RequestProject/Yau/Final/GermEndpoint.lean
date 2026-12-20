@@ -1,3 +1,4 @@
+import RequestProject.Yau.Appendix.OrdinaryJets
 import RequestProject.Yau.Sec3_Radical.AnalyticFamily
 import RequestProject.Yau.Final.AnalyticEndpoint
 open MvPolynomial Filter Topology
@@ -29,7 +30,7 @@ theorem square_of_agv148 (hA : ∀ m, 2 ≤ m → AGVTheorem148For m) :
   haveI : Module.Finite ℂ (ConvSeries n ⧸ localJacobianIdeal F 0) := by
     unfold F
     rw [localJacobianIdeal_eval_zero]
-    exact Module.Finite.equiv (milnorAlgebraEquivAnalytic H.pos H.hom hcrit).toLinearEquiv
+    exact Module.Finite.equiv (Paper.analyticEquiv H.pos H.hom hcrit).toLinearEquiv
   have hy : ∀ i ∈ Y, taylorAt (partialFun i A) 0 = 0 := by
     intro i hi
     unfold A
@@ -69,16 +70,16 @@ set_option maxHeartbeats 1200000 in
 lemma piece_transport {p : Poly n} {d : ℕ} {w : Fin n → ℕ}
     (hw : ∀ i, 0 < w i) (hp : p.IsWeightedHomogeneous w d)
     (hc : HasIsolatedCriticalPoint p) (m : ℤ) (x : MilnorAlgebra p) :
-    milnorAlgebraEquivAnalytic hw hp hc x ∈ piece (convIdeal (jacobianIdeal p)) w m ↔
+    Paper.analyticEquiv hw hp hc x ∈ piece (convIdeal (jacobianIdeal p)) w m ↔
       x ∈ gradedPiece w p m := by
   unfold gradedPiece piece
   split
   · constructor
     · rintro ⟨q,hq,he⟩
-      exact ⟨q,hq,(milnorAlgebraEquivAnalytic hw hp hc).injective
-        ((milnorAlgebraEquivAnalytic_mk hw hp hc q).trans he)⟩
+      exact ⟨q,hq,(Paper.analyticEquiv hw hp hc).injective
+        ((Paper.analyticEquiv_mk hw hp hc q).trans he)⟩
     · rintro ⟨q,hq,rfl⟩
-      exact ⟨q,hq,(milnorAlgebraEquivAnalytic_mk hw hp hc q).symm⟩
+      exact ⟨q,hq,(Paper.analyticEquiv_mk hw hp hc q).symm⟩
   · simp
 
 set_option synthInstance.maxHeartbeats 500000 in
@@ -117,7 +118,7 @@ theorem yau_germ_of_agv148 (hA : ∀ m, 2 ≤ m → AGVTheorem148For m)
       ∀ D : Derivation ℂ (ConvSeries n ⧸ J) (ConvSeries n ⧸ J),
       (∀ j : ℕ, ∀ a ∈ piece J w j, D a ∈ piece J w (j+k)) → D = 0 := by
     intro J hJ; subst J; intro D hD
-    let e := milnorAlgebraEquivAnalytic hw hp hpc
+    let e := Paper.analyticEquiv hw hp hpc
     have hz : conjDer e.symm D = 0 := by
       apply yau_conjecture_of_critical (square_of_agv148 hA) w d p hw hp hpc k hk
       intro j a ha

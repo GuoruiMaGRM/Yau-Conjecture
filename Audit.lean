@@ -203,12 +203,53 @@ import RequestProject.Yau
 #check Yau.agvTheorem148_one_variable
 #print axioms Yau.agvTheorem148_one_variable
 
+#check Yau.Paper.box_power
+#print axioms Yau.Paper.box_power
+#check Yau.Paper.jet_surj
+#print axioms Yau.Paper.jet_surj
+#check Yau.Paper.weighted_inj
+#print axioms Yau.Paper.weighted_inj
+#check Yau.Paper.lemmaA1
+#print axioms Yau.Paper.lemmaA1
+
+#check Yau.Pencil.nonsingular_part
+#print axioms Yau.Pencil.nonsingular_part
+
+#check Yau.Samuel.Koszul.positive
+#print axioms Yau.Samuel.Koszul.positive
+
+#check Yau.Samuel.Koszul.H0
+#print axioms Yau.Samuel.Koszul.H0
+
+#check Yau.Samuel.Koszul.acyclic
+#print axioms Yau.Samuel.Koszul.acyclic
+
+#check Yau.Samuel.Koszul.euler_parameter
+#print axioms Yau.Samuel.Koszul.euler_parameter
+
+#check Yau.Orbit.exponential
+#print axioms Yau.Orbit.exponential
+
+#check Yau.Orbit.preserves
+#print axioms Yau.Orbit.preserves
+
+#check Yau.Orbit.descends
+#print axioms Yau.Orbit.descends
+
+#check Yau.graded_orbit_reduced
+#print axioms Yau.graded_orbit_reduced
+
+#check Yau.versality_fixed_origin
+#print axioms Yau.versality_fixed_origin
+
 -- Check that the audited results occur in the proof term of the main theorem.
 open Lean in
 run_cmd do
   let env ← getEnv
   let (_, s) := ((Lean.CollectAxioms.collect ``Yau.Germ.yau_rational_germ_of_agv148).run env).run {}
   for t in #[``Yau.Samuel.hilbert_samuel_associativity, ``Yau.Samuel.parameter_multiplicity,
+             ``Yau.Paper.lemmaA1, ``Yau.Paper.weighted_inj,
+             ``Yau.Samuel.Koszul.positive, ``Yau.Samuel.Koszul.euler_parameter, ``Yau.Pencil.nonsingular_part,
              ``Yau.Germ.perturb_by_multiplicity, ``Yau.lemma34_of_agv148, ``Yau.Setup.hessY_det_ne_zero,
              ``Yau.Samuel.regular_parameters, ``Yau.Germ.hessian_by_rank, ``Yau.Pencil.invertible_member, ``Yau.Germ.det_initial] do
     unless s.visited.contains t do throwError "Missing dependency {t}"

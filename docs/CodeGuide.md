@@ -24,6 +24,12 @@ For the rationally graded analytic theorem start with the first row. See
 | [AbstractOrbit.lean](../RequestProject/Yau/Sec4_Proof/AbstractOrbit.lean), [GradedOrbit.lean](../RequestProject/Yau/Sec4_Proof/GradedOrbit.lean), [Components.lean](../RequestProject/Yau/Sec4_Proof/Components.lean) | Abstract graded orbit lemma and decomposition of derivations. |
 | [LocalAndSplit.lean](../RequestProject/Yau/Appendix/LocalAndSplit.lean) | Local Milnor algebra, geometric splitting and stability of potentials. |
 
+The [ordinary jet proof](../RequestProject/Yau/Appendix/OrdinaryJets.lean)
+also proves contraction for finitely generated weighted homogeneous ideals
+without a finite length hypothesis. The [nilradical proof](../RequestProject/Yau/Sec4_Proof/Nilradical.lean)
+uses the polynomial exponential and Vandermonde interpolation in each
+prime quotient. See also the [manuscript proof index](ManuscriptProofMap.md).
+
 ## How to read the directory
 
 Each Lean file proves one part of the argument and imports the results it needs from other files. The complete entry point is [`RequestProject/Yau.lean`](../RequestProject/Yau.lean). To read the mathematics, follow the sections below in the order of the paper.

@@ -36,4 +36,21 @@ theorem graded_orbit (𝒜 : ℕ → Submodule ℂ R) [GradedAlgebra 𝒜]
     exact (decompose_of_mem_same 𝒜 hm).symm
   · rw [h.weightedHomogeneousComponent_ne _ he,map_zero,GradedAlgebra.proj_apply,
         decompose_of_mem_ne 𝒜 hm (Ne.symm he)]
+/-- The induced derivation on the reduced ring exists and vanishes. -/
+theorem graded_orbit_reduced (𝒜 : ℕ → Submodule ℂ R) [GradedAlgebra 𝒜]
+    (z : Fin n → R) (w : Fin n → ℕ) (hw : ∀ i, 0 < w i)
+    (hz : ∀ i, z i ∈ 𝒜 (w i)) (hgen : Algebra.adjoin ℂ (Set.range z) = ⊤)
+    (q : Fin m → R) (d : Fin m → ℕ) (hq : ∀ i, q i ∈ 𝒜 (d i))
+    (hd : ∀ i j, w j < d i)
+    [Module.Finite ℂ (R ⧸ Ideal.span (Set.range q))]
+    (δ : Derivation ℂ R R) (hn : ∀ r, ∃ k : ℕ, (⇑δ)^[k] r = 0)
+    (h2 : ∀ i, δ (δ (q i)) = 0) :
+    ∃ D : Derivation ℂ (R ⧸ nilradical R) (R ⧸ nilradical R),
+      (∀ r, D (Ideal.Quotient.mk (nilradical R) r) = Ideal.Quotient.mk (nilradical R) (δ r)) ∧
+      D = 0 := by
+  obtain ⟨D,hD⟩ := Orbit.descends δ hn
+  refine ⟨D,hD,?_⟩
+  ext r
+  obtain ⟨a,rfl⟩ := Ideal.Quotient.mk_surjective r
+  exact (hD a).trans (graded_orbit 𝒜 z w hw hz hgen q d hq hd δ hn h2 a)
 end Yau

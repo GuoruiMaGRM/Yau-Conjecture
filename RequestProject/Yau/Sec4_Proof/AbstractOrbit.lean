@@ -1,4 +1,4 @@
-import RequestProject.Yau.Sec4_Proof.Orbit
+import RequestProject.Yau.Sec4_Proof.Nilradical
 open MvPolynomial
 noncomputable section
 namespace Yau

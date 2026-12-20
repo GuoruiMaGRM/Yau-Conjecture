@@ -192,9 +192,172 @@ lemma param_limit (r : ℕ) :
   rw [Nat.descFactorial_eq_factorial_mul_choose] at he
   exact_mod_cast he
 
-theorem parameter_multiplicity [IsNoetherianRing R] (g : ι → R) (s : Finset ι)
+namespace Koszul
+universe u
+variable {R : Type u} [CommRing R]
+
+/-- The total graded module, differential, and degree-zero augmentation. -/
+structure Chain (R : Type u) [CommRing R] where
+  M : Type u
+  [add : AddCommGroup M]
+  [mod : Module R M]
+  g : ℕ → Submodule R M
+  d : M →ₗ[R] M
+  ε : M →ₗ[R] R
+
+attribute [instance] Chain.add Chain.mod
+variable {C : Chain R} {I : Ideal R}
+
+/-- Exactness of the augmented Koszul complex over the quotient by I. -/
+structure ExactOver (C : Chain R) (I : Ideal R) : Prop where
+  square : ∀ a, C.d (C.d a) = 0
+  bottom : ∀ a ∈ C.g 0, C.d a = 0
+  down : ∀ j, ∀ a ∈ C.g (j+1), C.d a ∈ C.g j
+  onto : ∀ t, ∃ a ∈ C.g 0, C.ε a = t
+  zero : ∀ a ∈ C.g 0, C.ε a ∈ I ↔ ∃ b ∈ C.g 1, C.d b = a
+  pos : ∀ j, ∀ a ∈ C.g (j+1), C.d a = 0 → ∃ b ∈ C.g (j+2), C.d b = a
+
+def base (R : Type u) [CommRing R] : Chain R where
+  M := R
+  g := fun j => if j = 0 then ⊤ else ⊥
+  d := 0
+  ε := LinearMap.id
+
+/-- Adjoining x by the mapping cone of multiplication by x. -/
+def step (C : Chain R) (x : R) : Chain R where
+  M := C.M × C.M
+  g := fun j => (C.g j).prod (match j with | 0 => ⊥ | k+1 => C.g k)
+  d := ((C.d.comp (LinearMap.fst R C.M C.M)) + x • LinearMap.snd R C.M C.M).prod
+    (-(C.d.comp (LinearMap.snd R C.M C.M)))
+  ε := C.ε.comp (LinearMap.fst R C.M C.M)
+
+def complex : List R → Chain R
+  | [] => base R
+  | x :: xs => step (complex xs) x
+
+theorem exact_base : ExactOver (base R) ⊥ := by
+  constructor <;> simp [base,eq_comm]
+
+theorem exact_step (h : ExactOver C I) (x : R) (hr : col I x ≤ I) :
+    ExactOver (step C x) (I ⊔ Ideal.span {x}) := by
+  have hd (a b : C.M) : (step C x).d (a,b) = (C.d a + x • b, -C.d b) := rfl
+  have hz (a b : C.M) : (a,b) ∈ (step C x).g 0 ↔ a ∈ C.g 0 ∧ b = 0 := by
+    change a ∈ C.g 0 ∧ b ∈ (⊥ : Submodule R C.M) ↔ _
+    simp
+  have hs (j : ℕ) (a b : C.M) :
+      (a,b) ∈ (step C x).g (j+1) ↔ a ∈ C.g (j+1) ∧ b ∈ C.g j := Iff.rfl
+  constructor
+  · rintro ⟨a,b⟩
+    rw [hd,hd]
+    simp [h.square]; rfl
+  · rintro ⟨a,b⟩ hab
+    obtain ⟨ha,rfl⟩ := (hz _ _).mp hab
+    rw [hd]; simp [h.bottom _ ha]; rfl
+  · rintro j ⟨a,b⟩ hab
+    obtain ⟨ha,hb⟩ := (hs _ _ _).mp hab
+    rw [hd]
+    have H := (C.g j).add_mem (h.down j a ha) ((C.g j).smul_mem x hb)
+    cases j with
+    | zero => exact (hz _ _).mpr ⟨H,by rw [h.bottom b hb,neg_zero]⟩
+    | succ j => exact (hs _ _ _).mpr ⟨H,(C.g j).neg_mem (h.down j b hb)⟩
+  · intro t
+    obtain ⟨a,ha,e⟩ := h.onto t
+    exact ⟨(a,0),(hz _ _).mpr ⟨ha,rfl⟩,e⟩
+  · rintro ⟨a,b⟩ hab
+    obtain ⟨ha,rfl⟩ := (hz _ _).mp hab
+    change C.ε a ∈ _ ↔ _
+    constructor
+    · intro he
+      obtain ⟨i,hi,w,hw,eq⟩ := Submodule.mem_sup.mp he
+      obtain ⟨t,rfl⟩ := Ideal.mem_span_singleton.mp hw
+      obtain ⟨v,hv,ev⟩ := h.onto t
+      have hm := (C.g 0).sub_mem ha ((C.g 0).smul_mem x hv)
+      obtain ⟨u,hu,eu⟩ := (h.zero _ hm).mp (by
+        rw [map_sub,map_smul,ev,smul_eq_mul,← eq,add_sub_cancel_right]; exact hi)
+      refine ⟨(u,v),(hs _ _ _).mpr ⟨hu,hv⟩,?_⟩
+      rw [hd,eu,sub_add_cancel,h.bottom _ hv,neg_zero]
+    · rintro ⟨⟨u,v⟩,huv,he⟩
+      obtain ⟨hu,hv⟩ := (hs _ _ _).mp huv
+      have he' : C.d u + x • v = a := congrArg Prod.fst he
+      rw [← he',map_add,map_smul,smul_eq_mul]
+      exact Submodule.mem_sup.mpr ⟨_,(h.zero _ (h.down _ u hu)).mpr ⟨u,hu,rfl⟩,
+        _,Ideal.mem_span_singleton.mpr (dvd_mul_right x _),rfl⟩
+  · rintro j ⟨a,b⟩ hab he
+    obtain ⟨ha,hb⟩ := (hs _ _ _).mp hab
+    have e : C.d a + x • b = 0 := congrArg Prod.fst he
+    have eb : C.d b = 0 := neg_eq_zero.mp (show -C.d b = 0 from congrArg Prod.snd he)
+    have hb' : ∃ v ∈ C.g (j+1), C.d v = b := by
+      cases j with
+      | succ j => exact h.pos j b hb eb
+      | zero =>
+        apply (h.zero _ hb).mp
+        apply hr
+        rw [mem_col,mul_comm,← smul_eq_mul,← map_smul,eq_neg_of_add_eq_zero_left (add_comm _ _ |>.trans e),map_neg]
+        exact I.neg_mem ((h.zero _ (h.down _ a ha)).mpr ⟨a,ha,rfl⟩)
+    obtain ⟨v,hv,ev⟩ := hb'
+    obtain ⟨u,hu,eu⟩ := h.pos j _ ((C.g _).add_mem ha ((C.g _).smul_mem x hv))
+      (by rw [map_add,map_smul,ev,e])
+    refine ⟨(u,-v),(hs _ _ _).mpr ⟨hu,(C.g _).neg_mem hv⟩,?_⟩
+    rw [hd,eu,smul_neg,add_neg_cancel_right,map_neg,ev,neg_neg]
+
+def cycles (C : Chain R) (j : ℕ) := C.g j ⊓ LinearMap.ker C.d
+def boundaries (C : Chain R) (j : ℕ) :=
+  ((C.g (j+1)).map C.d).comap (cycles C j).subtype
+abbrev H (C : Chain R) (j : ℕ) := (cycles C j) ⧸ boundaries C j
+
+theorem boundaries_in_cycles (h : ExactOver C I) (j : ℕ) :
+    (C.g (j+1)).map C.d ≤ cycles C j := by
+  rintro _ ⟨a,ha,rfl⟩
+  exact ⟨h.down _ a ha,h.square a⟩
+
+theorem positive (h : ExactOver C I) (j : ℕ) : Subsingleton (H C (j+1)) := by
+  apply Submodule.Quotient.subsingleton_iff.mpr
+  apply top_unique
+  intro a _
+  exact h.pos j a.val a.property.1 a.property.2
+
+def H0 (h : ExactOver C I) : H C 0 ≃ₗ[R] R ⧸ I := by
+  let f := I.mkQ.comp (C.ε.comp (cycles C 0).subtype)
+  have hf : Function.Surjective f := by
+    intro y
+    obtain ⟨t,rfl⟩ := I.mkQ_surjective y
+    obtain ⟨a,ha,rfl⟩ := h.onto t
+    exact ⟨⟨a,ha,h.bottom a ha⟩,rfl⟩
+  have hk : boundaries C 0 = LinearMap.ker f := by
+    ext a
+    change (∃ b ∈ C.g 1, C.d b = a.val) ↔ I.mkQ (C.ε a.val) = 0
+    rw [Submodule.mkQ_apply,Submodule.Quotient.mk_eq_zero,h.zero _ a.property.1]
+  exact (Submodule.quotEquivOfEq _ _ hk).trans (f.quotKerEquivOfSurjective hf)
+
+theorem acyclic (g : ι → R) (xs : List ι) (hn : xs.Nodup)
+    (hr : PermReg ⊥ g xs.toFinset) :
+    ExactOver (complex (xs.map g)) (gens g xs.toFinset) := by
+  induction xs with
+  | nil => simpa [complex] using exact_base (R:=R)
+  | cons i xs ih =>
+    rw [List.toFinset_cons] at hr ⊢
+    rw [gens_insert,sup_comm,List.map_cons,complex]
+    apply exact_step (ih (List.nodup_cons.mp hn).2 (perm_sub hr (Finset.subset_insert _ _)))
+    simpa using hr i (Finset.mem_insert_self _ _) xs.toFinset (Finset.subset_insert _ _)
+      (by simpa using (List.nodup_cons.mp hn).1)
+
+def euler (C : Chain R) (r : ℕ) : ℝ :=
+  ∑ j ∈ Finset.range (r+1), (-1:ℝ)^j * (Module.length R (H C j)).toNat
+
+lemma euler_eq (h : ExactOver C I) (r : ℕ) : euler C r = l I := by
+  rw [euler,Finset.sum_eq_single_of_mem 0 (by simp)]
+  · rw [(H0 h).length_eq]; simp [l,len]
+  · intro j _ hj
+    obtain ⟨k,rfl⟩ := Nat.exists_eq_succ_of_ne_zero hj
+    haveI := positive h k
+    simp [Module.length_eq_zero]
+
+theorem euler_parameter [IsNoetherianRing R] (g : ι → R) (s : Finset ι)
     (h : PermReg ⊥ g s) (hf : len (gens g s) ≠ ⊤) :
-    mult (gens g s) ⊥ s.card = l (gens g s) := by
+    mult (gens g s) ⊥ s.card = euler (complex (s.toList.map g)) s.card := by
+  have he : ExactOver (complex (s.toList.map g)) (gens g s) := by
+    simpa using acyclic g s.toList s.nodup_toList (by simpa using h)
+  rw [euler_eq he]
   apply Filter.Tendsto.limUnder_eq
   have ht := (param_limit s.card).mul_const (l (gens g s))
   rw [one_mul] at ht
@@ -205,6 +368,15 @@ theorem parameter_multiplicity [IsNoetherianRing R] (g : ι → R) (s : Finset �
   change _ = (s.card.factorial:ℝ) * l (⊥ ⊔ (gens g s)^n) / _
   rw [he,bot_sup_eq]
   ring
+
+end Koszul
+
+theorem parameter_multiplicity [IsNoetherianRing R] (g : ι → R) (s : Finset ι)
+    (h : PermReg ⊥ g s) (hf : len (gens g s) ≠ ⊤) :
+    mult (gens g s) ⊥ s.card = l (gens g s) := by
+  have he : Koszul.ExactOver (Koszul.complex (s.toList.map g)) (gens g s) := by
+    simpa using Koszul.acyclic g s.toList s.nodup_toList (by simpa using h)
+  exact (Koszul.euler_parameter g s h hf).trans (Koszul.euler_eq he s.card)
 
 lemma component_power (P Q : Ideal R) (n : ℕ) :
     P ⊔ (P ⊔ Q)^n = P ⊔ Q^n := by

@@ -34,6 +34,11 @@ inclusion for higher dimensions remains the textbook input.
 
 ## Proof map
 
+The [manuscript index](ManuscriptProofMap.md) lists the proof ranges and
+identifies changes in the arguments. In particular, the proof of the
+deformation criterion uses a first-order congruence and right equivalences
+for individual parameter values.
+
 Names below are relative to the namespace `Yau`.
 
 | Part | Declarations |
@@ -64,8 +69,9 @@ vectors, including the coordinate vectors. The matrices use formal series,
 so no convergence of the extracted coefficients is needed for the conclusion.
 
 `Germ.lemma31` derives the gradient equations on the slice. The pencil proof
-maximizes the dimension of a nonsingular restriction over all members of the
-linear system. It extracts the linear determinant coefficient by factoring
+maximizes matrix rank over the linear system. It then restricts the
+symmetric form to a complement of the kernel and proves that the Gram
+matrix of this restriction is nonsingular. It extracts the linear determinant coefficient by factoring
 out the parameter from the last row and evaluating the remaining determinant
 at zero. The degree-q term of the series determinant is checked coefficient by
 coefficient. The result includes the vanishing of the vector in a relation
@@ -90,9 +96,13 @@ formula and associativity. The depth witness may be any regular sequence
 of length n contained in the maximal ideal. The proof establishes regularity
 of the specified parameters in every order.
 
-For regular parameters the proof counts all the quotients by powers of Q
-and takes the limit. This proves the length formula used in the appendix
-without developing the general Koszul homology theorem cited there.
+For regular parameters, `Samuel.Koszul.complex` adjoins each element by
+a mapping cone. The augmented complex is exact by induction on the list.
+Degree zero homology is linearly equivalent to the quotient by the
+parameter ideal, and positive homology is zero. The computation of the
+Euler characteristic agrees with the normalized limit obtained by
+counting powers of Q. This proves the regular case used here. The
+Euler-characteristic formula for arbitrary modules is outside this scope.
 `Germ.compare_jac` passes to the quotient by the unchanged derivatives.
 The other two tuples coincide modulo every minimal prime. The comparison
 uses associativity twice and the regular parameter formula twice.

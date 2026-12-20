@@ -367,3 +367,12 @@ run_cmd do
 
 #check Yau.stratumGerm_iff
 #print axioms Yau.stratumGerm_iff
+
+#check Yau.Orbit.flow_zero
+#print axioms Yau.Orbit.flow_zero
+
+#check Yau.Orbit.flow_add
+#print axioms Yau.Orbit.flow_add
+
+#check Yau.Orbit.flowEquiv
+#print axioms Yau.Orbit.flowEquiv

@@ -25,7 +25,7 @@ theorem Mixed.positive_left {p q : ℕ} (hq : 1 ≤ q) (P : Mixed.RingXY p q)
   have hz : (Germ.extractedH (Mixed.blocks P)).map Germ.linPart = 0 := by
     ext i j : 1
     simp [Germ.linPart]
-  rw [hz, Matrix.det_zero]
+  rw [hz, Matrix.det_zero inferInstance]
 
 /-- JDG 288, 313. Critical value on the joint critical locus. -/
 theorem Germ.joint_critical_value {n : ℕ} {f a : Germ.Space n → ℂ}

@@ -27,6 +27,37 @@ theorem scaled_character {w : Fin n → ℕ} (π : Poly n →ₐ[ℂ] R)
   refine ⟨AlgHom.liftOfSurjective π hs (aeval y) hk,fun p => ?_⟩
   rw [AlgHom.liftOfSurjective_apply,aeval_eq_eval]
 
+/-- JDG 503. On the punctured line scale the additive orbit. Every
+relation, including inhomogeneous ones, then vanishes identically as a
+polynomial. Evaluation at zero also factors through the given algebra. -/
+theorem extend_character {w : Fin n → ℕ} (π : Poly n →ₐ[ℂ] R)
+    (hs : Function.Surjective π) (pr : ℕ → R →ₗ[ℂ] R)
+    (hpr : ∀ e p, π (weightedHomogeneousComponent w e p) = pr e (π p))
+    (P γ : Fin n → Polynomial ℂ) (a b : ℕ)
+    (hP : ∀ p : Poly n, π p = 0 → aeval P p = 0)
+    (hγ : ∀ ζ : ℂ, ζ ≠ 0 → ∀ j, (γ j).eval ζ = (ζ ^ b) ^ w j * (P j).eval (ζ⁻¹ ^ a)) :
+    ∀ ζ : ℂ, ∃ χ : R →ₐ[ℂ] ℂ, ∀ p, χ (π p) = eval (fun j => (γ j).eval ζ) p := by
+  have punctured (ζ : ℂ) (hζ : ζ ≠ 0) :
+      ∃ χ : R →ₐ[ℂ] ℂ, ∀ p, χ (π p) = eval (fun j => (γ j).eval ζ) p := by
+    simp_rw [hγ ζ hζ]
+    apply scaled_character π hs pr hpr
+    intro p hp _ _
+    rw [← polynomial_eval_aeval,hP p hp,Polynomial.eval_zero]
+  have relations (p : Poly n) (hp : π p = 0) : aeval γ p = 0 := by
+    apply poly_eq_of_eval_ne_zero
+    intro ζ hζ
+    obtain ⟨χ,hχ⟩ := punctured ζ hζ
+    rw [polynomial_eval_aeval,← hχ,hp,map_zero,Polynomial.eval_zero]
+  intro ζ
+  let x := fun j => (γ j).eval ζ
+  have hk : RingHom.ker π.toRingHom ≤ RingHom.ker (aeval (R := ℂ) x).toRingHom := by
+    intro p hp
+    change aeval x p = (0 : ℂ)
+    unfold x
+    rw [aeval_eq_eval,← polynomial_eval_aeval,relations p hp,Polynomial.eval_zero]
+  refine ⟨AlgHom.liftOfSurjective π hs (aeval x) hk,fun p => ?_⟩
+  rw [AlgHom.liftOfSurjective_apply,aeval_eq_eval]
+
 /-- Grading described by linear projections on the homogeneous pieces.
 The presentation map is arbitrary, and the target need not be reduced. -/
 theorem abstract_orbit {w : Fin n → ℕ} (hw : ∀ j, 0 < w j)
@@ -46,14 +77,13 @@ theorem abstract_orbit {w : Fin n → ℕ} (hw : ∀ j, 0 < w j)
   have hhom : ∀ i, (Q i).IsWeightedHomogeneous w (d i) :=
     fun i => weightedHomogeneousComponent_isWeightedHomogeneous _ _
   let I := RingHom.ker π.toRingHom
-  let S : Set (Poly n) := {p | p ∈ I ∧ ∃ e, p.IsWeightedHomogeneous w e}
   let J := Ideal.span (Set.range q)
-  have ho : ∀ x : Fin n → ℂ, (∀ p ∈ S, eval x p = 0) →
-      (∀ i, eval x (Q i) = 0) → x = 0 := by
-    intro x hx hxq
-    obtain ⟨χ,hχ⟩ := scaled_character π hs pr hpr x
-      (fun p hp e he => hx p ⟨hp,e,he⟩) 1
-    simp only [one_pow,one_mul] at hχ
+  have ho : ∀ (P γ : Fin n → Polynomial ℂ) (a b : ℕ),
+      (∀ p ∈ I, aeval P p = 0) →
+      (∀ ζ : ℂ, ζ ≠ 0 → ∀ j, (γ j).eval ζ = (ζ ^ b) ^ w j * (P j).eval (ζ⁻¹ ^ a)) →
+      (∀ i, eval (fun j => (γ j).eval 0) (Q i) = 0) → (fun j => (γ j).eval 0) = 0 := by
+    intro P γ a b hP hγ hxq
+    obtain ⟨χ,hχ⟩ := extend_character π hs pr hpr P γ a b hP hγ 0
     have hJ : J ≤ RingHom.ker χ.toRingHom := by
       apply Ideal.span_le.mpr
       rintro _ ⟨i,rfl⟩
@@ -80,7 +110,7 @@ theorem abstract_orbit {w : Fin n → ℕ} (hw : ∀ j, 0 < w j)
     change π _ = 0
     rw [Function.Semiconj.iterate_right (show Function.Semiconj π (polyDer h) δ from liftD) k (X j),
       ← Nat.sub_add_cancel hk.le,Function.iterate_add_apply,hN,Function.iterate_fixed (map_zero δ)]
-  have ha := orbit_of_coordinate_nilpotence hw Q d hhom hd I S (fun _ h => h) ho h
+  have ha := orbit_of_coordinate_nilpotence hw Q d hhom hd I ho h
     (by intro p hp; change π p = 0 at hp; change π _ = 0; rw [liftD,hp,map_zero])
     N hn' (by intro i; change π _ = 0; rw [liftD,liftD,hQ,h2])
   obtain ⟨δred,hδred⟩ := Orbit.descends δ hn

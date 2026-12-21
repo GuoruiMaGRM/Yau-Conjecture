@@ -9,7 +9,7 @@ set_option maxHeartbeats 1800000
 over the entire reduction, including when it has zero divisors. -/
 theorem scalar_vandermonde {B : Type*} [CommRing B] [Algebra ℂ B] {N : ℕ}
     (f : Fin N → ℂ) (hf : Function.Injective f) (v : Fin N → B)
-    (h : ∀ j, ∑ i, algebraMap ℂ B (f j) ^ (i : ℕ) * v i = 0) : v = 0 := by
+    (h : ∀ j, ∑ i : Fin N, algebraMap ℂ B (f j) ^ (i : ℕ) * v i = 0) : v = 0 := by
   let M := (Matrix.vandermonde f).map (algebraMap ℂ B)
   have hu : IsUnit M.det := by
     rw [show M.det = algebraMap ℂ B (Matrix.vandermonde f).det from

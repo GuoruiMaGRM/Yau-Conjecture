@@ -326,8 +326,8 @@ run_cmd do
              ``Yau.Block.radical_large, ``Yau.LinearSystem.quotient, ``Yau.Block.det_base,
              ``Yau.Setup.minimum_full, ``Yau.Setup.full_lift, ``Yau.Setup.potential_bijection,
              ``Yau.derivation_mem_maximalIdeal, ``Yau.Setup.quotient_reduced,
-             ``Yau.Setup.selected_orbit, ``Yau.selected_double_quotient, ``Yau.abstract_orbit,
-             ``Yau.quotient_coordinate_powers, ``Yau.finite_graded_bound, ``Yau.scaled_character,
+             ``Yau.Setup.selected_orbit, ``Yau.selected_double_quotient, ``Yau.selected_equations, ``Yau.abstract_orbit,
+             ``Yau.quotient_coordinate_powers, ``Yau.finite_graded_bound, ``Yau.scaled_character, ``Yau.extend_character,
              ``Yau.Orbit.descends, ``Yau.Orbit.flowEquiv, ``Yau.Orbit.scalar_vandermonde, ``Yau.Orbit.preserves,
              ``Yau.Paper.extract, ``Yau.Paper.tangent,
              ``Yau.Half.det_ne, ``Yau.Half.removal,
@@ -508,3 +508,5 @@ run_cmd do
 #check Yau.Paper.part_coeff
 #check Yau.Paper.extract
 #check Yau.Paper.tangent
+#check Yau.extend_character
+#check Yau.selected_equations

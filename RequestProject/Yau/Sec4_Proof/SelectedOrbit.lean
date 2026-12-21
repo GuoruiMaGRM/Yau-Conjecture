@@ -42,6 +42,26 @@ theorem selected_double_quotient (w : Fin n → ℕ) (f : Poly n) (r : ℕ) :
       exact Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (Set.mem_range_self i))
   exact ⟨(Ideal.quotientEquivAlgOfEq ℂ he.symm).trans (Ideal.quotientKerAlgEquivOfSurjective hs)⟩
 
+/-- Retain exactly the indices of weight at most r. -/
+theorem selected_equations {m : ℕ} (w : Fin n → ℕ) (f : Poly n) (r : ℕ)
+    (L : Fin m ≃ {i // w i ≤ r}) :
+    let π := Ideal.Quotient.mkₐ ℂ (partialIdeal w f r)
+    let q := fun i => π (pderiv i f)
+    Ideal.span (Set.range fun j => q (L j).val) = Ideal.span (Set.range q) := by
+  intro π q
+  apply le_antisymm
+  · apply Ideal.span_mono
+    rintro _ ⟨j,rfl⟩
+    exact Set.mem_range_self _
+  · apply Ideal.span_le.mpr
+    rintro _ ⟨i,rfl⟩
+    by_cases hi : w i ≤ r
+    · apply Ideal.subset_span
+      exact ⟨L.symm ⟨i,hi⟩,by rw [L.apply_symm_apply]⟩
+    · have hz : q i = 0 := Ideal.Quotient.eq_zero_iff_mem.mpr (mem_partialIdeal (lt_of_not_ge hi))
+      rw [hz]
+      exact Ideal.zero_mem _
+
 /-- The derivation descends to S/I, is locally nilpotent there, and the
 abstract orbit lemma makes every derivative zero in the reduction. -/
 theorem Setup.selected_orbit (H : Setup w d f) (r : ℕ) (D : Derivation ℂ (Poly n) (Poly n))
@@ -89,9 +109,20 @@ theorem Setup.selected_orbit (H : Setup w d f) (r : ℕ) (D : Derivation ℂ (Po
   haveI : Module.Finite ℂ (MilnorAlgebra f) := H.iso
   haveI : Module.Finite ℂ ((Poly n ⧸ I) ⧸ Ideal.span (Set.range q)) :=
     Module.Finite.of_surjective E.toLinearMap E.surjective
+  let L := (Fintype.equivFin {i // w i ≤ r}).symm
+  let Q := fun j => q (L j).val
+  haveI : Module.Finite ℂ ((Poly n ⧸ I) ⧸ Ideal.span (Set.range Q)) := by
+    have he : Ideal.span (Set.range Q) = Ideal.span (Set.range q) := selected_equations w f r L
+    rw [he]
+    infer_instance
   intro p
-  have hz := abstract_orbit H.pos π hs pr hpr q (fun i => d-w i) hq
-    (fun i j => by have := H.big i; have := H.big j; omega) δ hnil hsq (π p)
+  have hz := abstract_orbit H.pos π hs pr hpr Q (fun i => d-w (L i).val)
+    (fun i => hq (L i).val)
+    (fun i j => by
+      change w j < d - w (L i).val
+      have := H.big (L i).val
+      have := H.big j
+      omega) δ hnil (fun i => hsq (L i).val) (π p)
   rw [hcomm,Ideal.Quotient.eq_zero_iff_mem,mem_nilradical] at hz
   obtain ⟨k,hk⟩ := hz
   rw [← map_pow] at hk

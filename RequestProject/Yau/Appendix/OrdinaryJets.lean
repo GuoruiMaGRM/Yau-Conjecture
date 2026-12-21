@@ -1,3 +1,4 @@
+import RequestProject.Yau.Appendix.WeightExtraction
 import RequestProject.Yau.Appendix.AnalyticMilnor
 import RequestProject.Yau.Appendix.Isolated
 import RequestProject.Yau.Sec3_Radical.WeightFiltration
@@ -48,18 +49,11 @@ theorem weighted_inj {ι : Type*} [Fintype ι] (hw : ∀ i, 0 < w i)
     {p : Poly n} (hp : polyToConv p ∈ convIdeal (Ideal.span (Set.range v))) :
     p ∈ Ideal.span (Set.range v) := by
   classical
-  let J := Ideal.span (Set.range v)
-  have hc (c : ℕ) : weightedHomogeneousComponent w c p ∈ J := by
-    let T := highIdeal w (c+1)
-    have ht (i : Fin n) : ∃ k : ℕ, (X i : Poly n)^k ∈ J ⊔ T := by
-      refine ⟨c+1,le_sup_right (b := T) ?_⟩
-      apply isWH_mem_highIdeal ((isWeightedHomogeneous_X ℂ w i).pow (c+1))
-      simpa [smul_eq_mul] using Nat.mul_le_mul_left (c+1) (hw i)
-    have hm : convIdeal J ≤ convIdeal (J ⊔ T) := Ideal.map_mono le_sup_left
-    obtain ⟨q,hq,r,hr,he⟩ := Submodule.mem_sup.mp (mem_of_polyToConv_mem_convIdeal ht (hm hp))
-    rw [← he,map_add,weightedHomogeneousComponent_eq_zero_of_mem_highIdeal hr (Nat.lt_succ_self c),
-      add_zero]
-    exact weightedHomogeneousComponent_mem_span v e hv hq c
+  rw [convIdeal,Ideal.map_span,← Set.range_comp] at hp
+  obtain ⟨F,hF⟩ := Ideal.mem_span_range_iff_exists_fun.mp hp
+  have hc (c : ℕ) : weightedHomogeneousComponent w c p ∈ Ideal.span (Set.range v) := by
+    rw [extract hw v e hv F p hF.symm c]
+    exact Ideal.sum_mem _ fun i _ => Ideal.mul_mem_left _ _ (Ideal.subset_span (Set.mem_range_self i))
   rw [← sum_weightedHomogeneousComponent w p,
     finsum_eq_sum _ (weightedHomogeneousComponent_finsupp p)]
   exact Ideal.sum_mem _ fun c _ => hc c

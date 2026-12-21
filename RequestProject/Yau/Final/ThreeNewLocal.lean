@@ -1,3 +1,4 @@
+import RequestProject.Yau.Appendix.WeightExtraction
 import RequestProject.Yau.Versality.Joint
 import RequestProject.Yau.Final.AGV148
 
@@ -284,15 +285,15 @@ theorem corollary35_fixed_origin_of_varchenkoTheoremFor (hV : VarchenkoTheoremFo
   rw [taylorAt_eval_zero, taylorAt_add hA (analyticAt_eval _ 0),
     taylorAt_sum (h := fun i x => eval x (pderiv i f) * v i x) _
       (fun i _ => (analyticAt_eval _ 0).mul (hva i)), taylorAt_eval_zero] at htay
-  have hmem : polyToConv (q - r) ∈ convIdeal (jacobianIdeal f) := by
-    rw [map_sub, htay, add_sub_cancel_right]
-    refine Ideal.sum_mem _ fun i _ => ?_
-    rw [taylorAt_mul (analyticAt_eval _ 0) (hva i), taylorAt_eval_zero]
-    exact Ideal.mul_mem_right _ _ (Ideal.mem_map_of_mem _ (Ideal.subset_span ⟨i, rfl⟩))
-  have hsub := mem_of_polyToConv_mem_convIdeal (exists_pow_X_mem_jacobianIdeal hw hf hcrit) hmem
-  -- Step 4: use the grading.
-  exact mem_jacobianIdeal_of_sub_mem hf hq he
-    (weightedHomogeneousComponent_sum_monomial_eq_zero hd0) hsub
+  have hpoly : polyToConv (q-r) = ∑ i, taylorAt (v i) 0 * polyToConv (pderiv i f) := by
+    rw [map_sub,htay,add_sub_cancel_right]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [taylorAt_mul (analyticAt_eval _ 0) (hva i),taylorAt_eval_zero,mul_comm]
+  have hr0 : weightedHomogeneousComponent w e r = 0 :=
+    weightedHomogeneousComponent_sum_monomial_eq_zero hd0 e he
+  rw [Paper.tangent hw hf hq _ hpoly hr0]
+  exact Ideal.sum_mem _ fun i _ => Ideal.mul_mem_left _ _ (pderiv_mem_jac i)
 
 /-- The `n`-variable stratum hypothesis implies the local formulation of Lemma 3.4 in `n` variables. -/
 theorem lemma34For_of_varchenkoTheoremFor (hV : VarchenkoTheoremFor n) : Lemma34For n :=

@@ -247,6 +247,8 @@ lemma mem_of_algebraMap_mem (hw : ∀ i, 0 < w i) (l : List (Poly n))
       exact Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mul_mem_left _ _ hm)
     · exact map_zero π
 
+set_option synthInstance.maxHeartbeats 500000 in
+set_option maxHeartbeats 1400000 in
 /-- The canonical map from the whole quotient to its localization is injective. -/
 lemma homogeneous_localization_injective (hw : ∀ i, 0 < w i) (l : List (Poly n))
     (hl : ∀ r ∈ l, ∃ e, r.IsWeightedHomogeneous w e) :
@@ -254,11 +256,11 @@ lemma homogeneous_localization_injective (hw : ∀ i, 0 < w i) (l : List (Poly n
     Function.Injective (Ideal.quotientMap (I := Ideal.ofList l)
       ((Ideal.ofList l).map φ) φ Ideal.le_comap_map) := by
   intro φ
-  apply (injective_iff_map_eq_zero _).mpr
-  intro x hx
+  intro x y hxy
   obtain ⟨b,rfl⟩ := Ideal.Quotient.mk_surjective x
-  rw [Ideal.quotientMap_mk,Ideal.Quotient.eq_zero_iff_mem] at hx
-  exact Ideal.Quotient.eq_zero_iff_mem.mpr (mem_of_algebraMap_mem hw l hl hx)
+  obtain ⟨a,rfl⟩ := Ideal.Quotient.mk_surjective y
+  rw [Ideal.quotientMap_mk,Ideal.quotientMap_mk,Ideal.Quotient.eq,← map_sub] at hxy
+  exact Ideal.Quotient.eq.mpr (mem_of_algebraMap_mem hw l hl hxy)
 
 /-- A homogeneous sequence regular in `ℂ[x]_𝔪` is regular in `ℂ[x]`. -/
 lemma isWeaklyRegular_of_localization (hw : ∀ i, 0 < w i) (gs : List (Poly n))

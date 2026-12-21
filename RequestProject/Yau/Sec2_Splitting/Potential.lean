@@ -1,3 +1,4 @@
+import RequestProject.Yau.Sec4_Proof.SelectedOrbit
 import RequestProject.Yau.Appendix.Maximal
 import RequestProject.Yau.Sec4_Proof.Orbit
 import RequestProject.Yau.Appendix.Syzygy
@@ -213,7 +214,6 @@ theorem Setup.quotient_reduced (H : Setup w d f) {h : Fin n → Poly n} (hs : 0 
     (∀ p ∈ partialIdeal w f r, polyDer h p ∈ partialIdeal w f r) ∧
     ∀ p, Ideal.Quotient.mk (partialIdeal w f r).radical (polyDer h p) = 0 := by
   obtain ⟨hp,ht⟩ := H.quotient hh hJ h2 r hr
-  refine ⟨hp,fun p => Ideal.Quotient.eq_zero_iff_mem.mpr ?_⟩
-  rw [polyDer_apply]
-  exact Ideal.sum_mem _ fun i _ => Ideal.mul_mem_right _ _ (H.orbit hs hh _ hp ht i)
+  exact ⟨hp,fun p => Ideal.Quotient.eq_zero_iff_mem.mpr
+    (H.selected_orbit r (polyDer h) (nil_on_poly hh hs) hp ht p)⟩
 end Yau

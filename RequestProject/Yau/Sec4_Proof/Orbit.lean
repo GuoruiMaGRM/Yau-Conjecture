@@ -154,8 +154,15 @@ lemma orbit_of_coordinate_nilpotence {ι : Type*}
       rw [hx0' _ hmem]
       simp
   -- The `j`th coordinate is nonconstant.
+  have hder : (P j).derivative.eval 0 = eval x0 (h j) := by
+    rw [← Polynomial.coeff_zero_eq_eval_zero,Polynomial.coeff_derivative,hP]
+    simp [hD,mkDerivation_X]
   have hPj1 : (P j).coeff 1 ≠ 0 := by
-    rw [hP]; simpa [hD, mkDerivation_X] using hne'
+    rw [← Polynomial.coeff_zero_eq_eval_zero,Polynomial.coeff_derivative] at hder
+    intro hz
+    apply hne'
+    rw [← hder]
+    simpa using hz
   have hPjdeg : 0 < (P j).natDegree := by
     by_contra hc
     exact hPj1 (Polynomial.coeff_eq_zero_of_natDegree_lt (by omega))

@@ -328,6 +328,7 @@ run_cmd do
              ``Yau.derivation_mem_maximalIdeal, ``Yau.Setup.quotient_reduced,
              ``Yau.Setup.selected_orbit, ``Yau.selected_double_quotient, ``Yau.abstract_orbit,
              ``Yau.quotient_coordinate_powers, ``Yau.finite_graded_bound, ``Yau.scaled_character,
+             ``Yau.Orbit.descends, ``Yau.Orbit.flowEquiv, ``Yau.Orbit.scalar_vandermonde, ``Yau.Orbit.preserves,
              ``Yau.Half.det_ne, ``Yau.Half.removal,
              ``Yau.Joint.versality, ``Yau.Joint.correction, ``Yau.eventually_deriv_formula,
              ``Yau.Paper.lemmaA1, ``Yau.Paper.weighted_inj,
@@ -500,3 +501,5 @@ run_cmd do
 #check Yau.quotient_coordinate_powers
 #check Yau.finite_graded_bound
 #check Yau.scaled_character
+#check Yau.Orbit.reduced_coefficients
+#check Yau.Orbit.scalar_vandermonde

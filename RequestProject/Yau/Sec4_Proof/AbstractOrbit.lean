@@ -1,5 +1,5 @@
 import RequestProject.Yau.Sec4_Proof.FiniteGrading
-import RequestProject.Yau.Sec4_Proof.Nilradical
+import RequestProject.Yau.Sec4_Proof.Descent
 open MvPolynomial
 noncomputable section
 namespace Yau
@@ -83,6 +83,13 @@ theorem abstract_orbit {w : Fin n → ℕ} (hw : ∀ j, 0 < w j)
   have ha := orbit_of_coordinate_nilpotence hw Q d hhom hd I S (fun _ h => h) ho h
     (by intro p hp; change π p = 0 at hp; change π _ = 0; rw [liftD,hp,map_zero])
     N hn' (by intro i; change π _ = 0; rw [liftD,liftD,hQ,h2])
+  obtain ⟨δred,hδred⟩ := Orbit.descends δ hn
+  have hgens (j : Fin n) : δred (Ideal.Quotient.mk (nilradical R) (π (X j))) = 0 := by
+    rw [hδred,Ideal.Quotient.eq_zero_iff_mem]
+    obtain ⟨k,hk⟩ := ha j
+    change π (h j ^ k) = 0 at hk
+    rw [map_pow,hh] at hk
+    exact mem_nilradical.mpr ⟨k,hk⟩
   intro r
   rw [Ideal.Quotient.eq_zero_iff_mem]
   obtain ⟨p,rfl⟩ := hs r
@@ -90,11 +97,8 @@ theorem abstract_orbit {w : Fin n → ℕ} (hw : ∀ j, 0 < w j)
   | C a => rw [show π (C a) = algebraMap ℂ R a from π.commutes a,Derivation.map_algebraMap]; simp
   | add p q hp hq => rw [map_add,map_add]; exact Ideal.add_mem _ hp hq
   | mul_X p j hp =>
-    have hj : δ (π (X j)) ∈ nilradical R := by
-      obtain ⟨k,hk⟩ := ha j
-      change π (h j ^ k) = 0 at hk
-      rw [map_pow,hh] at hk
-      exact mem_nilradical.mpr ⟨k,hk⟩
+    have hj := hgens j
+    rw [hδred,Ideal.Quotient.eq_zero_iff_mem] at hj
     rw [map_mul,Derivation.leibniz,smul_eq_mul,smul_eq_mul]
     exact Ideal.add_mem _ (Ideal.mul_mem_left _ _ hj) (Ideal.mul_mem_left _ _ hp)
 end Yau

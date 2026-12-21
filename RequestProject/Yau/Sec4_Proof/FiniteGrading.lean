@@ -9,7 +9,7 @@ theorem quotient_projections (π : Poly n →ₐ[ℂ] R) (hs : Function.Surjecti
     (hk : ∀ p, π p = 0 → ∀ e, π (weightedHomogeneousComponent w e p) = 0) :
     ∃ pr : ℕ → R →ₗ[ℂ] R, ∀ e p, π (weightedHomogeneousComponent w e p) = pr e (π p) := by
   classical
-  choose b hb using hs
+  choose b hb using fun x => hs x
   let F (e : ℕ) (x : R) := π (weightedHomogeneousComponent w e (b x))
   have he (e : ℕ) (p : Poly n) : F e (π p) = π (weightedHomogeneousComponent w e p) := by
     have h := hk (b (π p) - p) (by rw [map_sub,hb,sub_self]) e
@@ -42,7 +42,7 @@ theorem finite_graded_bound [Module.Finite ℂ R] (π : Poly n →ₐ[ℂ] R)
     rw [← hg,← hpr]
     have hz : weightedHomogeneousComponent w e (g i) = 0 := by
       by_contra h
-      have hi : e ∈ T i := Set.Finite.mem_toFinset.mpr h
+      have hi : e ∈ T i := ((weightedHomogeneousComponent_finsupp (w := w) (g i)).mem_toFinset).mpr h
       have hS : e ∈ S := Finset.mem_biUnion.mpr ⟨i,Finset.mem_univ _,hi⟩
       exact (not_le.mpr he) (Finset.le_sup (f := id) hS)
     rw [hz,map_zero]

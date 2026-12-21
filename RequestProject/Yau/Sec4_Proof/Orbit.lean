@@ -100,17 +100,16 @@ lemma iterate_mem {I : Ideal (Poly n)} (D : Derivation ℂ (Poly n) (Poly n))
 
 /-- Orbit lemma in a polynomial presentation. The ideal may be nonradical.
 The coordinate iterates need only vanish modulo the ideal. No degree
-condition is imposed on the derivation. The auxiliary relations may be any family
-of homogeneous elements of the ideal. -/
+condition is imposed on the derivation. The origin test receives the full orbit and rescaling identity. -/
 lemma orbit_of_coordinate_nilpotence {ι : Type*}
     (hw : ∀ j, 0 < w j) (q : ι → Poly n) (degree : ι → ℕ)
     (hq : ∀ i, (q i).IsWeightedHomogeneous w (degree i))
     (hlarge : ∀ i j, w j < degree i)
     (I : Ideal (Poly n))
-    (relations : Set (Poly n))
-    (hrelations : ∀ p ∈ relations, p ∈ I ∧ ∃ e : ℕ, p.IsWeightedHomogeneous w e)
-    (horigin : ∀ x : Fin n → ℂ, (∀ p ∈ relations, eval x p = 0) →
-      (∀ i, eval x (q i) = 0) → x = 0)
+    (horigin : ∀ (P γ : Fin n → Polynomial ℂ) (a b : ℕ),
+      (∀ p ∈ I, aeval P p = 0) →
+      (∀ ζ : ℂ, ζ ≠ 0 → ∀ j, (γ j).eval ζ = (ζ ^ b) ^ w j * (P j).eval (ζ⁻¹ ^ a)) →
+      (∀ i, eval (fun j => (γ j).eval 0) (q i) = 0) → (fun j => (γ j).eval 0) = 0)
     (h : Fin n → Poly n) (hI : ∀ p ∈ I, polyDer h p ∈ I)
     (bound : Fin n → ℕ)
     (hnil : ∀ l k, bound l < k → (polyDer h)^[k] (X l) ∈ I)
@@ -154,8 +153,15 @@ lemma orbit_of_coordinate_nilpotence {ι : Type*}
       rw [hx0' _ hmem]
       simp
   -- The `j`th coordinate is nonconstant.
+  have hder : (P j).derivative.eval 0 = eval x0 (h j) := by
+    rw [← Polynomial.coeff_zero_eq_eval_zero,Polynomial.coeff_derivative,hP]
+    simp [hD,mkDerivation_X]
   have hPj1 : (P j).coeff 1 ≠ 0 := by
-    rw [hP]; simpa [hD, mkDerivation_X] using hne'
+    rw [← Polynomial.coeff_zero_eq_eval_zero,Polynomial.coeff_derivative] at hder
+    intro hz
+    apply hne'
+    rw [← hder]
+    simpa using hz
   have hPjdeg : 0 < (P j).natDegree := by
     by_contra hc
     exact hPj1 (Polynomial.coeff_eq_zero_of_natDegree_lt (by omega))
@@ -218,25 +224,12 @@ lemma orbit_of_coordinate_nilpotence {ι : Type*}
       Polynomial.eval_pow, Polynomial.eval_X]
     rw [zero_pow (by omega), zero_pow (by omega)]
     ring
-  have hrelzero : ∀ g ∈ relations, eval (fun l => (γ l).eval 0) g = 0 := by
-    intro g hg
-    have hvan : ∀ p ∈ I, ∀ e : ℕ, p.IsWeightedHomogeneous w e →
-        eval (fun l => (γ l).eval 0) p = 0 := by
-      intro p hp e he
-      have hz : aeval P p = 0 := by
-        ext k
-        rw [hcoef, hx0' _ (iterate_mem D hI hp k)]
-        simp
-      have hz' : aeval γ p = 0 := by
-        apply poly_eq_of_eval_ne_zero
-        intro ζ hζ
-        rw [hγg p e he ζ hζ, hz]
-        simp
-      rw [← polynomial_eval_aeval, hz']
-      simp
-    obtain ⟨hgI, e, he⟩ := hrelations g hg
-    exact hvan g hgI e he
-  have hpt := horigin _ hrelzero hzero
+  have hPker : ∀ p ∈ I, aeval P p = 0 := by
+    intro p hp
+    ext k
+    rw [hcoef, hx0' _ (iterate_mem D hI hp k)]
+    simp
+  have hpt := horigin P γ a b hPker hγ hzero
   have hj0val := congrFun hpt j0
   simp only [Pi.zero_apply] at hj0val
   -- Its `j0`th coordinate is the nonzero leading coefficient of `P j0`.
@@ -263,8 +256,8 @@ lemma Setup.orbit (H : Setup w d f) {s : ℕ} (hs : 0 < s) {h : Fin n → Poly n
     (h2 : ∀ i, polyDer h (polyDer h (pderiv i f)) ∈ I) :
     ∀ j, h j ∈ I.radical := by
   refine orbit_of_coordinate_nilpotence H.pos (fun i => pderiv i f)
-    (fun i => d - w i) (fun i => pderiv_f_isWH H.hom i) ?_ I ∅
-    (by simp) (fun x _ hx => H.common_zero x hx) h hI w ?_ h2
+    (fun i => d - w i) (fun i => pderiv_f_isWH H.hom i) ?_ I
+    (fun _ _ _ _ _ _ hx => H.common_zero _ hx) h hI w ?_ h2
   · intro i j
     change w j < d - w i
     have := H.big i

@@ -1,6 +1,6 @@
 import RequestProject.Yau.Sec4_Proof.Orbit
 
-/-! The polynomial exponential, Vandermonde interpolation and descent in Lemma 4.1. -/
+/-! The polynomial exponential in Lemma 4.1. -/
 open Polynomial
 noncomputable section
 namespace Yau.Orbit
@@ -50,40 +50,4 @@ def exponential : A →+* A[X] where
     simp only [map_mul,map_natCast] at e
     linear_combination ((⇑D)^[i] x * (⇑D)^[j] y) * e
 
-theorem preserves (x : A) (hx : x ∈ nilradical A) : D x ∈ nilradical A := by
-  rw [mem_nilradical,nilpotent_iff_mem_prime]
-  intro J hJ
-  let φ := Ideal.Quotient.mk J
-  let p := expPoly D hn x
-  let N := p.natDegree + 2
-  let f : Fin N → A ⧸ J := fun j => φ (algebraMap ℂ A j.val)
-  let v : Fin N → A ⧸ J := fun i => φ (p.coeff i.val)
-  have hf : Function.Injective f := by
-    intro i j h
-    apply Fin.ext
-    have e : algebraMap ℂ (A ⧸ J) i.val = algebraMap ℂ (A ⧸ J) j.val := h
-    exact Nat.cast_injective (R := ℂ) ((algebraMap ℂ (A ⧸ J)).injective e)
-  have hv : v = 0 := by
-    apply Matrix.eq_zero_of_forall_index_sum_pow_mul_eq_zero hf
-    intro j
-    let t := algebraMap ℂ A j.val
-    have hp' : IsNilpotent p := (mem_nilradical.mp hx).map (exponential D hn)
-    have ht : φ (p.eval t) = 0 :=
-      (show IsNilpotent (φ (p.eval t)) from (hp'.map (evalRingHom t)).map φ).eq_zero
-    rw [eval_eq_sum_range' (show p.natDegree < N by unfold N; omega),
-      ← Fin.sum_univ_eq_sum_range,map_sum] at ht
-    refine Eq.trans (Finset.sum_congr rfl fun i _ => ?_) ht
-    rw [map_mul,map_pow,mul_comm]
-  have h1 := congrFun hv (⟨1,by unfold N; omega⟩ : Fin N)
-  change φ ((expPoly D hn x).coeff 1) = 0 at h1
-  simpa [φ,exp_coeff,Ideal.Quotient.eq_zero_iff_mem] using h1
-
-theorem descends :
-    ∃ d : Derivation ℂ (A ⧸ nilradical A) (A ⧸ nilradical A),
-      ∀ x, d (Ideal.Quotient.mk (nilradical A) x) = Ideal.Quotient.mk (nilradical A) (D x) := by
-  let φ := Ideal.Quotient.mkₐ ℂ (nilradical A)
-  have hs : Function.Surjective φ := Ideal.Quotient.mk_surjective
-  have h (x : A) (hx : φ x = 0) : φ (D x) = 0 :=
-    Ideal.Quotient.eq_zero_iff_mem.mpr (preserves D hn _ (Ideal.Quotient.eq_zero_iff_mem.mp hx))
-  exact ⟨Derivation.liftOfSurjective hs h,Derivation.liftOfSurjective_apply hs h⟩
 end Yau.Orbit

@@ -9,22 +9,6 @@ set_option synthInstance.maxHeartbeats 500000
 noncomputable section
 namespace Yau
 
-/-- JDG 344. The basis contains 1, independently of its ordering. -/
-theorem constant_in_basis {n μ : ℕ} {f : Poly n} {β : Fin μ → (Fin n →₀ ℕ)}
-    (hc : HasIsolatedCriticalPoint f) (hb : IsMonomialBasis f β) :
-    ∃ j, β j = 0 := by
-  by_contra! hn
-  let φ : MilnorAlgebra f →ₐ[ℂ] ℂ :=
-    Ideal.Quotient.liftₐ (jacobianIdeal f) (aeval (0 : Fin n → ℂ))
-      (fun _ h => mem_jac_eval_zero hc.1 h)
-  have hz : (⊤ : Submodule ℂ (MilnorAlgebra f)) ≤ LinearMap.ker φ.toLinearMap := by
-    rw [← hb.2,Submodule.span_le]
-    rintro _ ⟨j,rfl⟩
-    change eval (0 : Fin n → ℂ) (monomial (β j) (1 : ℂ)) = 0
-    rw [MvPolynomial.eval_zero,constantCoeff_monomial,if_neg (hn j)]
-  have h : φ 1 = 0 := hz (Submodule.mem_top (x := 1))
-  exact one_ne_zero ((map_one φ).symm.trans h)
-
 /-- JDG 237. The linear determinant cannot survive an empty z-block. -/
 theorem Mixed.positive_left {p q : ℕ} (hq : 1 ≤ q) (P : Mixed.RingXY p q)
     (hd : P.totalDegree ≤ 2) (hc : P ∈ Mixed.origin p q ^ 3)

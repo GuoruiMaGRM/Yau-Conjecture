@@ -138,18 +138,18 @@ S136	205	205	15274	15338	P	stable_potential
 S137	205	205	15339	15363	P	stable_potential
 S138	209	212	15417	15660	T	Setup.minimum_full
 S139	213	213	15660	15731	T	Setup.minimum_full
-S140	217	217	15765	15870	P	Setup.minimum
-S141	217	217	15871	15986	P	Setup.minimum
-S142	217	217	15987	16030	P	Setup.minimum
-S143	217	217	16031	16096	P	Setup.minimum
-S144	217	217	16097	16157	P	Setup.minimum
-S145	219	219	16159	16226	P	Setup.minimum Setup.potential_bijection
-S146	219	219	16227	16310	P	Setup.minimum Setup.potential_bijection
-S147	219	219	16311	16358	P	Setup.minimum stable_potential
-S148	219	219	16359	16381	P	Setup.minimum stable_potential
-S149	219	219	16382	16443	P	Setup.minimum stable_potential
-S150	219	219	16444	16512	P	Setup.minimum stable_potential
-S151	219	219	16513	16571	P	Setup.full_lift
+S140	217	217	15765	15870	P	Setup.minimum_full Setup.full_lift
+S141	217	217	15871	15986	P	Setup.minimum_full Setup.same_potential
+S142	217	217	15987	16030	P	Setup.minimum_full polyDer_f_inV
+S143	217	217	16031	16096	P	Setup.minimum_full Setup.positive_degree
+S144	217	217	16097	16157	P	Setup.minimum_full Setup.positive_degree
+S145	219	219	16159	16226	P	Setup.minimum_full
+S146	219	219	16227	16310	P	Setup.minimum_full Setup.potential_bijection
+S147	219	219	16311	16358	P	Setup.minimum_full polyDer_inV stable_potential
+S148	219	219	16359	16381	P	Setup.minimum_full polyDer_inV
+S149	219	219	16382	16443	P	Setup.minimum_full
+S150	219	219	16444	16512	P	Setup.minimum_full Setup.positive_degree
+S151	219	219	16513	16571	P	Setup.minimum_full Setup.origin_coefficients nil_on_poly
 S152	225	225	16718	16849	D	Mixed.origin Mixed.value Mixed.joint_analytic
 S153	225	225	16850	16984	D	Mixed.origin Mixed.value Mixed.joint_analytic
 S154	225	228	16985	17106	P	Germ.extract_block Mixed.taylor
@@ -267,7 +267,7 @@ S265	338	338	25849	25885	T	lemma34_one_variable_zero
 S266	340	340	25887	25904	P	lemma34_of_agv148
 S267	340	341	25905	26007	A	AGVTheorem148For
 S268	341	343	26008	26115	H	-
-S269	344	346	26116	26266	T	exists_monomialBasis constant_in_basis
+S269	344	346	26116	26266	T	exists_monomialBasis constant_in_basis exists_monomialBasis_first
 S270	347	350	26267	26383	D	miniversalDeformation
 S271	351	351	26383	26453	T	parameter_weight_positive
 S272	352	356	26454	26568	T	parameter_weight_positive
@@ -280,10 +280,10 @@ S278	371	372	27107	27206	P	isIsolatedCriticalPointAt_of_comp
 S279	372	376	27207	27301	P	localMilnorNumber_comp
 S280	377	378	27301	27376	P	varchenkoTheoremFor_of_AGV corollary35_fixed_origin_of_varchenkoTheoremFor
 S281	379	383	27377	27533	P	eventually_deriv_formula corollary35_fixed_origin_of_varchenkoTheoremFor
-S282	384	384	27533	27587	P	corollary35_fixed_origin_of_varchenkoTheoremFor
-S283	384	385	27588	27639	P	corollary35_fixed_origin_of_varchenkoTheoremFor
-S284	385	388	27640	27687	P	corollary35_fixed_origin_of_varchenkoTheoremFor
-S285	389	390	27687	27820	P	corollary35_fixed_origin_of_varchenkoTheoremFor
+S282	384	384	27533	27587	P	Paper.extract corollary35_fixed_origin_of_varchenkoTheoremFor
+S283	384	385	27588	27639	P	Paper.tangent corollary35_fixed_origin_of_varchenkoTheoremFor
+S284	385	388	27640	27687	P	Paper.tangent corollary35_fixed_origin_of_varchenkoTheoremFor
+S285	389	390	27687	27820	P	Paper.part_coeff Paper.part corollary35_fixed_origin_of_varchenkoTheoremFor
 S286	395	396	27898	27983	T	Germ.square_of_agv148
 S287	396	396	27984	28023	T	Germ.square_of_agv148
 S288	396	400	28024	28074	T	Germ.square_of_agv148
@@ -340,10 +340,10 @@ S338	471	471	32003	32120	T	graded_orbit_reduced
 S339	471	475	32121	32304	T	graded_orbit_reduced
 S340	475	475	32305	32363	T	graded_orbit_reduced
 S341	479	479	32391	32432	P	Orbit.preserves
-S342	479	479	32433	32529	P	Orbit.preserves
-S343	479	483	32530	32669	P	Orbit.preserves
-S344	483	483	32670	32723	P	Orbit.preserves
-S345	483	483	32724	32814	P	Orbit.preserves
+S342	479	479	32433	32529	P	Orbit.flowEquiv Orbit.reduced_coefficients
+S343	479	483	32530	32669	P	Orbit.reduced_coefficients
+S344	483	483	32670	32723	P	Orbit.reduced_coefficients
+S345	483	483	32724	32814	P	Orbit.scalar_vandermonde Orbit.reduced_coefficients
 S346	483	483	32815	32853	P	Orbit.preserves
 S347	483	483	32854	32904	T	Orbit.descends
 S348	485	485	32906	32953	P	abstract_orbit
@@ -363,22 +363,22 @@ S361	501	501	33946	34002	P	orbit_of_coordinate_nilpotence
 S362	501	501	34003	34098	P	orbit_of_coordinate_nilpotence
 S363	501	501	34099	34134	P	orbit_of_coordinate_nilpotence
 S364	501	501	34135	34178	P	orbit_of_coordinate_nilpotence
-S365	503	503	34180	34248	R	orbit_of_coordinate_nilpotence
-S366	503	503	34249	34398	R	orbit_of_coordinate_nilpotence
-S367	503	503	34399	34436	R	orbit_of_coordinate_nilpotence
-S368	503	503	34437	34520	R	orbit_of_coordinate_nilpotence
-S369	503	503	34521	34598	R	orbit_of_coordinate_nilpotence
-S370	503	503	34599	34640	R	orbit_of_coordinate_nilpotence
+S365	503	503	34180	34248	P	scaled_character
+S366	503	503	34249	34398	P	orbit_of_coordinate_nilpotence scaled_character
+S367	503	503	34399	34436	P	scaled_character extend_character
+S368	503	503	34437	34520	P	extend_character
+S369	503	503	34521	34598	P	extend_character poly_eq_of_eval_ne_zero
+S370	503	503	34599	34640	P	extend_character abstract_orbit
 S371	505	508	34642	34789	P	orbit_of_coordinate_nilpotence
 S372	509	513	34789	34927	P	orbit_of_coordinate_nilpotence
 S373	514	514	34927	34955	P	orbit_of_coordinate_nilpotence
 S374	514	514	34956	34998	P	orbit_of_coordinate_nilpotence
 S375	514	514	34999	35038	P	orbit_of_coordinate_nilpotence
-S376	516	516	35040	35110	P	graded_orbit
-S377	516	516	35111	35195	P	graded_orbit
-S378	516	516	35196	35265	P	graded_orbit
-S379	516	516	35266	35357	P	graded_orbit
-S380	516	516	35358	35410	P	graded_orbit
+S376	516	516	35040	35110	P	abstract_orbit
+S377	516	516	35111	35195	P	quotient_projections quotient_coordinate_powers
+S378	516	516	35196	35265	P	finite_graded_bound
+S379	516	516	35266	35357	P	quotient_coordinate_powers
+S380	516	516	35358	35410	P	abstract_orbit
 S381	518	518	35412	35479	P	abstract_orbit graded_orbit_reduced
 S382	518	518	35480	35530	P	abstract_orbit graded_orbit_reduced
 S383	522	522	35559	35604	T	omit_zero_equations
@@ -403,16 +403,16 @@ S401	548	548	36964	37005	P	Setup.quotient
 S402	548	548	37006	37047	P	Setup.quotient
 S403	548	548	37048	37081	P	Setup.quotient
 S404	548	551	37082	37208	P	Setup.quotient
-S405	554	554	37210	37228	P	Setup.quotient_reduced
-S406	554	554	37229	37330	P	Setup.quotient_reduced
-S407	554	554	37331	37433	P	nil_on_poly Setup.quotient_reduced
-S408	554	554	37434	37490	P	nil_on_poly Setup.quotient_reduced
-S409	554	554	37491	37568	P	Setup.quotient
-S410	554	557	37569	37665	P	Setup.quotient
-S411	558	558	37665	37723	P	Setup.quotient
-S412	558	562	37724	37808	P	Setup.quotient
-S413	562	562	37809	37848	P	Setup.quotient
-S414	562	562	37849	37939	P	Setup.orbit Setup.quotient_reduced
+S405	554	554	37210	37228	P	Setup.selected_orbit Setup.quotient_reduced
+S406	554	554	37229	37330	P	Setup.selected_orbit quotient_projections Setup.selected_constants
+S407	554	554	37331	37433	P	Setup.selected_orbit nil_on_poly Setup.quotient_reduced
+S408	554	554	37434	37490	P	Setup.selected_orbit
+S409	554	554	37491	37568	P	Setup.selected_orbit selected_equations
+S410	554	557	37569	37665	P	Setup.selected_orbit
+S411	558	558	37665	37723	P	Setup.selected_orbit selected_equations
+S412	558	562	37724	37808	P	Setup.selected_orbit selected_equations selected_double_quotient
+S413	562	562	37809	37848	P	Setup.selected_orbit Setup.quotient
+S414	562	562	37849	37939	P	Setup.selected_orbit abstract_orbit Setup.quotient_reduced
 S415	568	568	38033	38101	P	exists_clearing Germ.yau_rational_germ_of_agv148
 S416	568	568	38102	38146	P	exists_clearing Germ.yau_rational_germ_of_agv148
 S417	568	568	38147	38209	T	exists_poly_of_isWeightedHomogeneous
@@ -422,22 +422,22 @@ S420	570	570	38366	38497	P	graded_splitting noNegDer_transfer
 S421	570	570	38498	38570	P	graded_splitting noNegDer_transfer
 S422	570	570	38571	38633	T	empty_derivation
 S423	570	570	38634	38674	P	Setup.cubic
-S424	572	572	38676	38772	P	Setup.minimum_full
-S425	572	575	38773	38969	P	Setup.minimum_full
+S424	572	572	38676	38772	P	Setup.no_neg_derivation
+S425	572	575	38773	38969	P	Setup.no_neg_derivation Setup.minimum_full
 S426	576	576	38969	39043	P	Setup.no_neg_derivation
 S427	576	579	39044	39098	P	Setup.no_neg_derivation
 S428	580	580	39098	39162	P	Setup.no_neg_derivation
-S429	580	580	39163	39206	P	Setup.no_neg_derivation
+S429	580	580	39163	39206	P	Setup.positive_degree Setup.no_neg_derivation
 S430	580	580	39207	39241	P	Setup.no_neg_derivation
 S431	582	582	39243	39274	P	Setup.no_neg_derivation
 S432	582	582	39275	39305	P	Setup.no_neg_derivation
 S433	582	582	39306	39373	P	Setup.quotient_reduced
-S434	582	582	39374	39441	P	Setup.quotient_reduced
+S434	582	582	39374	39441	P	Setup.quotient_reduced Setup.selected_orbit
 S435	584	584	39443	39510	P	Setup.no_neg_derivation
 S436	584	584	39511	39600	P	Setup.no_neg_derivation
-S437	584	587	39601	39707	P	Setup.no_neg_derivation
+S437	584	587	39601	39707	P	Setup.no_neg_derivation Setup.gradient_origin
 S438	588	588	39707	39750	P	Germ.radical_of_agv148 Setup.no_neg_derivation
-S439	588	588	39751	39806	T	Germ.yau_rational_germ_of_agv148
+S439	588	588	39751	39806	T	Setup.no_neg_derivation Germ.yau_rational_germ_of_agv148
 S440	588	588	39807	39930	T	Germ.yau_rational_germ_of_agv148
 S441	592	592	39959	40060	T	Components.finite_decomposition
 S442	592	592	40061	40167	P	Components.part_apply
@@ -453,12 +453,12 @@ S451	600	600	40907	41002	T	Samuel.regular_parameters
 S452	600	600	41003	41235	P	Samuel.quotient_cm
 S453	603	603	41255	41351	P	Samuel.regular_parameters Germ.isolated_finite
 S454	603	603	41352	41378	T	isWeaklyRegular_of_finite_quotient
-S455	603	603	41379	41485	P	mem_of_algebraMap_mem
-S456	603	603	41486	41526	P	mem_of_algebraMap_mem
+S455	603	603	41379	41485	P	mem_of_algebraMap_mem homogeneous_localization_injective
+S456	603	603	41486	41526	P	mem_of_algebraMap_mem homogeneous_localization_injective
 S457	603	603	41527	41709	P	mem_of_algebraMap_mem
 S458	603	603	41710	41727	P	mem_of_algebraMap_mem
-S459	603	603	41728	41832	P	isWeaklyRegular_of_localization isWeaklyRegular_of_finite_quotient
-S460	603	603	41833	41880	P	isWeaklyRegular_of_localization isWeaklyRegular_of_finite_quotient
+S459	603	603	41728	41832	P	isWeaklyRegular_of_localization isWeaklyRegular_of_finite_quotient homogeneous_localization_injective
+S460	603	603	41833	41880	P	isWeaklyRegular_of_localization isWeaklyRegular_of_finite_quotient homogeneous_localization_injective
 S461	606	606	41902	41984	T	Samuel.parameter_multiplicity Samuel.cm_parameter
 S462	606	609	41985	42057	T	Samuel.parameter_multiplicity Samuel.cm_parameter
 S463	610	610	42057	42219	P	Samuel.Koszul.acyclic Samuel.Koszul.euler_parameter
@@ -481,16 +481,16 @@ S479	633	633	43609	43631	P	Paper.box_power
 S480	633	633	43632	43736	P	Paper.jet_surj
 S481	633	633	43737	43783	P	Paper.jet_surj
 S482	635	635	43785	43869	P	Paper.weighted_inj
-S483	635	635	43870	43929	P	Paper.weighted_inj
-S484	635	635	43930	43998	P	Paper.weighted_inj
-S485	635	638	43999	44104	P	Paper.weighted_inj
+S483	635	635	43870	43929	P	Paper.part Paper.part_coeff
+S484	635	635	43930	43998	P	Paper.part_coeff
+S485	635	638	43999	44104	P	Paper.extract Paper.weighted_inj
 S486	639	639	44104	44152	P	Paper.weighted_inj
 S487	639	639	44153	44178	P	Paper.weighted_inj
 S488	639	639	44179	44205	P	Paper.weighted_inj
 S489	639	639	44206	44265	P	local_milnor
 S490	639	639	44266	44319	P	local_milnor
-S491	642	642	44333	44447	T	Paper.weighted_inj
-S492	642	642	44448	44558	T	Paper.weighted_inj
+S491	642	642	44333	44447	T	Paper.extract Paper.weighted_inj
+S492	642	642	44448	44558	T	Paper.extract Paper.weighted_inj
 S493	646	648	44624	44809	D	Setup
 S494	651	651	44843	44935	T	syzygy
 S495	651	651	44936	44973	T	syzygy
@@ -518,17 +518,17 @@ S516	675	675	46435	46472	P	derivation_mem_maximalIdeal
 S517	679	679	46516	46552	T	Setup.full_lift Setup.lift_unique
 S518	679	683	46553	46731	T	Setup.full_lift Setup.lift_unique
 S519	684	684	46731	46820	T	nil_on_poly
-S520	688	688	46848	46937	P	Setup.full_lift
+S520	688	688	46848	46937	P	lift_of_deg Setup.full_lift
 S521	688	688	46938	46990	P	Setup.full_lift
-S522	688	688	46991	47072	P	Setup.full_lift
-S523	688	688	47073	47128	P	Setup.full_lift
-S524	688	688	47129	47214	P	Setup.origin_coefficients derivation_mem_maximalIdeal
-S525	688	688	47215	47239	P	Setup.origin_coefficients derivation_mem_maximalIdeal
-S526	690	690	47241	47319	P	Setup.full_lift
-S527	690	690	47320	47377	P	Setup.full_lift
-S528	690	690	47378	47436	P	Setup.full_lift
-S529	690	690	47437	47487	P	Setup.full_lift
-S530	690	690	47488	47554	P	Setup.full_lift
+S522	688	688	46991	47072	P	lift_of_deg Setup.full_lift
+S523	688	688	47073	47128	P	lift_of_deg Setup.full_lift
+S524	688	688	47129	47214	P	Setup.local_at_origin derivation_mem_maximalIdeal Setup.origin_coefficients
+S525	688	688	47215	47239	P	Setup.local_at_origin derivation_mem_maximalIdeal Setup.origin_coefficients
+S526	690	690	47241	47319	P	lift_of_deg Setup.full_lift
+S527	690	690	47320	47377	P	lift_of_deg Setup.full_lift
+S528	690	690	47378	47436	P	lift_of_deg Setup.full_lift
+S529	690	690	47437	47487	P	lift_of_deg Setup.full_lift
+S530	690	690	47488	47554	P	lift_of_deg Setup.full_lift
 S531	690	690	47555	47604	P	Setup.lift_unique
 S532	692	692	47606	47708	P	nil_on_poly
 S533	692	692	47709	47732	P	nil_on_poly

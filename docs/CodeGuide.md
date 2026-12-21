@@ -26,9 +26,9 @@ For the rationally graded analytic theorem start with the first row. See
 
 The [ordinary jet proof](../RequestProject/Yau/Appendix/OrdinaryJets.lean)
 also proves contraction for finitely generated weighted homogeneous ideals
-without a finite length hypothesis. The [nilradical proof](../RequestProject/Yau/Sec4_Proof/Nilradical.lean)
-uses the polynomial exponential and Vandermonde interpolation in each
-prime quotient. See also the [manuscript proof index](ManuscriptProofMap.md).
+without a finite length hypothesis. The [nilradical proof](../RequestProject/Yau/Sec4_Proof/Descent.lean)
+uses the polynomial exponential and scalar Vandermonde interpolation in the
+reduction itself. See also the [manuscript proof index](ManuscriptProofMap.md).
 
 ## How to read the directory
 
@@ -109,7 +109,7 @@ The first six files below implement weight-preserving substitutions and the remo
 | [Sec2_Splitting/HalfBlock.lean](../RequestProject/Yau/Sec2_Splitting/HalfBlock.lean) | Proves invertibility and simultaneous completion of the square, then removes all variables of weight d/2 by a graded retraction. |
 | [Appendix/LocalFacts.lean](../RequestProject/Yau/Appendix/LocalFacts.lean) | Compares length and complex dimension by induction on finite length and computes dimension and depth at the polynomial origin. |
 | [Sec2_Splitting/Splitting.lean](../RequestProject/Yau/Sec2_Splitting/Splitting.lean) | Packages the removal of a quadratic variable or a pair of variables together with the resulting Milnor-algebra comparison. Section 4 applies these steps repeatedly by induction. |
-| [Sec2_Splitting/Minimum.lean](../RequestProject/Yau/Sec2_Splitting/Minimum.lean) | Implements the least-degree choice in Proposition 2.4. Starting from a nonzero negative-degree derivation, it selects one satisfying the extra vanishing condition needed for the orbit argument. |
+| [Sec2_Splitting/Minimum.lean](../RequestProject/Yau/Sec2_Splitting/Minimum.lean) | Defines the potential space and proves its stability. The main proof uses the least positive degree in `Setup.minimum_full` in Potential.lean. |
 
 ## Section 3: the Hessian, square deformation, and radical theorem
 

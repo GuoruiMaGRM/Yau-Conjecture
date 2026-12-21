@@ -324,8 +324,14 @@ run_cmd do
   let (_, s) := ((Lean.CollectAxioms.collect ``Yau.Germ.yau_rational_germ_of_agv148).run env).run {}
   for t in #[``Yau.Samuel.hilbert_samuel_associativity, ``Yau.Samuel.parameter_multiplicity,
              ``Yau.Block.radical_large, ``Yau.LinearSystem.quotient, ``Yau.Block.det_base,
+             ``Yau.homogeneous_localization_injective, ``Yau.Setup.minimum_full, ``Yau.Setup.full_lift, ``Yau.Setup.potential_bijection,
+             ``Yau.derivation_mem_maximalIdeal, ``Yau.Setup.quotient_reduced,
+             ``Yau.Setup.selected_orbit, ``Yau.selected_double_quotient, ``Yau.selected_equations, ``Yau.abstract_orbit,
+             ``Yau.quotient_coordinate_powers, ``Yau.finite_graded_bound, ``Yau.scaled_character, ``Yau.extend_character,
+             ``Yau.Orbit.descends, ``Yau.Orbit.flowEquiv, ``Yau.Orbit.scalar_vandermonde, ``Yau.Orbit.preserves,
+             ``Yau.Paper.extract, ``Yau.Paper.tangent,
              ``Yau.Half.det_ne, ``Yau.Half.removal,
-             ``Yau.Joint.versality, ``Yau.Joint.correction, ``Yau.eventually_deriv_formula,
+             ``Yau.exists_monomialBasis_first, ``Yau.constant_in_basis, ``Yau.Joint.versality, ``Yau.Joint.correction, ``Yau.eventually_deriv_formula,
              ``Yau.Paper.lemmaA1, ``Yau.Paper.weighted_inj,
              ``Yau.Samuel.Koszul.positive, ``Yau.Samuel.Koszul.euler_parameter, ``Yau.Pencil.nonsingular_part,
              ``Yau.AnalyticZero.isolated_radical, ``Yau.Germ.geometric_family, ``Yau.Germ.isolated_finite,
@@ -487,3 +493,27 @@ run_cmd do
 #check Yau.Block.expand
 #check Yau.Block.splitVars
 #check Yau.omit_zero_equations
+#check Yau.Setup.local_at_origin
+#check Yau.Setup.gradient_origin
+#check Yau.Setup.positive_degree
+#check Yau.Setup.selected_orbit
+#check Yau.selected_double_quotient
+#check Yau.quotient_projections
+#check Yau.quotient_coordinate_powers
+#check Yau.finite_graded_bound
+#check Yau.scaled_character
+#check Yau.Orbit.reduced_coefficients
+#check Yau.Orbit.scalar_vandermonde
+#check Yau.Paper.part
+#check Yau.Paper.part_coeff
+#check Yau.Paper.extract
+#check Yau.Paper.tangent
+#check Yau.extend_character
+#check Yau.selected_equations
+#check Yau.Setup.selected_constants
+#check Yau.Setup.same_potential
+#check Yau.lift_of_deg
+#check Yau.polyDer_inV
+#check Yau.poly_eq_of_eval_ne_zero
+#check Yau.exists_monomialBasis_first
+#check Yau.homogeneous_localization_injective

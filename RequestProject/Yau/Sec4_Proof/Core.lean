@@ -1,3 +1,4 @@
+import RequestProject.Yau.Sec2_Splitting.Potential
 import RequestProject.Yau.Sec3_Radical.Radical
 
 /-! # The core proof after removal of quadratic variables -/
@@ -20,19 +21,10 @@ theorem Setup.no_neg_derivation (H : Setup w d f) (hV : SquareDeformationPropert
   have hs : 0 < s := by omega
   have hks : k = -(s : ℤ) := by omega
   rw [hks] at hδ
-  obtain ⟨h, hh, hlift⟩ := lift_of_deg δ hδ
-  have hJ : ∀ p ∈ jacobianIdeal f, polyDer h p ∈ jacobianIdeal f := by
-    intro p hp
-    rw [← Ideal.Quotient.eq_zero_iff_mem, hlift, Ideal.Quotient.eq_zero_iff_mem.mpr hp,
-      map_zero]
-  have hne : h ≠ 0 := by
+  obtain ⟨s',hs',h',hh',hJ',hg,h2',hzer,_⟩ := H.minimum_full hs δ hδ hδ0
+  have hne' : h' ≠ 0 := by
     rintro rfl
-    apply hδ0
-    ext a
-    obtain ⟨p, rfl⟩ := Ideal.Quotient.mk_surjective a
-    rw [← hlift]
-    simp [polyDer_apply]
-  obtain ⟨s', hs', h', hh', hne', hJ', h2'⟩ := H.minimum hs hh hJ hne
+    exact hg (by simp [polyDer_apply])
   obtain ⟨j0, hj0⟩ : ∃ j, h' j ≠ 0 := by
     by_contra hc; push_neg at hc; exact hne' (funext hc)
   obtain ⟨k0, hk0mem, hk0min⟩ := Finset.exists_min_image
@@ -41,13 +33,21 @@ theorem Setup.no_neg_derivation (H : Setup w d f) (hV : SquareDeformationPropert
   have hk0s : s' ≤ w k0 := by
     by_contra hc; exact hk0mem ((hh' k0).2 (by omega))
   set r := w k0 - s'
+  have hpos : 0 < r := H.positive_degree (hh' k0).1 (hzer k0) hk0mem
+  have hlt : r < w k0 := by omega
   have hr : ∀ j, w j ≤ r → h' j = 0 := by
     intro j hj
     by_contra hc
     have := hk0min j hc
     omega
-  obtain ⟨hIr, hI2⟩ := H.quotient hh' hJ' h2' r hr
-  have hrad := H.orbit hs' hh' _ hIr hI2 k0
-  exact hk0mem (H.radical hV r (h' k0) (hh' k0).1 hrad)
-
+  obtain ⟨_,hred⟩ := H.quotient_reduced hs' hh' hJ' h2' r hr
+  have he := hred (X k0)
+  rw [mkDerivation_X,Ideal.Quotient.eq_zero_iff_mem] at he
+  obtain ⟨N,hN⟩ := he
+  have hn : 0 < N := by
+    by_contra! hz
+    rw [show N = 0 by omega,pow_zero] at hN
+    have h := eval_eq_zero_of_mem_partialIdeal (x := 0) (fun i _ => H.gradient_origin i) hN
+    exact one_ne_zero ((map_one _).symm.trans h)
+  exact hk0mem (H.radical hV r (h' k0) (hh' k0).1 ⟨N,hN⟩)
 end Yau

@@ -1,3 +1,4 @@
+import RequestProject.Yau.Appendix.Maximal
 import RequestProject.Yau.Appendix.AnalyticYau
 
 /-!
@@ -71,37 +72,6 @@ theorem convModuliIdeal_eq {w : Fin n → ℕ} {d : ℕ} {f : Poly n}
   rw [moduliIdeal_eq_jacobianIdeal hf hd]
 
 /-! ### Lemma B.2 -/
-
-/-- Lemma B.2: every derivation of a finite-dimensional local `ℂ`-algebra preserves its maximal ideal. -/
-theorem derivation_mem_maximalIdeal {B : Type*} [CommRing B] [Algebra ℂ B] [IsLocalRing B]
-    [Module.Finite ℂ B] (D : Derivation ℂ B B) {a : B} (ha : a ∈ IsLocalRing.maximalIdeal B) :
-    D a ∈ IsLocalRing.maximalIdeal B := by
-  haveI : IsArtinianRing B := IsArtinianRing.of_finite ℂ B
-  have hnil : IsNilpotent a := by
-    obtain ⟨k, hk⟩ := IsArtinianRing.isNilpotent_jacobson_bot (R := B)
-    refine ⟨k, ?_⟩
-    have : a ∈ (⊥ : Ideal B).jacobson := by
-      rwa [IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top]
-    have := Ideal.pow_mem_pow this k
-    rw [hk] at this
-    simpa using this
-  classical
-  have hex : ∃ N, a ^ N = 0 := hnil
-  set N := Nat.find hex
-  have hNa : a ^ N = 0 := Nat.find_spec hex
-  by_contra hD
-  have hu : IsUnit (D a) := by
-    by_contra h; exact hD ((IsLocalRing.mem_maximalIdeal _).mpr h)
-  have hN0 : N ≠ 0 := by
-    intro h; rw [h, pow_zero] at hNa; exact one_ne_zero hNa
-  have h1 : D (a ^ N) = 0 := by rw [hNa, map_zero]
-  rw [Derivation.leibniz_pow, nsmul_eq_mul, smul_eq_mul] at h1
-  have hNu : IsUnit ((N : B)) := by
-    have : ((N : B)) = algebraMap ℂ B (N : ℂ) := by simp
-    rw [this]; exact (IsUnit.mk0 _ (by exact_mod_cast hN0)).map _
-  have : a ^ (N - 1) = 0 :=
-    (hNu.mul hu).mul_left_eq_zero.mp (by rw [← h1]; ring)
-  exact Nat.find_min hex (Nat.sub_lt (Nat.pos_of_ne_zero hN0) one_pos) this
 
 /-! ### Weighted homogeneous power series are polynomials -/
 

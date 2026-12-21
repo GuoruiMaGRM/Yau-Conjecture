@@ -58,7 +58,7 @@ theorem selected_equations {m : ℕ} (w : Fin n → ℕ) (f : Poly n) (r : ℕ)
     rintro _ ⟨i,rfl⟩
     by_cases hi : w i ≤ r
     · apply Ideal.subset_span
-      exact ⟨L.symm ⟨i,hi⟩,by rw [L.apply_symm_apply]⟩
+      exact ⟨L.symm ⟨i,hi⟩,congrArg (fun x : {k // w k ≤ r} => q x.val) (L.apply_symm_apply ⟨i,hi⟩)⟩
     · have hz : q i = 0 := Ideal.Quotient.eq_zero_iff_mem.mpr (mem_partialIdeal (lt_of_not_ge hi))
       rw [hz]
       exact Ideal.zero_mem _

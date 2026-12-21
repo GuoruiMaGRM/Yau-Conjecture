@@ -197,27 +197,68 @@ lemma mem_of_forall_weightedHomogeneousComponent_mem (I : Ideal (Poly n)) (b : P
     finsum_eq_sum _ (weightedHomogeneousComponent_finsupp b)]
   exact Ideal.sum_mem _ fun c _ => h c
 
-/-- A homogeneous polynomial in `Iℂ[x]_𝔪` already belongs to the homogeneous ideal `I`, for positive weights. -/
+/-- JDG 603. For an arbitrary nonzero class take its first nonzero
+component modulo the homogeneous ideal. Multiplication by a denominator
+acts on this component by its nonzero constant coefficient. -/
 lemma mem_of_algebraMap_mem (hw : ∀ i, 0 < w i) (l : List (Poly n))
-    (hl : ∀ r ∈ l, ∃ e, r.IsWeightedHomogeneous w e) {b : Poly n} {c : ℕ}
-    (hb : b.IsWeightedHomogeneous w c)
+    (hl : ∀ r ∈ l, ∃ e, r.IsWeightedHomogeneous w e) {b : Poly n}
     (h : algebraMap (Poly n) (LocalPoly n) b ∈
       (Ideal.ofList l).map (algebraMap (Poly n) (LocalPoly n))) :
     b ∈ Ideal.ofList l := by
+  classical
   rw [IsLocalization.algebraMap_mem_map_algebraMap_iff (originIdeal n).primeCompl] at h
   obtain ⟨s, hs, hsb⟩ := h
-  have h1 := weightedHomogeneousComponent_mem_ofList l hl hsb c
-  rw [weightedHomogeneousComponent_mul_of_right _ _ c c hb, if_pos le_rfl, Nat.sub_self,
-    weightedHomogeneousComponent_zero _ (fun i => (hw i).ne')] at h1
   have hs0 : coeff 0 s ≠ 0 := by
     intro h0
     apply hs
     simp [originIdeal, ← constantCoeff_eq] at h0 ⊢
     exact h0
-  have : b = C (coeff 0 s)⁻¹ * (C (coeff 0 s) * b) := by
-    rw [← mul_assoc, ← C_mul, inv_mul_cancel₀ hs0, C_1, one_mul]
-  rw [this]
-  exact Ideal.mul_mem_left _ _ h1
+  by_contra hb
+  have hex : ∃ e, weightedHomogeneousComponent w e b ∉ Ideal.ofList l := by
+    by_contra! hn
+    exact hb (mem_of_forall_weightedHomogeneousComponent_mem _ b hn)
+  let c := Nat.find hex
+  have hn : weightedHomogeneousComponent w c b ∉ Ideal.ofList l := Nat.find_spec hex
+  have hc : c ∈ (weightedHomogeneousComponent_finsupp (w := w) b).toFinset := by
+    apply (weightedHomogeneousComponent_finsupp (w := w) b).mem_toFinset.mpr
+    change weightedHomogeneousComponent w c b ≠ 0
+    intro he
+    exact hn (by rw [he]; exact Ideal.zero_mem _)
+  let π := Ideal.Quotient.mk (Ideal.ofList l)
+  have hz : π (weightedHomogeneousComponent w c (s * b)) = 0 :=
+    Ideal.Quotient.eq_zero_iff_mem.mpr (weightedHomogeneousComponent_mem_ofList l hl hsb c)
+  rw [← sum_weightedHomogeneousComponent w b,
+    finsum_eq_sum _ (weightedHomogeneousComponent_finsupp b), Finset.mul_sum,
+    map_sum, map_sum, Finset.sum_eq_single_of_mem c hc] at hz
+  · rw [weightedHomogeneousComponent_mul_of_right _ _ c c
+        (weightedHomogeneousComponent_isWeightedHomogeneous _ _),
+        if_pos le_rfl,Nat.sub_self,weightedHomogeneousComponent_zero _ (fun i => (hw i).ne')] at hz
+    have hm := Ideal.Quotient.eq_zero_iff_mem.mp hz
+    apply hn
+    have he := Ideal.mul_mem_left _ (C (coeff 0 s)⁻¹) hm
+    rwa [← mul_assoc,← C_mul,inv_mul_cancel₀ hs0,C_1,one_mul] at he
+  · intro e _ he
+    rw [weightedHomogeneousComponent_mul_of_right _ _ e c
+      (weightedHomogeneousComponent_isWeightedHomogeneous _ _)]
+    split_ifs with hle
+    · have hm : weightedHomogeneousComponent w e b ∈ Ideal.ofList l := by
+        by_contra hne
+        exact Nat.find_min hex (show e < c by omega) hne
+      exact Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mul_mem_left _ _ hm)
+    · exact map_zero π
+
+/-- The canonical map from the whole quotient to its localization is injective. -/
+lemma homogeneous_localization_injective (hw : ∀ i, 0 < w i) (l : List (Poly n))
+    (hl : ∀ r ∈ l, ∃ e, r.IsWeightedHomogeneous w e) :
+    let φ := algebraMap (Poly n) (LocalPoly n)
+    Function.Injective (Ideal.quotientMap (I := Ideal.ofList l)
+      ((Ideal.ofList l).map φ) φ Ideal.le_comap_map) := by
+  intro φ
+  apply (injective_iff_map_eq_zero _).mpr
+  intro x hx
+  obtain ⟨b,rfl⟩ := Ideal.Quotient.mk_surjective x
+  rw [Ideal.quotientMap_mk,Ideal.Quotient.eq_zero_iff_mem] at hx
+  exact Ideal.Quotient.eq_zero_iff_mem.mpr (mem_of_algebraMap_mem hw l hl hx)
 
 /-- A homogeneous sequence regular in `ℂ[x]_𝔪` is regular in `ℂ[x]`. -/
 lemma isWeaklyRegular_of_localization (hw : ∀ i, 0 < w i) (gs : List (Poly n))
@@ -228,18 +269,18 @@ lemma isWeaklyRegular_of_localization (hw : ∀ i, 0 < w i) (gs : List (Poly n))
   intro i hi b hb
   have hl : ∀ r ∈ gs.take i, ∃ e, r.IsWeightedHomogeneous w e :=
     fun r hr => hgs r (List.mem_of_mem_take hr)
-  obtain ⟨e, he⟩ := hgs gs[i] (List.getElem_mem _)
-  refine mem_of_forall_weightedHomogeneousComponent_mem (w := w) _ b fun c => ?_
-  have h1 : gs[i] * weightedHomogeneousComponent w c b ∈ Ideal.ofList (gs.take i) := by
-    have := weightedHomogeneousComponent_mem_ofList _ hl (mul_comm gs[i] b ▸ hb) (c + e)
-    rw [weightedHomogeneousComponent_mul_of_right _ _ e _ he, if_pos (Nat.le_add_left _ _),
-      Nat.add_sub_cancel] at this
-    rwa [mul_comm]
-  have h2 := h i (by simpa using hi) (algebraMap (Poly n) (LocalPoly n)
-    (weightedHomogeneousComponent w c b))
-  rw [List.getElem_map, ← List.map_take, ofList_map, ← map_mul] at h2
-  exact mem_of_algebraMap_mem hw _ hl (weightedHomogeneousComponent_isWeightedHomogeneous _ _)
-    (h2 (Ideal.mem_map_of_mem _ h1))
+  let φ := algebraMap (Poly n) (LocalPoly n)
+  have h2 := h i (by simpa using hi) (φ b)
+  rw [List.getElem_map, ← List.map_take, ofList_map] at h2
+  have hm : φ b ∈ (Ideal.ofList (gs.take i)).map φ := by
+    apply h2
+    change φ gs[i] * φ b ∈ _
+    rw [← map_mul]
+    exact Ideal.mem_map_of_mem _ hb
+  apply Ideal.Quotient.eq_zero_iff_mem.mp
+  apply homogeneous_localization_injective hw _ hl
+  rw [map_zero,Ideal.quotientMap_mk]
+  exact Ideal.Quotient.eq_zero_iff_mem.mpr hm
 
 end Homogeneous
 

@@ -324,7 +324,7 @@ run_cmd do
   let (_, s) := ((Lean.CollectAxioms.collect ``Yau.Germ.yau_rational_germ_of_agv148).run env).run {}
   for t in #[``Yau.Samuel.hilbert_samuel_associativity, ``Yau.Samuel.parameter_multiplicity,
              ``Yau.Block.radical_large, ``Yau.LinearSystem.quotient, ``Yau.Block.det_base,
-             ``Yau.Setup.minimum_full, ``Yau.Setup.full_lift, ``Yau.Setup.potential_bijection,
+             ``Yau.homogeneous_localization_injective, ``Yau.Setup.minimum_full, ``Yau.Setup.full_lift, ``Yau.Setup.potential_bijection,
              ``Yau.derivation_mem_maximalIdeal, ``Yau.Setup.quotient_reduced,
              ``Yau.Setup.selected_orbit, ``Yau.selected_double_quotient, ``Yau.selected_equations, ``Yau.abstract_orbit,
              ``Yau.quotient_coordinate_powers, ``Yau.finite_graded_bound, ``Yau.scaled_character, ``Yau.extend_character,
@@ -516,3 +516,4 @@ run_cmd do
 #check Yau.polyDer_inV
 #check Yau.poly_eq_of_eval_ne_zero
 #check Yau.exists_monomialBasis_first
+#check Yau.homogeneous_localization_injective

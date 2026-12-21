@@ -252,7 +252,6 @@ theorem corollary35_fixed_origin_of_varchenkoTheoremFor (hV : VarchenkoTheoremFo
       (∀ x : Fin n → ℂ, (∀ i, eval x (pderiv i (f + C t * q)) = 0) ↔ x = 0) ∧
         eval 0 (f + C t * q) = 0 ∧ milnorNumber (f + C t * q) = milnorNumber f) :
     q ∈ jacobianIdeal f := by
-  have hiso := isIsolatedSingularity_of_hasIsolatedCriticalPoint hw hf hcrit
   obtain ⟨μ, β, hβ, _hμ, _hfirst⟩ := exists_monomialBasis_first hw hf hcrit
   have hz : ∀ t : ℂ, ∀ y : Fin n → ℂ,
       (∀ i, eval y (pderiv i (f + C t * q)) = 0) → y = 0 := by

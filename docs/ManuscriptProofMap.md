@@ -49,7 +49,7 @@ not assert that every intermediate assertion has its own proof term.
 | 572–581 | Choose a derivation and a moved coordinate | `Setup.minimum_full`, `Setup.no_neg_derivation` |
 | 582–589 | Reduced quotient and contradiction | `Setup.quotient_reduced`, `Setup.radical`, `Setup.no_neg_derivation` |
 | 592 | Decompose derivations | `Components.finite_decomposition` |
-| 598–603 | Local lengths, depth, regularity | `Samuel.length_finrank`, `Samuel.local_poly`, `AnalyticDivision.dimension`, `Samuel.regular_parameters`, `Samuel.quotient_cm`, `mem_of_algebraMap_mem`, `isWeaklyRegular_of_finite_quotient`. |
+| 598–603 | Local lengths, depth, regularity | `Samuel.length_finrank`, `Samuel.local_poly`, `AnalyticDivision.dimension`, `Samuel.regular_parameters`, `Samuel.quotient_cm`, `mem_of_algebraMap_mem`, `homogeneous_localization_injective`, `isWeaklyRegular_of_finite_quotient`. |
 | 604–610 | Length and multiplicity | `Samuel.Koszul.acyclic`, `Samuel.Koszul.H0`, `Samuel.Koszul.positive`, `Samuel.parameter_multiplicity`. The Euler formula is for regular systems. |
 | 611–617 | Associativity | `Samuel.hilbert_samuel_associativity`, `Samuel.cm_parameter`. The local weight is the length over the localization at the prime. |
 | 626–632 | Scaling a critical point | `critical_eq_zero_of_isolated`, `radical_jacobianIdeal_eq_idealOfVars` |

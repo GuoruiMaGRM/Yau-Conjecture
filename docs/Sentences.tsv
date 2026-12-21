@@ -453,12 +453,12 @@ S451	600	600	40907	41002	T	Samuel.regular_parameters
 S452	600	600	41003	41235	P	Samuel.quotient_cm
 S453	603	603	41255	41351	P	Samuel.regular_parameters Germ.isolated_finite
 S454	603	603	41352	41378	T	isWeaklyRegular_of_finite_quotient
-S455	603	603	41379	41485	P	mem_of_algebraMap_mem
-S456	603	603	41486	41526	P	mem_of_algebraMap_mem
+S455	603	603	41379	41485	P	mem_of_algebraMap_mem homogeneous_localization_injective
+S456	603	603	41486	41526	P	mem_of_algebraMap_mem homogeneous_localization_injective
 S457	603	603	41527	41709	P	mem_of_algebraMap_mem
 S458	603	603	41710	41727	P	mem_of_algebraMap_mem
-S459	603	603	41728	41832	P	isWeaklyRegular_of_localization isWeaklyRegular_of_finite_quotient
-S460	603	603	41833	41880	P	isWeaklyRegular_of_localization isWeaklyRegular_of_finite_quotient
+S459	603	603	41728	41832	P	isWeaklyRegular_of_localization isWeaklyRegular_of_finite_quotient homogeneous_localization_injective
+S460	603	603	41833	41880	P	isWeaklyRegular_of_localization isWeaklyRegular_of_finite_quotient homogeneous_localization_injective
 S461	606	606	41902	41984	T	Samuel.parameter_multiplicity Samuel.cm_parameter
 S462	606	609	41985	42057	T	Samuel.parameter_multiplicity Samuel.cm_parameter
 S463	610	610	42057	42219	P	Samuel.Koszul.acyclic Samuel.Koszul.euler_parameter

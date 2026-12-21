@@ -157,7 +157,8 @@ same implication to the joint radical statement above.
 * Lemma 4.1 uses a graded algebra with homogeneous generators. The conclusion
   says that the image of every derivative in the reduced quotient is zero.
   The proof derives the needed vanishing condition from finite dimensionality.
-  The main proof may use specialized polynomial versions of auxiliary results.
+  The main proof descends to the selected quotient and uses `abstract_orbit`
+  with its homogeneous projections. See [proof details](SemanticAudit.md).
 
 The audit concerns the stated implications. It does not certify a line-by-line
 translation of the manuscript or the identification of the textbook's

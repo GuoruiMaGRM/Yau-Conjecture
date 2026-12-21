@@ -1,3 +1,4 @@
+import RequestProject.Yau.Appendix.Maximal
 import RequestProject.Yau.Sec4_Proof.AbstractOrbit
 open MvPolynomial
 noncomputable section
@@ -61,6 +62,31 @@ theorem selected_equations {m : ℕ} (w : Fin n → ℕ) (f : Poly n) (r : ℕ)
     · have hz : q i = 0 := Ideal.Quotient.eq_zero_iff_mem.mpr (mem_partialIdeal (lt_of_not_ge hi))
       rw [hz]
       exact Ideal.zero_mem _
+
+/-- JDG 554. The zero component of the selected quotient consists of
+the scalars, with unique scalar representative, also for an empty index set. -/
+theorem Setup.selected_constants (H : Setup w d f) (r : ℕ) :
+    let R := Poly n ⧸ partialIdeal w f r
+    let π := Ideal.Quotient.mkₐ ℂ (partialIdeal w f r)
+    ∀ pr : ℕ → R →ₗ[ℂ] R,
+      (∀ e p, π (weightedHomogeneousComponent w e p) = pr e (π p)) →
+      ∀ x : R, pr 0 x = x ↔ ∃! c : ℂ, π (C c) = x := by
+  intro R π pr hpr x
+  have hk : partialIdeal w f r ≤ RingHom.ker (eval (0 : Fin n → ℂ)) := by
+    apply Ideal.span_le.mpr
+    rintro _ ⟨i,_,rfl⟩
+    exact H.gradient_origin i
+  constructor
+  · intro hx
+    obtain ⟨p,rfl⟩ := (Ideal.Quotient.mkₐ_surjective ℂ (partialIdeal w f r)) x
+    rw [← hpr,weightedHomogeneousComponent_zero _ (fun j => (H.pos j).ne')] at hx
+    refine ⟨coeff 0 p,hx,fun c hc => ?_⟩
+    have hm : C c - C (coeff 0 p) ∈ partialIdeal w f r :=
+      Ideal.Quotient.eq.mp (hc.trans hx.symm)
+    have hz : eval 0 (C c - C (coeff 0 p) : Poly n) = 0 := hk hm
+    simpa [sub_eq_zero] using hz
+  · rintro ⟨c,rfl,_⟩
+    rw [← hpr,(isWeightedHomogeneous_C w c).weightedHomogeneousComponent_same]
 
 /-- The derivation descends to S/I, is locally nilpotent there, and the
 abstract orbit lemma makes every derivative zero in the reduction. -/

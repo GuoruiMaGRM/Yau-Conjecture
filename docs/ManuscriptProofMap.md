@@ -28,23 +28,23 @@ not assert that every intermediate assertion has its own proof term.
 | 310–311 | Gradient and constancy for each parameter | `Germ.analytic_pert`, `Germ.analytic_family`, `Germ.geometric_family`. |
 | 312–313 | Relative radical, critical set and value | `Germ.Parameter.relative_radical`, `Germ.geometric_zero_section`, `Germ.geometric_family` |
 | 327–339 | One variable | `agvTheorem148_one_variable`, `lemma34_of_agv148`. The one-variable stratum statement is proved separately. |
-| 340–356 | Monomial basis and parameter weights | `exists_monomialBasis`, `miniversalDeformation`, `AGVTheorem148For`. The sign condition is encoded by comparison of the two degrees. |
+| 340–356 | Monomial basis and parameter weights | `exists_monomialBasis_first`, `miniversalDeformation`, `AGVTheorem148For`. The sign condition is encoded by comparison of the two degrees. |
 | 357–363 | Constant Milnor number stratum | External input in dimension at least two, `AGVTheorem148For` |
 | 364–370 | Right equivalence | `Joint.powers`, `Joint.factor`, `Joint.correction`, `Joint.versality`. These produce a jointly analytic family fixing the central slice. |
 | 371–378 | Transport the critical point and local Milnor number | `isIsolatedCriticalPointAt_of_comp`, `localMilnorNumber_comp`, `corollary35_fixed_origin_of_varchenkoTheoremFor` |
-| 379–391 | First derivative and weight component | `eventually_deriv_formula`, `corollary35_fixed_origin_of_varchenkoTheoremFor`, `lemma34_of_agv148`. Differentiate the joint identity and project to weight e. |
+| 379–391 | First derivative and weight component | `eventually_deriv_formula`, `Paper.tangent`, `Paper.extract`, `corollary35_fixed_origin_of_varchenkoTheoremFor`, `lemma34_of_agv148`. Differentiate the joint identity and project to weight e. |
 | 403–411 | Split indices at the weight of a | `Germ.square_of_agv148`. The set-indexed family allows empty blocks. |
 | 412–420 | Transfer the radical relation and apply the two lemmas | `Germ.square_of_agv148` |
 | 438–444 | Small-weight contradiction | `Setup.square`, `Setup.radical` |
 | 445–456 | Large weights, Hessian and radical | `Setup.hessY_det_ne_zero`, `Block.radical_large`, `LinearSystem.quotient`, `Setup.radical` |
 | 460–467 | Polynomial exponential and common zeros | `iterate_leibniz`, `Orbit.exponential`, `orbit_coeff` |
-| 478–484 | Nilradical and reduction | `Orbit.preserves`, `Orbit.descends`, `graded_orbit_reduced` |
+| 478–484 | Nilradical and reduction | `Orbit.flowEquiv`, `Orbit.scalar_vandermonde`, `Orbit.reduced_coefficients`, `Orbit.preserves`, `Orbit.descends`, `graded_orbit_reduced` |
 | 485–490 | Nonconstant orbit | `abstract_orbit`, `orbit_of_coordinate_nilpotence` |
 | 491–502 | Rescaling and first nonzero limiting coordinate | `orbit_of_coordinate_nilpotence` |
-| 503–519 | Vanishing of the rescaled equations | `orbit_of_coordinate_nilpotence`, `graded_orbit` |
+| 503–519 | Vanishing of the rescaled equations | `scaled_character`, `extend_character`, `orbit_of_coordinate_nilpotence`, `finite_graded_bound`, `quotient_coordinate_powers` |
 | 531–543 | Stability of the selected ideal and the first derivative | `Setup.quotient_reduced` and its polynomial lemmas |
 | 544–553 | Second derivative | `Setup.quotient_reduced` |
-| 554–563 | Apply the orbit argument | `Setup.quotient_reduced`, `Setup.orbit`. The specialized polynomial argument suffices. |
+| 554–563 | Apply the orbit argument | `Setup.selected_constants`, `selected_equations`, `selected_double_quotient`, `Setup.selected_orbit`, `abstract_orbit`. |
 | 567–571 | Clear denominators, split variables | `Germ.yau_rational_germ_of_agv148`, `graded_splitting` |
 | 572–581 | Choose a derivation and a moved coordinate | `Setup.minimum_full`, `Setup.no_neg_derivation` |
 | 582–589 | Reduced quotient and contradiction | `Setup.quotient_reduced`, `Setup.radical`, `Setup.no_neg_derivation` |
@@ -54,12 +54,12 @@ not assert that every intermediate assertion has its own proof term.
 | 611–617 | Associativity | `Samuel.hilbert_samuel_associativity`, `Samuel.cm_parameter`. The local weight is the length over the localization at the prime. |
 | 626–632 | Scaling a critical point | `critical_eq_zero_of_isolated`, `radical_jacobianIdeal_eq_idealOfVars` |
 | 633–634 | Polynomial representatives | `Paper.box_power`, `Paper.jet_surj`. The ordinary jet is compared to a rectangular truncation by `Paper.jet_surj` using `mem_of_coeff_box`. |
-| 635–640 | Injectivity and comparison | `Paper.weighted_inj`, `Paper.lemmaA1`, `Paper.analyticEquiv_mk` |
+| 635–640 | Injectivity and comparison | `Paper.part_coeff`, `Paper.extract`, `Paper.weighted_inj`, `Paper.lemmaA1`, `Paper.analyticEquiv_mk` |
 | 642–649 | Extension to homogeneous generators | `Paper.weighted_inj` allows arbitrary finite families of homogeneous generators and requires no finite-colength assumption. |
 | 654–660 | Degree bound on relations | `syzygy` |
 | 661–662 | Uniqueness | `syzygy_unique` |
 | 668–676 | Maximal ideal preserved by derivations | `derivation_mem_maximalIdeal` |
-| 687–691 | Lift and intertwining | `Setup.full_lift` |
+| 687–691 | Lift and intertwining | `lift_of_deg`, `Setup.local_at_origin`, `Setup.origin_coefficients`, `Setup.full_lift` |
 | 692–693 | Local nilpotence | `Setup.full_lift` |
 
 ## Scope of the comparison
@@ -100,6 +100,8 @@ structure and reference inclusion only. Run `lake build` followed by
 `lake env lean Audit.lean` for the declarations and the project axiom audit.
 Neither coverage nor name resolution certifies semantic equivalence.
 
+See [proof details](SemanticAudit.md) for the revised arguments.
+
 Specific points for review include the following.
 
 * S024–025 use the positive rational weights established in the introduction.
@@ -117,7 +119,7 @@ Specific points for review include the following.
   extension to the fraction field of the light variables. Identity padding
   forces auxiliary variables outside the selected block to vanish.
   The previous point-evaluation proof remains as `Setup.radical_large`.
-* S329–333 give the addition and inverse laws. S365–370 encode the limiting
-  point by vanishing of homogeneous relations in a polynomial presentation.
+* S329–333 give the addition and inverse laws. S365–370 construct complex
+  points as algebra maps and extend all polynomial relations to zero.
 * S461–466 use the real-valued multiplicity from the Hilbert polynomial.
   The summation runs over minimal primes of the specified dimension.

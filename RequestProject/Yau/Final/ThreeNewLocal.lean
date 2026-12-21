@@ -1,4 +1,4 @@
-import RequestProject.Yau.Appendix.WeightExtraction
+import RequestProject.Yau.Appendix.OrdinaryJets
 import RequestProject.Yau.Versality.Joint
 import RequestProject.Yau.Final.AGV148
 
@@ -204,6 +204,45 @@ lemma eval_scale_pderiv_add {w : Fin n → ℕ} {d e : ℕ} {f q : Poly n}
     congr 2
     omega
 
+/-- JDG 344. The basis contains 1, independently of its ordering. -/
+theorem constant_in_basis {n μ : ℕ} {f : Poly n} {β : Fin μ → (Fin n →₀ ℕ)}
+    (hc : HasIsolatedCriticalPoint f) (hb : IsMonomialBasis f β) :
+    ∃ j, β j = 0 := by
+  by_contra! hn
+  let φ : MilnorAlgebra f →ₐ[ℂ] ℂ :=
+    Ideal.Quotient.liftₐ (jacobianIdeal f) (aeval (0 : Fin n → ℂ))
+      (fun _ h => mem_jac_eval_zero hc.1 h)
+  have hz : (⊤ : Submodule ℂ (MilnorAlgebra f)) ≤ LinearMap.ker φ.toLinearMap := by
+    rw [← hb.2,Submodule.span_le]
+    rintro _ ⟨j,rfl⟩
+    change eval (0 : Fin n → ℂ) (monomial (β j) (1 : ℂ)) = 0
+    rw [MvPolynomial.eval_zero,constantCoeff_monomial,if_neg (hn j)]
+  have h : φ 1 = 0 := hz (Submodule.mem_top (x := 1))
+  exact one_ne_zero ((map_one φ).symm.trans h)
+
+/-- JDG 344–346. Enumerate a monomial basis with the unit at index zero
+and identify the size of the basis with the analytic Milnor number. -/
+theorem exists_monomialBasis_first {w : Fin n → ℕ} {d : ℕ} {f : Poly n}
+    (hw : ∀ i, 0 < w i) (hf : f.IsWeightedHomogeneous w d)
+    (hc : HasIsolatedCriticalPoint f) :
+    ∃ (μ : ℕ) (β : Fin μ → (Fin n →₀ ℕ)), IsMonomialBasis f β ∧
+      μ = milnorNumber f ∧ ∃ h : 0 < μ, β ⟨0,h⟩ = 0 := by
+  classical
+  obtain ⟨μ,β,hβ⟩ := exists_monomialBasis (isIsolatedSingularity_of_hasIsolatedCriticalPoint hw hf hc)
+  obtain ⟨j,hj⟩ := constant_in_basis hc hβ
+  have h : 0 < μ := Nat.zero_lt_of_lt j.isLt
+  let e := Equiv.swap (⟨0,h⟩ : Fin μ) j
+  let v := fun i => Ideal.Quotient.mk (jacobianIdeal f) (monomial (β i) (1 : ℂ))
+  refine ⟨μ,β ∘ e,⟨hβ.1.comp e e.injective,?_⟩,?_,h,?_⟩
+  · change Submodule.span ℂ (Set.range (v ∘ e)) = ⊤
+    rw [e.surjective.range_comp v]
+    exact hβ.2
+  · have b := Module.Basis.mk hβ.1 (le_of_eq hβ.2.symm)
+    have hr : Module.finrank ℂ (MilnorAlgebra f) = μ := by
+      simpa only [Fintype.card_fin] using Module.finrank_eq_card_basis b
+    exact hr.symm.trans (Paper.analyticEquiv hw hf hc).toLinearEquiv.finrank_eq
+  · simp [e,hj]
+
 set_option maxHeartbeats 1600000 in
 /-- The fixed-origin first-order Jacobian-ideal conclusion, using the stratum theorem only in `n` variables. -/
 theorem corollary35_fixed_origin_of_varchenkoTheoremFor (hV : VarchenkoTheoremFor n) {w : Fin n → ℕ} {d : ℕ} {f : Poly n}
@@ -214,7 +253,7 @@ theorem corollary35_fixed_origin_of_varchenkoTheoremFor (hV : VarchenkoTheoremFo
         eval 0 (f + C t * q) = 0 ∧ milnorNumber (f + C t * q) = milnorNumber f) :
     q ∈ jacobianIdeal f := by
   have hiso := isIsolatedSingularity_of_hasIsolatedCriticalPoint hw hf hcrit
-  obtain ⟨μ, β, hβ⟩ := exists_monomialBasis hiso
+  obtain ⟨μ, β, hβ, _hμ, _hfirst⟩ := exists_monomialBasis_first hw hf hcrit
   have hz : ∀ t : ℂ, ∀ y : Fin n → ℂ,
       (∀ i, eval y (pderiv i (f + C t * q)) = 0) → y = 0 := by
     intro t y hy

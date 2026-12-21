@@ -331,7 +331,7 @@ run_cmd do
              ``Yau.Orbit.descends, ``Yau.Orbit.flowEquiv, ``Yau.Orbit.scalar_vandermonde, ``Yau.Orbit.preserves,
              ``Yau.Paper.extract, ``Yau.Paper.tangent,
              ``Yau.Half.det_ne, ``Yau.Half.removal,
-             ``Yau.Joint.versality, ``Yau.Joint.correction, ``Yau.eventually_deriv_formula,
+             ``Yau.exists_monomialBasis_first, ``Yau.constant_in_basis, ``Yau.Joint.versality, ``Yau.Joint.correction, ``Yau.eventually_deriv_formula,
              ``Yau.Paper.lemmaA1, ``Yau.Paper.weighted_inj,
              ``Yau.Samuel.Koszul.positive, ``Yau.Samuel.Koszul.euler_parameter, ``Yau.Pencil.nonsingular_part,
              ``Yau.AnalyticZero.isolated_radical, ``Yau.Germ.geometric_family, ``Yau.Germ.isolated_finite,
@@ -510,3 +510,9 @@ run_cmd do
 #check Yau.Paper.tangent
 #check Yau.extend_character
 #check Yau.selected_equations
+#check Yau.Setup.selected_constants
+#check Yau.Setup.same_potential
+#check Yau.lift_of_deg
+#check Yau.polyDer_inV
+#check Yau.poly_eq_of_eval_ne_zero
+#check Yau.exists_monomialBasis_first
